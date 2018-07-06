@@ -1,5 +1,12 @@
+## Source
+
 [Raw list of all functions and userdata types](https://gist.github.com/Tarmean/39ba61569585d91fcd37517ebca68fc9)
-&nbsp;
+
+## Documentation
+
+Following are links to pages with documented functions and userdata objects found in the above list.
+
+Function names which are ~~strikethrough'd~~ have not been documented yet.
 
 &nbsp;
 
