@@ -5,3 +5,4 @@
   * [[Creating Mods|Creating-Mods]]
 * [[Vanilla API|Vanilla-API]]
 * [[Modloader API|Modloader-API]]
+* [[Modloader Hooks|Modloader-Hooks]]
