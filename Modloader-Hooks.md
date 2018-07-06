@@ -18,6 +18,8 @@
 	* [preLoadGameHook](#preloadgamehook)
 	* [postLoadGameHook](#postloadgamehook)
 	* [saveGameHook](#savegamehook)
+	* [vekSpawnAddedHook](#vekspawnaddedhook)
+	* [vekSpawnRemovedHook](#vekspawnremovedhook)
 * sdlext
 	* [settingsChangedHook](#settingschangedhook)
 	* [continueClickHook](#continueclickhook)
@@ -339,6 +341,34 @@ local hook = function()
 end
 
 modApi:addSaveGameHook(hook)
+```
+
+
+### `vekSpawnAddedHook`
+
+Fired when a vek spawn is added onto the game board.
+
+Example:
+```lua
+local hook = function(mission, spawnData)
+	LOG(spawnData.type.." is spawning at "..spawnData.location:GetString())
+end
+
+modApi:addVekSpawnAddedHook(hook)
+```
+
+
+### `vekSpawnRemovedHook`
+
+Fired when a vek spawn is no longer on the game board (either when the vek successfully spawned, or when the spawn was removed via API).
+
+Example:
+```lua
+local hook = function(mission, spawnData)
+	LOG(spawnData.type.." spawn removed from "..spawnData.location:GetString())
+end
+
+modApi:addVekSpawnRemovedHook(hook)
 ```
 
 
