@@ -4,12 +4,14 @@
   * [[Installing Mods|installing-mods]]
   * [[Creating Mods|creating-mods]]
 
-* Userdata types and functions used by the game
-  * [All](https://gist.github.com/Tarmean/39ba61569585d91fcd37517ebca68fc9)
+* Vanilla API
+  * [Raw list of all functions and userdata types](https://gist.github.com/Tarmean/39ba61569585d91fcd37517ebca68fc9)  
+&nbsp;
+
   * [[Global|global-functions]]
   * [[Unknown functions|unknown-functions]]
   * [[Constants|constants]]  
-.
+&nbsp;
 
   * [[Board|Board]]
   * [[Pawn|Pawn]]
