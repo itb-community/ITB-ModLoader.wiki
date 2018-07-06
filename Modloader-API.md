@@ -14,6 +14,12 @@
 	* [table:OnSerializationStart](#tableonserializationstart)
 	* [table:OnSerializationEnd](#tableonserializationend)
 	* [RegisterRepairIconReplacement](#registerrepairiconreplacement)
+	* [GetCurrentRegion](#getcurrentregion)
+	* [GetCurrentMission](#getcurrentmission)
+	* [CreatePilotPersonality](#createpilotpersonality)
+	* [GetSpawnPointData](#getspawnpointdata)
+	* [RemoveSpawnPoint](#removespawnpoint)
+	* [MoveSpawnPoint](#movespawnpoint)
 
 * [modApi](#modapi)
 	* [modApi:deltaTime](#modapideltatime)
@@ -281,6 +287,89 @@ Caveats:
 Example:
 ```lua
 RegisterRepairIconReplacement("Original", "img/weapons/repair_mantis.png")
+```
+
+
+### `GetCurrentRegion`
+
+Returns a savedata table holding information about the region the player is currently in. Returns `nil` when not in a mission.
+
+
+### `GetCurrentMission`
+
+Returns a savedata table holding information about the current mission. Returns `nil` when not in a mission.
+
+
+### `CreatePilotPersonality`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `label` | string | Personality label used in debug messages. Generally should be the same as the personality id |
+| `name` | string | Name of the pilot (the person). Leave as `nil` for a randomly generated name (eg. for corporation pilots) |
+
+Creates an instance of `PilotPersonality`, which are entries in the `Personality` table. Useful for creating pilots and pilot dialogs purely through lua, without having to mess with ITB's CSV format.
+
+Example:
+```lua
+local id = "MyPilot"
+Personality[id] = CreatePilotPersonality(id)
+-- You can now start adding dialog entries for this pilot
+Personality[id]["Gamestart"] = {
+  "This is a dialog line that's played when this is the pilot we're starting the game with.",
+  "This is another dialog line. The game selects a random line from this list."
+}
+```
+
+
+### `GetSpawnPointData`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `point` | userdata | Point on the game board, for which spawn data is to be returned |
+| `mission` | table | (Optional) Current mission table. If you have a reference to the current mission table, you can pass it here to spare the function from having to fetch it itself. Leave as `nil` otherwise. |
+
+Returns spawn data of the specified point, or `nil` if there's no Vek spawning at that location.
+
+Example:
+```lua
+local p = Point(3, 5)
+local spawnData = GetSpawnPointData(p)
+if spawnData then
+	LOG("Vek spawning at ".. p:GetString() ..": ".. spawnData.type)
+else
+	LOG("No Vek are spawning at ".. p:GetString())
+end
+```
+
+
+### `RemoveSpawnPoint`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `point` | userdata | Spawn point location to remove |
+| `mission` | table | (Optional) Current mission table. If you have a reference to the current mission table, you can pass it here to spare the function from having to fetch it itself. Leave as `nil` otherwise. |
+
+Removes the vek spawn at the specified location. The vek that was supposed to be spawned will not appear on the game board. Does nothing if there's no vek spawning at that location.
+
+Example:
+```lua
+RemoveSpawnPoint(Point(3, 5))
+```
+
+
+### `MoveSpawnPoint`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `point` | userdata | Spawn point location to be moved |
+| `to` | userdata | Location to move the spawn point to. |
+| `mission` | table | (Optional) Current mission table. If you have a reference to the current mission table, you can pass it here to spare the function from having to fetch it itself. Leave as `nil` otherwise. |
+
+Moves the specified spawn point to the specified location. Does nothing if there's no vek spawning at that location.
+
+Example:
+```lua
+	MoveSpawnPoint(Point(3, 5), Point(3, 6))
 ```
 
 
