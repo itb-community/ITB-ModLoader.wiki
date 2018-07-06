@@ -8,6 +8,7 @@
 	* [GetDifficultyId](#getdifficultyid)
 	* [GetBaselineDifficulty](#getbaselinedifficulty)
 	* [InterpolateColor](#interpolatecolor)
+	* [IsColorEqual](#iscolorequal)
 	* [compare_tables](#compare_tables)
 	* [list_indexof](#list_indexof)
 	* [table:OnSerializationStart](#tableonserializationstart)
@@ -170,6 +171,23 @@ Example:
 local c1 = sdl.rgb(255, 0, 0) -- red
 local c2 = sdl.rgb(0, 0, 255) -- blue
 local c3 = InterpolateColor(c1, c2, 0.66) -- purple (84, 0, 168)
+```
+
+
+### `IsColorEqual`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `c1` | userdata | First Color (`sdl.rgb`/`sdl.rgba`) to compare |
+| `c2` | userdata | Second Color (`sdl.rgb`/`sdl.rgba`) to compare |
+
+Compares two Color instances for equality.
+
+Example:
+```lua
+local c1 = sdl.rgb(255, 0, 0) -- red
+local c2 = sdl.rgb(0, 0, 255) -- blue
+LOG(IsColorEqual(c1, c2)) -- prints 'false'
 ```
 
 
