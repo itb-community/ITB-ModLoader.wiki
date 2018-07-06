@@ -1,5 +1,5 @@
 ## Table of Contents
-* [init.lua](#init.lua)
+* [init.lua](#initlua)
 
 
 ## init.lua
