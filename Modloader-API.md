@@ -281,7 +281,6 @@ end
 This function allows to define repair skill replacement icons that will be drawn on top of the vanilla repair icon.
 
 Caveats:
-- Hotkey is obscured by the custom icon
 - Replacement icon shows up when the pilot of the last selected mech had a replacement registered, is deselected, and then another mech is hovered over without being selected.
 
 Example:
