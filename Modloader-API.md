@@ -419,12 +419,12 @@ Example:
 ```lua
 -- This hook gets fired when a Combat Mech is selected
 modApi:conditionalHook(
-function()
-	return Pawn and Pawn:GetType() == "PunchMech"
-end,
-function()
-	LOG("Punch mech selected")
-end
+	function()
+		return Pawn and Pawn:GetType() == "PunchMech"
+	end,
+	function()
+		LOG("Punch mech selected")
+	end
 )
 ```
 
