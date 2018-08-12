@@ -368,7 +368,7 @@ Moves the specified spawn point to the specified location. Does nothing if there
 
 Example:
 ```lua
-	MoveSpawnPoint(Point(3, 5), Point(3, 6))
+MoveSpawnPoint(Point(3, 5), Point(3, 6))
 ```
 
 
@@ -410,7 +410,7 @@ end)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `conditionFn` | function | Argumentless predicate function evaluated once every frame |
-| `fn` | function | Argumentless function which will be invoked when the amount of time specified in the first argument has elapsed. |
+| `fn` | function | Argumentless function which will be invoked when the function specified by `conditionFn` argument returns `true`. |
 | `remove` | boolean | Whether the hook should be removed once it is triggered. Defaults to `true` if omitted. |
 
 Registers a conditional hook which will be executed once the condition function associated with it returns `true`. By default, the hook is removed once it is triggered.
@@ -419,12 +419,12 @@ Example:
 ```lua
 -- This hook gets fired when a Combat Mech is selected
 modApi:conditionalHook(
-	function()
-		return Pawn and Pawn:GetType() == "PunchMech"
-	end,
-	function()
-		LOG("Punch mech selected")
-	end
+function()
+	return Pawn and Pawn:GetType() == "PunchMech"
+end,
+function()
+	LOG("Punch mech selected")
+end
 )
 ```
 
