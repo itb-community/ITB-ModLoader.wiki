@@ -848,7 +848,7 @@ local localVar = env.var2  -- this variable will not
 
 Reloads the settings file to have access to selected settings from in-game lua scripts. Generally you shouldn't have to call this, the modloader reloads the file on its own and stores the result in global `Settings` table.
 
-If you need to be notified when settings change, see [settingsChangedHook](#settingschangedhook).
+If you need to be notified when settings change, see [settingsChangedHook](https://github.com/kartoFlane/ITB-ModLoader/wiki/Modloader-Hooks#settingschangedhook).
 
 Example:
 ```lua
