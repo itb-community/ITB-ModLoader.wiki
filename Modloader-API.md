@@ -569,23 +569,38 @@ Adds a new configuration option to the mod that is currently being initialized b
 Example:
 ```lua
 local function init(self)
-	modApi:addGenerationOption("someCheckbox", "Some Checkbox Option", "This is a checkbox option that can be switched on and off. It is unchecked by default.", { enabled = false })
+	modApi:addGenerationOption(
+		"someCheckbox",
+		"Some Checkbox Option",
+		"This is a checkbox option that can be switched on and off. It is unchecked by default.",
+		{ enabled = false }
+	)
 
-	modApi:addGenerationOption("someCheckbox2", "Another Checkbox Option", "This is a checkbox option that can be switched on and off. It is checked by default.", {})
+	modApi:addGenerationOption(
+		"someCheckbox2",
+		"Another Checkbox Option",
+		"This is a checkbox option that can be switched on and off. It is checked by default.",
+		{}
+	)
 
-	modApi:addGenerationOption("someDropdown", "Some Dropdown Option", "This is a dropdown in which the user can select one of multiple values.", {
-		-- Internal values of the options
-		values = { 1, 2, "a string", true },
+	modApi:addGenerationOption(
+		"someDropdown",
+		"Some Dropdown Option",
+		"This is a dropdown in which the user can select one of multiple values.",
+		{
+			-- Internal values of the options
+			values = { 1, 2, "a string", true },
 
-		-- Names of the options that will be shown to the player.
-		-- Defaults to a string representation of the entry from `values` table
-		-- if there's no entry in the `strings` table at the corresponding index.
-		strings = { "Option 1", "Option 2", "Option 3", "Option 4" },
+			-- Names of the options that will be shown to the player.
+			-- Defaults to a string representation of the entry from `values` table
+			-- if there's no entry in the `strings` table at the corresponding index.
+			strings = { "Option 1", "Option 2", "Option 3", "Option 4" },
 
-		-- The value that is selected by default.
-		-- Defaults to the first entry in the `values` table if omitted.
-		value = "a string"
-	})
+			-- The value that is selected by default.
+			-- Defaults to the first entry in the `values` table if omitted.
+			value = "a string"
+		}
+	)
 end
 
 local function load(self, options, version)
