@@ -846,9 +846,9 @@ local localVar = env.var2  -- this variable will not
 
 ### `modApi:loadSettings`
 
-Reloads the settings file to have access to selected settings from in-game lua scripts. Generally you shouldn't have to call this, the modloader reloads the file on its own and stores the result in global `Settings` table.
+Reloads the settings file to have access to selected settings from in-game lua scripts. Generally you shouldn't have to call this, the mod loader reloads the file on its own and stores the result in global `Settings` table.
 
-If you need to be notified when settings change, see [settingsChangedHook](https://github.com/kartoFlane/ITB-ModLoader/wiki/Modloader-Hooks#settingschangedhook).
+If you need to be notified when settings change, see [settingsChangedHook](https://github.com/kartoFlane/ITB-ModLoader/wiki/Mod-Loader-Hooks#settingschangedhook).
 
 Example:
 ```lua
@@ -858,7 +858,7 @@ local settings = modApi:loadSettings()
 
 ### `modApi:loadProfile`
 
-Reloads profile data of the currently selected profile. Generally you shouldn't have to call this, the modloader reloads the profile data on its own and stores the result in global `Profile` table.
+Reloads profile data of the currently selected profile. Generally you shouldn't have to call this, the mod loader reloads the profile data on its own and stores the result in global `Profile` table.
 
 Example:
 ```lua
