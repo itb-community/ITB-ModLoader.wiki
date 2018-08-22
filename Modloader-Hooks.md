@@ -35,6 +35,7 @@
 	* [gameExitedHook](#gameexitedhook)
 	* [frameDrawnHook](#framedrawnhook)
 	* [windowVisibleHook](#windowvisiblehook)
+	* [gameWindowResizedHook](#gameWindowResizedHook)
 	* [preKeyDownHook](#prekeydownhook)
 	* [preKeyUpHook](#prekeyuphook)
 	* [postKeyDownHook](#postkeydownhook)
@@ -594,6 +595,23 @@ Example:
 ```lua
 sdlext.addWindowVisibleHook(function(screen, wx, wy, ww, wh)
 	LOG("Window visible! Dimensions:", wx, wy, ww, wh)
+end)
+```
+
+
+### `gameWindowResizedHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | The screen object accepting draw instructions |
+| `oldSize` | table | table containing old sizes of the game window in `x` and `y` fields |
+
+Fired when size of the game window changes.
+
+Example:
+```lua
+sdlext.addGameWindowResizedHook(function(screen, oldSize)
+	LOG("Game window has been resized! Old size:", oldSize.x, oldSize.y)
 end)
 ```
 
