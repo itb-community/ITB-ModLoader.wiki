@@ -20,6 +20,7 @@
 	* [GetSpawnPointData](#getspawnpointdata)
 	* [RemoveSpawnPoint](#removespawnpoint)
 	* [MoveSpawnPoint](#movespawnpoint)
+	* [GetParentPath](#getparentpath)
 
 * [modApi](#modapi)
 	* [modApi:deltaTime](#modapideltatime)
@@ -369,6 +370,26 @@ Moves the specified spawn point to the specified location. Does nothing if there
 Example:
 ```lua
 MoveSpawnPoint(Point(3, 5), Point(3, 6))
+```
+
+
+### `GetParentPath`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path` | string | Path to a file or folder, separated with forward slashes: `/` |
+
+Takes the specified path (either a file or directory), and returns the parent directory.
+
+Example:
+```lua
+LOG(GetParentPath("some_mod/cool_path/my_module"))
+-- Prints 'some_mod/cool_path/'
+
+-- The ellipsis (...), when outside of any function and in a file loaded via require(),
+-- returns the path to the file that is being loaded
+local dir = GetParentPath(...)
+require(path .. "another_module")
 ```
 
 
