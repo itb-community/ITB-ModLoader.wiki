@@ -35,7 +35,7 @@
 	* [gameExitedHook](#gameexitedhook)
 	* [frameDrawnHook](#framedrawnhook)
 	* [windowVisibleHook](#windowvisiblehook)
-	* [gameWindowResizedHook](#gameWindowResizedHook)
+	* [gameWindowResizedHook](#gamewindowresizedhook)
 	* [preKeyDownHook](#prekeydownhook)
 	* [preKeyUpHook](#prekeyuphook)
 	* [postKeyDownHook](#postkeydownhook)
