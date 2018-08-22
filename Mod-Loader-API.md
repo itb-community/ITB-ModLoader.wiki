@@ -11,6 +11,7 @@
 	* [IsColorEqual](#iscolorequal)
 	* [compare_tables](#compare_tables)
 	* [list_indexof](#list_indexof)
+	* [rect_intersects](#rect_intersects)
 	* [table:OnSerializationStart](#tableonserializationstart)
 	* [table:OnSerializationEnd](#tableonserializationend)
 	* [RegisterRepairIconReplacement](#registerrepairiconreplacement)
@@ -216,6 +217,14 @@ Compares two distinct tables for equality, checking member table fields recursiv
 | `value` | object | The value to look for |
 
 Returns index of the `value` object in the specified list, or `nil` if not found.
+
+
+### `rect_intersects`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `r1` | rect | First rect to test for intersection |
+| `r2` | rect | Second rect to test for intersection |
 
 
 ### `table:OnSerializationStart`
