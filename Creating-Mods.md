@@ -11,9 +11,9 @@ The file, when executed, must return a table with following fields:
 | --- | --- |
 | id | Mod id. A string that is supposed to uniquely identify your mod, and shouldn't change as you release updates to it. |
 | name | Name of the mod displayed to the user. |
-| description | Description of the mod displayed to the user. |
+| description | Description of the mod displayed to the user. Optional. |
 | version | A freeform string with mod's version. |
-| modApiVersion | Minimum version of the mod loader the mod requires to function. |
+| modApiVersion | Minimum version of the mod loader the mod requires to function. Optional. |
 | requirements | A table with mod ids of other mods. This will cause those mods to load before yours.  |
 | init | The init function. |
 | load | The load function. |
