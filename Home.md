@@ -4,5 +4,5 @@
   * [[Installing Mods|Installing-Mods]]
   * [[Creating Mods|Creating-Mods]]
 * [[Vanilla API|Vanilla-API]]
-* [[Modloader API|Modloader-API]]
-* [[Modloader Hooks|Modloader-Hooks]]
+* [[Mod Loader API|Mod-Loader-API]]
+* [[Mod Loader Hooks|Mod-Loader-Hooks]]
