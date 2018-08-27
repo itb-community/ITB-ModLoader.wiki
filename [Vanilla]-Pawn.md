@@ -361,9 +361,7 @@ Orders the Pawn to move towards the specified point. This function ignores the P
 
 Signature: `void ResetUses()`
 
-**UNDOCUMENTED**
-
-Takes no arguments, returns nothing. ???
+Resets the uses counter on weapons with a limited number of uses.
 
 ### Retreat
 
