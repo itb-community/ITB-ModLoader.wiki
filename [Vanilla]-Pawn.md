@@ -84,6 +84,10 @@ Calling this after the Pawn has already moved does not allow it to move again th
 
 ### ~AddWeapon~
 
+Signature: `void AddWeapon(string)`
+
+Adds the specified weapon to the pawn.
+
 ### ClearQueued
 
 Signature: `void ClearQueued()`
