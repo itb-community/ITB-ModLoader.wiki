@@ -82,7 +82,7 @@ Gives the Pawn bonus movement speed. When called with positive values, also puts
 
 Calling this after the Pawn has already moved does not allow it to move again this turn.
 
-### ~AddWeapon~
+### AddWeapon
 
 Signature: `void AddWeapon(string)`
 
