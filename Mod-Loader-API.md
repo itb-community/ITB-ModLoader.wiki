@@ -398,7 +398,7 @@ LOG(GetParentPath("some_mod/cool_path/my_module"))
 -- The ellipsis (...), when outside of any function and in a file loaded via require(),
 -- returns the path to the file that is being loaded
 local dir = GetParentPath(...)
-require(path .. "another_module")
+require(dir .. "another_module")
 ```
 
 
