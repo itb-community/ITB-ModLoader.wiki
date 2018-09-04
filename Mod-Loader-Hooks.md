@@ -375,6 +375,7 @@ modApi:addVekSpawnRemovedHook(hook)
 
 ## sdlext
 
+
 ### `settingsChangedHook`
 
 | Argument name | Type | Description |
@@ -383,6 +384,8 @@ modApi:addVekSpawnRemovedHook(hook)
 | `new` | table | New settings table |
 
 Fired when settings are changed.
+
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
 
 Example:
 ```lua
@@ -396,6 +399,8 @@ end)
 
 Fired when the Continue button in main menu is clicked.
 
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
+
 Example:
 ```lua
 sdlext.addContinueClickHook(function()
@@ -407,6 +412,8 @@ end)
 ### `newGameClickHook`
 
 Fired when the New Game button in main menu is clicked (does not account for the confirmation popup when trying to start a new game while still having a game you can return to -- for that, use [`mainMenuLeavingHook`](#mainmenuleavinghook)).
+
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
 
 Example:
 ```lua
@@ -427,6 +434,8 @@ Fired when the root UI element is created. This hook can be used to create your 
 
 The root UI element handles stuff like mouse and keyboard interaction with the game. All of your mod's UI should be a child of this root UI element.
 
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
+
 Example:
 ```lua
 sdlext.addUiRootCreatedHook(function(screen, uiRoot)
@@ -445,6 +454,8 @@ end)
 
 Fired when the player enters the main menu screen.
 
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
+
 Example:
 ```lua
 sdlext.addMainMenuEnteredHook(function(screen, wasHangar, wasGame)
@@ -461,6 +472,8 @@ end)
 
 Fired when the player exits the main menu screen.
 
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
+
 Example:
 ```lua
 sdlext.addMainMenuExitedHook(function(screen)
@@ -472,6 +485,8 @@ end)
 ### `mainMenuLeavingHook`
 
 Fired when the player starts leaving the main menu screen.
+
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
 
 Example:
 ```lua
@@ -489,6 +504,8 @@ end)
 
 Fired when the player enters the hangar screen.
 
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
+
 Example:
 ```lua
 sdlext.addHangarEnteredHook(function(screen)
@@ -504,6 +521,8 @@ end)
 | `screen` | userdata | The screen object accepting draw instructions |
 
 Fired when the player exits the hangar screen.
+
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
 
 Example:
 ```lua
@@ -521,6 +540,8 @@ end)
 
 Fired when the player starts leaving the hangar screen.
 
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
+
 Example:
 ```lua
 sdlext.addHangarLeavingHook(function(startGame)
@@ -536,6 +557,8 @@ end)
 | `screen` | userdata | The screen object accepting draw instructions |
 
 Fired when the player enters the game screen.
+
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
 
 Example:
 ```lua
@@ -553,6 +576,8 @@ end)
 
 Fired when the player exits the game screen.
 
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
+
 Example:
 ```lua
 sdlext.addGameExitedHook(function(screen)
@@ -568,6 +593,8 @@ end)
 | `screen` | userdata | The screen object accepting draw instructions |
 
 Fired when a frame is finished being drawn.
+
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
 
 Example:
 ```lua
@@ -591,6 +618,8 @@ Fired every frame when a shadow-casting UI element is visible. This includes a v
 
 `sdlext.CurrentWindowRect` is a rect that is set to the `wx`, `wy`, `ww`, and `wh` values every frame, reducing the need for this hook. `sdlext.LastWindowRect` does the same, but holds values for the previous window that was visible before the current one has been opened.
 
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
+
 Example:
 ```lua
 sdlext.addWindowVisibleHook(function(screen, wx, wy, ww, wh)
@@ -607,6 +636,8 @@ end)
 | `oldSize` | table | table containing old sizes of the game window in `x` and `y` fields |
 
 Fired when size of the game window changes.
+
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
 
 Example:
 ```lua
@@ -628,6 +659,8 @@ Key hooks are fired WHEREVER in the game you are, whenever you press a key. So y
 
 Pre key hooks are fired BEFORE the `uiRoot` handles the key events. These hooks can be used to completely hijack input and bypass the normal focus-based key event handling.
 
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
+
 Example:
 ```lua
 sdlext.addPreKeyDownHook(function(keycode)
@@ -648,6 +681,8 @@ Key hooks are fired WHEREVER in the game you are, whenever you press a key. So y
 
 Pre key hooks are fired BEFORE the `uiRoot` handles the key events. These hooks can be used to completely hijack input and bypass the normal focus-based key event handling.
 
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
+
 Example:
 ```lua
 sdlext.addPreKeyUpHook(function(keycode)
@@ -666,6 +701,8 @@ Same as [preKeyDownHook](#prekeydownhook), except:
 
 Post key hooks are fired AFTER the `uiRoot` has handled the key events. These hooks can be used to process leftover key events which haven't been handled via the normal focus-based key event handling.
 
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
+
 Example:
 ```lua
 sdlext.addPostKeyDownHook(function(keycode)
@@ -683,6 +720,8 @@ end
 Same as [preKeyUpHook](#prekeyuphook), except:
 
 Post key hooks are fired AFTER the `uiRoot` has handled the key events. These hooks can be used to process leftover key events which haven't been handled via the normal focus-based key event handling.
+
+**IMPORTANT NOTE**: `sdlext` hooks are **not** cleared during `load()`, so you must ensure that you only add them once, to prevent duplicates.
 
 Example:
 ```lua
