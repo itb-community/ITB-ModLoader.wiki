@@ -21,6 +21,8 @@
 	* [vekSpawnAddedHook](#vekspawnaddedhook)
 	* [vekSpawnRemovedHook](#vekspawnremovedhook)
 	* [modsLoadedHook](#modsloadedhook)
+	* [testMechEnteredHook](#testmechenteredhook)
+	* [testMechExitedHook](#testmechexitedhook)
 * sdlext
 	* [settingsChangedHook](#settingschangedhook)
 	* [continueClickHook](#continueclickhook)
@@ -396,6 +398,38 @@ Example:
 ```lua
 modApi:addModsLoadedHook(function()
 	LOG("All mods have been loaded!")
+end)
+```
+
+
+### `testMechEnteredHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mission` | table | A table holding information about the current mission |
+
+Fired when the player enters the test mech scenario.
+
+Example:
+```lua
+modApi:addTestMechEnteredHook(function(mission)
+	LOG("Player has entered the test mech scenario!")
+end)
+```
+
+
+### `testMechExitedHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mission` | table | A table holding information about the current mission |
+
+Fired when the player leaves the test mech scenario.
+
+Example:
+```lua
+modApi:addTestMechEnteredHook(function(mission)
+	LOG("Player has left the test mech scenario!")
 end)
 ```
 
