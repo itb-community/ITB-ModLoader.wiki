@@ -81,7 +81,7 @@ Returns a `Point` center of the screen.
 Returns a `Point` representing hangar origin - a reference point that can be used by modded UI to position itself in the hangar in relation to game's own UI.
 
 
-## `HangarGetSelectedMechs`
+### `HangarGetSelectedMechs`
 
 Returns a list of pawn types that constitute the currently selected squad. Only works in the hangar.
 
