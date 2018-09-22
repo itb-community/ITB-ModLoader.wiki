@@ -3,6 +3,7 @@
 * [Global](#global)
 	* [GetScreenCenter](#getscreencenter)
 	* [GetHangarOrigin](#gethangarorigin)
+	* [HangarGetSelectedMechs](#hangargetselectedmechs)
 	* [SetDifficulty](#setdifficulty)
 	* [AddDifficulty](#adddifficulty)
 	* [GetDifficultyId](#getdifficultyid)
@@ -17,6 +18,7 @@
 	* [RegisterRepairIconReplacement](#registerrepairiconreplacement)
 	* [GetCurrentRegion](#getcurrentregion)
 	* [GetCurrentMission](#getcurrentmission)
+	* [IsTestMechScenario](#istestmechscenario)
 	* [CreatePilotPersonality](#createpilotpersonality)
 	* [GetSpawnPointData](#getspawnpointdata)
 	* [RemoveSpawnPoint](#removespawnpoint)
@@ -77,6 +79,11 @@ Returns a `Point` center of the screen.
 ### `GetHangarOrigin`
 
 Returns a `Point` representing hangar origin - a reference point that can be used by modded UI to position itself in the hangar in relation to game's own UI.
+
+
+## `HangarGetSelectedMechs`
+
+Returns a list of pawn types that constitute the currently selected squad. Only works in the hangar.
 
 
 ### `SetDifficulty`
@@ -307,6 +314,11 @@ Returns a savedata table holding information about the region the player is curr
 ### `GetCurrentMission`
 
 Returns a savedata table holding information about the current mission. Returns `nil` when not in a mission.
+
+
+### `IsTestMechScenario`
+
+Returns `true` if the player is in the test mech scenario. `false` otherwise.
 
 
 ### `CreatePilotPersonality`
