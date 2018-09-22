@@ -9,44 +9,54 @@ The file, when executed, must return a table with following fields:
 
 | Field | Description |
 | --- | --- |
-| id | Mod id. A string that is supposed to uniquely identify your mod, and shouldn't change as you release updates to it. |
-| name | Name of the mod displayed to the user. |
-| description | Description of the mod displayed to the user. Optional. |
-| version | A freeform string with mod's version. |
-| modApiVersion | Minimum version of the mod loader the mod requires to function. Optional. |
-| requirements | A table with mod ids of other mods. This will cause those mods to load before yours.  |
-| init | The init function. |
-| load | The load function. |
+| `id` | Mod id. A string that is supposed to uniquely identify your mod, and shouldn't change as you release updates to it. |
+| `name` | Name of the mod displayed to the user. |
+| `description` | Description of the mod displayed to the user. Optional. |
+| `version` | A freeform string with mod's version. |
+| `modApiVersion` | Minimum version of the mod loader the mod requires to function. Optional. |
+| `requirements` | A table with mod ids of other mods. This will cause those mods to load before yours.  |
+| `metadata` | The metadata function. |
+| `init` | The init function. |
+| `load` | The load function. |
 
 
-Init function is called by mod loader first, followed by the call to load function.
-
-Arguments for init function are:
-
-| Argument | Description |
-| --- | --- |
-| self | The mod object. |
-
-
-Arguments for load function are:
+`metadata` function is always executed, regardless of whether the mod is enabled or not, and is called before `init` and `load`. Its intended usage is for setup of the mod's icon, configuration options, and similar things. Its arguments are:
 
 | Argument | Description |
 | --- | --- |
-| self | The mod object. |
-| options | Mod options. Presumably a table. Possiblty not fully implemented yet. |
-| version | Mod version *(why is it here?)*. |
+| `self` | The mod object. |
 
-The `self` object, passed as first argument to both functions, is the table you previously returned from `init.lua` with following useful fields added:
+
+`init` function is called by mod loader after `metadata`, if the mod is enabled. It is called only once, when the game starts. Its arguments are:
+
+| Argument | Description |
+| --- | --- |
+| `self` | The mod object. |
+
+
+`load` function is called after `init`, if the mod is enable. It is called multiple times during the game: when the game first starts; when beginning a new game; when continuing a game in progress; when resetting turn. Its arguments are:
+
+| Argument | Description |
+| --- | --- |
+| `self` | The mod object. |
+| `options` | Mod options. Presumably a table. Possiblty not fully implemented yet. |
+| `version` | Mod version *(why is it here?)*. |
+
+The `self` object, passed as first argument to all three functions, is the table you previously returned from `init.lua` with following useful fields added:
 
 | Field | Description |
 | --- | --- |
-| resourcePath | Path to mod's root directory. |
-| scriptPath | Path to mod's root script directory - which should be equivalent to `self.resourcePath.."scripts/"`. |
-| path | Path to mod's init.lua file. |
-| dir | name of the mod's directory inside game's `mods` directory. |
+| `resourcePath` | Path to mod's root directory. |
+| `scriptPath` | Path to mod's root script directory - which should be equivalent to `self.resourcePath.."scripts/"`. |
+| `path` | Path to mod's init.lua file. |
+| `dir` | name of the mod's directory inside game's `mods` directory. |
 
 Example:
 ```lua
+local function metadata(self)
+    LOG("Mod's metadata is being fetched!")
+end
+
 local function init(self)
     LOG("Mod is being initialized!")
 end
@@ -62,6 +72,7 @@ return {
 	version = "1.0.0",
 	modApiVersion = "2.2.5",
 	requirements = {},
+	metadata = metadata,
 	init = init,
 	load = load,
 }
