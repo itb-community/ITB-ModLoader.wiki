@@ -43,6 +43,7 @@
 	* [preKeyUpHook](#prekeyuphook)
 	* [postKeyDownHook](#postkeydownhook)
 	* [postKeyUpHook](#postkeyuphook)
+	* [consoleToggledHook](#consoletoggledhook)
 
 ## modApi
 
@@ -791,3 +792,11 @@ sdlext.addPostKeyUpHook(function(keycode)
 	LOG("Released key: " .. keycode)
 end
 ```
+
+### `consoleToggledHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `open` | boolean | `true` if the console has been opened. `false` if it has been closed. |
+
+Fires when the console is opened or closed.
