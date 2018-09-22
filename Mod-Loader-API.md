@@ -339,6 +339,15 @@ Personality[id]["Gamestart"] = {
 
 Returns spawn data of the specified point, or `nil` if there's no Vek spawning at that location.
 
+Contents of the table:
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `location` | userdata | Point on the game board where the spawn is located |
+| `type` | string | Type of the enemy that will be spawned |
+| `id` | number | Id of the pawn that will be spawned. However, neither `Board` nor `Game` are aware of it before it's added to the board, so it's not particularly useful. |
+| `turns` | number | Number of turns the spawn has been on the board (in case it's blocked repeatedly) |
+
 Example:
 ```lua
 local p = Point(3, 5)
