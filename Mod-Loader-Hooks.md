@@ -20,6 +20,7 @@
 	* [saveGameHook](#savegamehook)
 	* [vekSpawnAddedHook](#vekspawnaddedhook)
 	* [vekSpawnRemovedHook](#vekspawnremovedhook)
+	* [modsLoadedHook](#modsloadedhook)
 * sdlext
 	* [settingsChangedHook](#settingschangedhook)
 	* [continueClickHook](#continueclickhook)
@@ -347,7 +348,14 @@ modApi:addSaveGameHook(hook)
 
 ### `vekSpawnAddedHook`
 
-Fired when a vek spawn is added onto the game board.
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mission` | table | A table holding information about the current mission |
+| `spawnData` | table | Table holding information about the spawn point |
+
+Fired when a Vek spawn is added onto the game board. Doesn't work for spawns added via `Board:SpawnPawn()`; use `Mission:SpawnPawn(location, enemyType)` if you wish for the spawn to be detected by this hook.
+
+See [GetSpawnPointData()](//github.com/kartoFlane/ITB-ModLoader/wiki/Mod-Loader-API#getspawnpointdata) for contents of the `spawnData` table.
 
 Example:
 ```lua
@@ -361,7 +369,14 @@ modApi:addVekSpawnAddedHook(hook)
 
 ### `vekSpawnRemovedHook`
 
-Fired when a vek spawn is no longer on the game board (either when the vek successfully spawned, or when the spawn was removed via API).
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mission` | table | A table holding information about the current mission |
+| `spawnData` | table | Table holding information about the spawn point |
+
+Fired when a Vek spawn is no longer on the game board (either when the Vek successfully spawned, or when the spawn was removed via API).
+
+See [GetSpawnPointData()](//github.com/kartoFlane/ITB-ModLoader/wiki/Mod-Loader-API#getspawnpointdata) for contents of the `spawnData` table.
 
 Example:
 ```lua
@@ -371,6 +386,19 @@ end
 
 modApi:addVekSpawnRemovedHook(hook)
 ```
+
+
+### `modsLoadedHook`
+
+Fired when all enabled mods have been loaded.
+
+Example:
+```lua
+modApi:addModsLoadedHook(function()
+	LOG("All mods have been loaded!")
+end)
+```
+
 
 
 ## sdlext
