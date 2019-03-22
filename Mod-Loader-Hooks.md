@@ -23,6 +23,9 @@
 	* [modsLoadedHook](#modsloadedhook)
 	* [testMechEnteredHook](#testmechenteredhook)
 	* [testMechExitedHook](#testmechexitedhook)
+	* [preVekRetreatingHook](#prevekretreatinghook)
+	* [vekRetreatingHook](#vekretreatinghook)
+	* [postVekRetreatingHook](#postvekretreatinghook)
 * sdlext
 	* [settingsChangedHook](#settingschangedhook)
 	* [continueClickHook](#continueclickhook)
@@ -431,6 +434,64 @@ Example:
 ```lua
 modApi:addTestMechEnteredHook(function(mission)
 	LOG("Player has left the test mech scenario!")
+end)
+```
+
+
+### `preprocessVekRetreatHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mission` | table | A table holding information about the current mission |
+| `missionEndFx` | SkillEffect | The `SkillEffect` instance used to apply mission-end Board effects |
+
+Fired once the mission ends, as the vek retreat SkillEffect is being prepared, **before** the vek present on the game board are processed.
+
+Example:
+```lua
+modApi:addPreprocessVekRetreatHook(function(mission, endFx)
+	LOG("Pre-processing vek retreat!")
+	endFx:AddScript("LOG(\"Vek are about to start retreating!\")")
+end)
+```
+
+
+### `processVekRetreatHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mission` | table | A table holding information about the current mission |
+| `missionEndFx` | SkillEffect | The `SkillEffect` instance used to apply mission-end Board effects |
+| `pawn` | userdata | The pawn that is currently being processed for retreat |
+
+Fired during the mission end, as the vek retreat SkillEffect is being prepared, **while** the vek present on the game board are being processed. Triggers once for each enemy pawn on the board.
+
+Example:
+```lua
+modApi:addProcessVekRetreatHook(function(mission, endFx, pawn)
+	LOG("Procesing retreating vek: " .. pawn:GetMechName())
+	endFx:AddScript(string.format(
+		"LOG(%s..\" is retreating!\")",
+		pawn:GetMechName()
+	))
+end)
+```
+
+
+### `postprocessVekRetreatHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mission` | table | A table holding information about the current mission |
+| `missionEndFx` | SkillEffect | The `SkillEffect` instance used to apply mission-end Board effects |
+
+Fired once the mission ends, as the vek retreat SkillEffect is being prepared, **after** the vek present on the game board have been processed.
+
+Example:
+```lua
+modApi:addPreprocessVekRetreatHook(function(mission, endFx)
+	LOG("Post-processing vek retreat!")
+	endFx:AddScript("LOG(\"All vek have retreated!\")")
 end)
 ```
 
