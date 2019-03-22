@@ -23,9 +23,9 @@
 	* [modsLoadedHook](#modsloadedhook)
 	* [testMechEnteredHook](#testmechenteredhook)
 	* [testMechExitedHook](#testmechexitedhook)
-	* [preprocessVekRetreatingHook](#preprocessvekretreatinghook)
-	* [processvekRetreatingHook](#processvekretreatinghook)
-	* [postprocessVekRetreatingHook](#postprocessvekretreatinghook)
+	* [preprocessVekRetreatHook](#preprocessvekretreathook)
+	* [processvekRetreatHook](#processvekretreathook)
+	* [postprocessVekRetreatHook](#postprocessvekretreathook)
 * sdlext
 	* [settingsChangedHook](#settingschangedhook)
 	* [continueClickHook](#continueclickhook)
