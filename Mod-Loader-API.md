@@ -4,6 +4,7 @@
 	* [GetScreenCenter](#getscreencenter)
 	* [GetHangarOrigin](#gethangarorigin)
 	* [HangarGetSelectedMechs](#hangargetselectedmechs)
+        * [GetRealDifficulty](#getrealdifficulty)
 	* [SetDifficulty](#setdifficulty)
 	* [AddDifficulty](#adddifficulty)
 	* [GetDifficultyId](#getdifficultyid)
@@ -84,6 +85,11 @@ Returns a `Point` representing hangar origin - a reference point that can be use
 ### `HangarGetSelectedMechs`
 
 Returns a list of pawn types that constitute the currently selected squad. Only works in the hangar.
+
+
+### `GetRealDifficulty`
+
+Returns the real difficulty used by the game (the one used to calculate score). This is a direct reference to the original `GetDifficulty` function.
 
 
 ### `SetDifficulty`
