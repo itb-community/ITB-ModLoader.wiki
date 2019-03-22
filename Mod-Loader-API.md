@@ -21,9 +21,9 @@
 	* [GetCurrentMission](#getcurrentmission)
 	* [IsTestMechScenario](#istestmechscenario)
 	* [CreatePilotPersonality](#createpilotpersonality)
-	* [GetSpawnPointData](#getspawnpointdata)
-	* [RemoveSpawnPoint](#removespawnpoint)
-	* [MoveSpawnPoint](#movespawnpoint)
+	* [Mission:GetSpawnPointData](#missiongetspawnpointdata)
+	* [Mission:RemoveSpawnPoint](#missionremovespawnpoint)
+	* [Mission:MoveSpawnPoint](#missionmovespawnpoint)
 	* [GetParentPath](#getparentpath)
 
 * [modApi](#modapi)
@@ -348,7 +348,7 @@ Personality[id]["Gamestart"] = {
 ```
 
 
-### `GetSpawnPointData`
+### `Mission:GetSpawnPointData`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -369,7 +369,7 @@ Contents of the table:
 Example:
 ```lua
 local p = Point(3, 5)
-local spawnData = GetSpawnPointData(p)
+local spawnData = Mission:GetSpawnPointData(p)
 if spawnData then
 	LOG("Vek spawning at ".. p:GetString() ..": ".. spawnData.type)
 else
@@ -378,7 +378,7 @@ end
 ```
 
 
-### `RemoveSpawnPoint`
+### `Mission:RemoveSpawnPoint`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -389,11 +389,11 @@ Removes the vek spawn at the specified location. The vek that was supposed to be
 
 Example:
 ```lua
-RemoveSpawnPoint(Point(3, 5))
+Mission:RemoveSpawnPoint(Point(3, 5))
 ```
 
 
-### `MoveSpawnPoint`
+### `Mission:MoveSpawnPoint`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -405,7 +405,7 @@ Moves the specified spawn point to the specified location. Does nothing if there
 
 Example:
 ```lua
-MoveSpawnPoint(Point(3, 5), Point(3, 6))
+Mission:MoveSpawnPoint(Point(3, 5), Point(3, 6))
 ```
 
 
