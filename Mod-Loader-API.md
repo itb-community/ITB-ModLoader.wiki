@@ -4,7 +4,7 @@
 	* [GetScreenCenter](#getscreencenter)
 	* [GetHangarOrigin](#gethangarorigin)
 	* [HangarGetSelectedMechs](#hangargetselectedmechs)
-        * [GetRealDifficulty](#getrealdifficulty)
+	* [GetRealDifficulty](#getrealdifficulty)
 	* [SetDifficulty](#setdifficulty)
 	* [AddDifficulty](#adddifficulty)
 	* [GetDifficultyId](#getdifficultyid)
