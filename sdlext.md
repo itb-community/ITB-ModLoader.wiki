@@ -1,0 +1,188 @@
+## Table of Contents
+
+* [sdlext.isConsoleOpen](#sdlextisconsoleopen)
+* [sdlext.isMainMenu](#sdlextismainmenu)
+* [sdlext.isHangar](#sdlextishangar)
+* [sdlext.isGame](#sdlextisgame)
+* [sdlext.getUiRoot](#sdlextgetuiroot)
+* [sdlext.showDialog](#sdlextshowdialog)
+* [sdlext.showTextDialog](#sdlextshowtextdialog)
+* [sdlext.showAlertDialog](#sdlextshowalertdialog)
+* [sdlext.showInfoDialog](#sdlextshowinfodialog)
+* [sdlext.showConfirmDialog](#sdlextshowconfirmdialog)
+
+***
+
+## sdlext
+
+### `sdlext.isConsoleOpen`
+
+Returns `true` if console is currently open. `false` otherwise.
+
+***
+
+### `sdlext.isMainMenu`
+
+Returns `true` if the player is currently in the main menu. `false` otherwise.
+
+***
+
+### `sdlext.isHangar`
+
+Returns `true` if the player is currently in the hangar. `false` otherwise.
+
+***
+
+### `sdlext.isGame`
+
+Returns `true` if the player is currently in a game. `false` otherwise.
+
+***
+
+### `sdlext.getUiRoot`
+
+Returns the root UI element.
+
+***
+
+### `sdlext.showDialog`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `initFn` | function | An initialization function used to create the dialog's UI |
+
+
+`initFn`:
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `ui` | table | The UI object the dialog should be added to. |
+| `quit` | function | Argumentless function that be invoked to programmatically dismiss the dialog. |
+
+Puts a dark overlay on the screen which intercepts key and mouse events and prevents them from reaching the game (exception: for some reason the console receives partial input). The game continues running in the background. Clicking on the dark overlay or pressing Escape will dismiss the dialog.
+
+This function can be used to stack multiple dialogs on top of each other. Only the most recently created dialog is active. Quitting the dialog makes the previous dialog active.
+
+The `ui` object defines a `onDialogExit` callback, which can be overridden to run some custom code once the dialog is dismissed.
+
+Example:
+```lua
+sdlext.showDialog(function(ui, quit)
+	local clicked = 0
+
+	ui.onDialogExit = function(self)
+		LOG("The button has been left-clicked " .. clicked .. " times.")
+	end
+
+	local btn = Ui()
+		:widthpx(200):heightpx(30)
+		:pos(0.25, 0.3)
+		:decorate({ DecoButton(), DecoCaption() })
+		:caption("Click me!")
+		:addTo(ui)
+
+	btn.onclicked = function(self, button)
+		if button == 1 then -- left click only
+			clicked = clicked + 1
+
+			if clicked >= 10 then
+				quit()
+			end
+		end
+
+		return true
+	end
+end)
+```
+
+***
+
+### `sdlext.showTextDialog`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `title` | string | Title of the dialog |
+| `text` | string | Text displayed in the dialog |
+| `w` | number | Optional width of the dialog. Defaults to 700 if omitted. |
+| `h` | number | Optional height of the dialog. Defaults to 400 if omitted. |
+
+Shows a simple information dialog on the screen, which prevents interaction with the game until it is dismissed, either by clicking outside of it, or pressing Escape.
+
+The dialog's height is automatically changed depending on length of the message, up to a maximum of 400px, after which the text becomes scrollable.
+
+Example:
+```lua
+sdlext.showTextDialog(
+	"Attention",
+	"This is a very important message that demands your attention."
+)
+```
+
+***
+
+### `sdlext.showAlertDialog`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `title` | string | Title of the dialog |
+| `text` | string | Text displayed in the dialog |
+| `responseFn` | function | Function which receives index of the clicked button as argument. Can be nil. |
+| `w` | number | Optional width of the dialog. Defaults to 700 if omitted. |
+| `h` | number | Optional height of the dialog. Defaults to 400 if omitted. |
+| `buttons` | string(s) | Varargs. Texts for buttons that will be displayed below the dialog text. Must have at least one argument. |
+
+Shows a dialog on the screen, which prevents interaction with the game until it is dismissed. The dialog can only be dismissed by clicking one of the buttons.
+
+Button texts typically should be in all uppercase, to match the game's dialogs' style.
+
+When the dialog is dismissed, the `responseFn` function is called, with the index of the clicked button as its argument.
+
+The dialog's height is automatically changed depending on length of the message, up to a maximum of 400px, after which the text becomes scrollable.
+
+The dialog's width is automatically changed depending on number and width of buttons. Width is not capped, and putting too many buttons will simply cause the dialog to be too wide to be displayed on the screen.
+
+Example:
+```lua
+local buttons = { "OK, I GOT IT", "JEEZ, LET ME GO ALREADY" }
+local responseFn = function(buttonIndex)
+	LOG("Clicked button:", buttons[buttonIndex])
+end
+
+sdlext.showAlertDialog(
+	"Attention",
+	"This is a very important message that demands your attention, and it will not allow you to dismiss it without acknowledging its presence.",
+	responseFn, nil, nil, buttons
+)
+```
+
+***
+
+### `sdlext.showInfoDialog`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `title` | string | Title of the dialog |
+| `text` | string | Text displayed in the dialog |
+| `responseFn` | function | Function which receives index of the clicked button as argument. Can be nil. |
+| `w` | number | Optional width of the dialog. Defaults to 700 if omitted. |
+| `h` | number | Optional height of the dialog. Defaults to 400 if omitted. |
+
+Convenience function to display an information dialog.
+
+Shows an undismissable dialog with the specified title and text, and an `OK` button.
+
+***
+
+### `sdlext.showConfirmDialog`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `title` | string | Title of the dialog |
+| `text` | string | Text displayed in the dialog |
+| `responseFn` | function | Function which receives index of the clicked button as argument. Can be nil. |
+| `w` | number | Optional width of the dialog. Defaults to 700 if omitted. |
+| `h` | number | Optional height of the dialog. Defaults to 400 if omitted. |
+
+Convenience function to display a confirmation dialog.
+
+Shows an undismissable dialog with the specified title and text, and `YES` and `NO` buttons.
