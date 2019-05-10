@@ -340,6 +340,8 @@ Personality[id]["Gamestart"] = {
 
 Preprocesses a pawn that will be spawned on the board before its spawn point is created. This function can optionally return a `Point` instance to override the pawn's spawn location.
 
+It *might* be possible to use this function to spawn damaged pawns, or pawns afflicted with a certain status (fire, acid, etc.), but this was not tested.
+
 Default implementation does nothing. This function can be overridden by modded Missions to implement customized spawning logic.
 
 Example:
