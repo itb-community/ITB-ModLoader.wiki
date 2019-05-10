@@ -1,6 +1,6 @@
 Heads up: some documentation has been moved to subpages:
-* [modApi](//github.com/kartoFlane/ITB-ModLoader/wiki/modApi)
-* [sdlext](//github.com/kartoFlane/ITB-ModLoader/wiki/sdlext)
+* [[modApi]]
+* [[sdlext]]
 
 ## Table of Contents
 
