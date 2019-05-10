@@ -28,6 +28,8 @@ Heads up: some documentation has been moved to subpages:
 	* [Mission:GetSpawnPointData](#missiongetspawnpointdata)
 	* [Mission:RemoveSpawnPoint](#missionremovespawnpoint)
 	* [Mission:MoveSpawnPoint](#missionmovespawnpoint)
+	* [Mission:ChangeSpawnPointPawnType](#missionchangespawnpointpawntype)
+	* [Mission:ModifySpawnPoint](#missionmodifyspawnpoint)
 	* [GetParentPath](#getparentpath)
 
 ## Global
@@ -334,7 +336,6 @@ Personality[id]["Gamestart"] = {
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `point` | userdata | Point on the game board, for which spawn data is to be returned |
-| `mission` | table | (Optional) Current mission table. If you have a reference to the current mission table, you can pass it here to spare the function from having to fetch it itself. Leave as `nil` otherwise. |
 
 Returns spawn data of the specified point, or `nil` if there's no Vek spawning at that location.
 
@@ -365,7 +366,6 @@ end
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `point` | userdata | Spawn point location to remove |
-| `mission` | table | (Optional) Current mission table. If you have a reference to the current mission table, you can pass it here to spare the function from having to fetch it itself. Leave as `nil` otherwise. |
 
 Removes the vek spawn at the specified location. The vek that was supposed to be spawned will not appear on the game board. Does nothing if there's no vek spawning at that location.
 
@@ -382,13 +382,53 @@ Mission:RemoveSpawnPoint(Point(3, 5))
 |---------------|------|-------------|
 | `point` | userdata | Spawn point location to be moved |
 | `to` | userdata | Location to move the spawn point to. |
-| `mission` | table | (Optional) Current mission table. If you have a reference to the current mission table, you can pass it here to spare the function from having to fetch it itself. Leave as `nil` otherwise. |
 
 Moves the specified spawn point to the specified location. Does nothing if there's no vek spawning at that location.
 
 Example:
 ```lua
 Mission:MoveSpawnPoint(Point(3, 5), Point(3, 6))
+```
+
+***
+
+### `Mission:ChangeSpawnPointPawnType`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `point` | userdata | Spawn point location to be changed |
+| `newPawnType` | string | Type of the pawn that will be spawned at this spawn point |
+
+Changes the type of pawn that will be spawned at the specfiied location. Has no effect if the specified location is not an existing spawn point.
+
+Example:
+```lua
+Mission:ChangeSpawnPointPawnType(Point(3, 5), "Leaper1")
+```
+
+***
+
+### `Mission:ModifySpawnPoint`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `point` | userdata | Spawn point location to be changed |
+| `newSpawnData` | table | Table containig new values for the spawn point |
+
+Modifies the specified spawn point, setting its properties to the values specified in the table passed in argument. Useful when you need to modify several properties of a single spawn point at once. This function has no effect if the specified location is not an existing spawn point.
+
+Valid fields for the table passed in argument are:
+- `type` - sets the type of the pawn that will spawn at this spawn point. Equivalent to using `Mission:ChangeSpawnPointPawn`
+- `location` - changes the location of this spawn point. Equivalent to using `Mission:MoveSpawnPoint`
+- `turns` - overwrites the internal value storing how long the spawn point has been on the board (can be used to figure out how many times it's been blocked)
+
+
+Example:
+```lua
+Mission:ModifySpawnPoint(Point(3, 5), {
+	location = Point(5, 3),
+	type = "Leaper1"
+})
 ```
 
 ***
