@@ -5,4 +5,7 @@
   * [[Creating Mods|Creating-Mods]]
 * [[Vanilla API|Vanilla-API]]
 * [[Mod Loader API|Mod-Loader-API]]
+    * [[modApi]]
+    * [[sdlext]]
+    * [[SkillEffect]]
 * [[Mod Loader Hooks|Mod-Loader-Hooks]]
