@@ -25,6 +25,7 @@ Heads up: some documentation has been moved to subpages:
 	* [GetCurrentMission](#getcurrentmission)
 	* [IsTestMechScenario](#istestmechscenario)
 	* [CreatePilotPersonality](#createpilotpersonality)
+	* [Mission:PreprocessSpawningPawn](#missionpreprocessspawningpawn)
 	* [Mission:GetSpawnPointData](#missiongetspawnpointdata)
 	* [Mission:RemoveSpawnPoint](#missionremovespawnpoint)
 	* [Mission:MoveSpawnPoint](#missionmovespawnpoint)
@@ -327,6 +328,27 @@ Personality[id]["Gamestart"] = {
   "This is a dialog line that's played when this is the pilot we're starting the game with.",
   "This is another dialog line. The game selects a random line from this list."
 }
+```
+
+***
+
+### `Mission:PreprocessSpawningPawn`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawn` | userdata | Pawn that will be spawned |
+
+Preprocesses a pawn that will be spawned on the board before its spawn point is created. This function can optionally return a `Point` instance to override the pawn's spawn location.
+
+Default implementation does nothing. This function can be overridden by modded Missions to implement customized spawning logic.
+
+Example:
+```lua
+function MyMission:PreprocessSpawningPawn(pawn)
+	if pawn:GetType() == "Leaper1" then
+		return Point(0, 0) -- force all Leapers to spawn at the top corner of the map during this mission.
+	end
+end
 ```
 
 ***
