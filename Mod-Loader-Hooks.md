@@ -432,7 +432,7 @@ Fired when the player leaves the test mech scenario.
 
 Example:
 ```lua
-modApi:addTestMechEnteredHook(function(mission)
+modApi:addTestMechExitedHook(function(mission)
 	LOG("Player has left the test mech scenario!")
 end)
 ```
@@ -861,3 +861,14 @@ end
 | `open` | boolean | `true` if the console has been opened. `false` if it has been closed. |
 
 Fires when the console is opened or closed.
+
+Example:
+```lua
+sdlext.addConsoleToggledHook(function(open)
+	if open then
+		LOG("Console has been opened")
+	else
+		LOG("Console has been closed")
+	end
+end)
+```
