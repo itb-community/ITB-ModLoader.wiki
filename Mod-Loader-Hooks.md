@@ -47,6 +47,9 @@
 	* [postKeyDownHook](#postkeydownhook)
 	* [postKeyUpHook](#postkeyuphook)
 	* [consoleToggledHook](#consoletoggledhook)
+	* [shiftToggledHook](#shifttoggledhook)
+	* [altToggledHook](#alttoggledhook)
+	* [ctrlToggledHook](#ctrltoggledhook)
 
 ## modApi
 
@@ -869,6 +872,63 @@ sdlext.addConsoleToggledHook(function(open)
 		LOG("Console has been opened")
 	else
 		LOG("Console has been closed")
+	end
+end)
+```
+
+### `shiftToggledHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pressed` | boolean | `true` if the modifier button has been pressed, `false` if released. |
+
+Fires when the Shift modifier button is either pressed or released.
+
+Example:
+```lua
+sdlext.addShiftToggledHook(function(pressed)
+	if pressed then
+		LOG("Shift has been pressed!")
+	else
+		LOG("Shift has been released!")
+	end
+end)
+```
+
+### `altToggledHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pressed` | boolean | `true` if the modifier button has been pressed, `false` if released. |
+
+Fires when the Alt modifier button is either pressed or released.
+
+Example:
+```lua
+sdlext.addAltToggledHook(function(pressed)
+	if pressed then
+		LOG("Alt has been pressed!")
+	else
+		LOG("Alt has been released!")
+	end
+end)
+```
+
+### `ctrlToggledHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pressed` | boolean | `true` if the modifier button has been pressed, `false` if released. |
+
+Fires when the Control modifier button is either pressed or released.
+
+Example:
+```lua
+sdlext.addCtrlToggledHook(function(pressed)
+	if pressed then
+		LOG("Ctrl has been pressed!")
+	else
+		LOG("Ctrl has been released!")
 	end
 end)
 ```
