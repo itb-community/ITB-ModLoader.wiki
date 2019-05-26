@@ -10,6 +10,9 @@
 * [sdlext.showAlertDialog](#sdlextshowalertdialog)
 * [sdlext.showInfoDialog](#sdlextshowinfodialog)
 * [sdlext.showConfirmDialog](#sdlextshowconfirmdialog)
+* [sdlext.isShiftDown](#sdlextisshiftdown)
+* [sdlext.isAltDown](#sdlextisaltdown)
+* [sdlext.isCtrlDown](#sdlextisctrldown)
 
 ***
 
@@ -186,3 +189,21 @@ Shows an undismissable dialog with the specified title and text, and an `OK` but
 Convenience function to display a confirmation dialog.
 
 Shows an undismissable dialog with the specified title and text, and `YES` and `NO` buttons.
+
+***
+
+### `sdlext.isShiftDown`
+
+Returns true if either left or right Shift modifier button is being held down.
+
+***
+
+### `sdlext.isAltDown`
+
+Returns true if either left or right Alt modifier button is being held down.
+
+***
+
+### `sdlext.isCtrlDown`
+
+Returns true if either left or right Control modifier button is being held down.
