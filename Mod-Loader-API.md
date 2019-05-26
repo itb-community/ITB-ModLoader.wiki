@@ -31,6 +31,8 @@ Heads up: some documentation has been moved to subpages:
 * [Mission:ChangeSpawnPointPawnType](#missionchangespawnpointpawntype)
 * [Mission:ModifySpawnPoint](#missionmodifyspawnpoint)
 * [GetParentPath](#getparentpath)
+* [UpdateSaveData](#updatesavedata)
+* [Pawn:ClearUndoMove](#pawnclearundomove)
 
 ## Global
 
@@ -475,4 +477,36 @@ LOG(GetParentPath("some_mod/cool_path/my_module"))
 -- returns the path to the file that is being loaded
 local dir = GetParentPath(...)
 require(dir .. "another_module")
+```
+
+***
+
+### `UpdateSaveData`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `fn` | function | Function that receives and manipulates the loaded save data |
+
+Loads the current save file into a table and passes it to the function received in argument. This allows limited save file manipulation, mostly to make runtime changes "stick" when reloading the game. Keep in mind that not all data can be modified at runtime, meaning that the actual game state will overwrite your changes to the save file the next time the game decides to save.
+
+Example:
+```lua
+UpdateSaveData(function(save)
+	-- Set reputation to 1000
+	-- No way to modify the runtime reputation value through lua, so
+	-- this change will be overwritten by the game.
+	save.SquadData.money = 1000
+end)
+```
+
+***
+
+### `Pawn:ClearUndoMove`
+
+Clear's the pawn's undoable flag, so that its most recent move cannot be undone by the player. Useful to prevent undo abuse with some modded weapons / move skills.
+
+Example:
+```lua
+local pawn = Game:GetPawn(1) -- grab some pawn userdata reference
+pawn:ClearUndoMove()
 ```
