@@ -122,11 +122,23 @@ Signature: `int GetArmedWeaponId()`
 
 For player-controlled Pawns and while in targeting mode, returns index of the weapon that the player is currently aiming. Returns `-1` otherwise.
 
-### ~GetCustomPositionScore~
+### GetCustomPositionScore
 
-### ~GetDangerScore~
+Signature: `int GetCustomPositionScore(Point)`
 
-### ~GetDeathEffect~
+Calculates custom score for the pawn's positioning for the given point.
+
+### GetDangerScore
+
+Signature: `int GetDangerScore()`
+
+Returns danger score for the pawn. Appears to return -10 for all pawns. Oddly enough, used in positioning scoring algorithm to determine score of tiles that are targeted by a queued attack. So you can use that to make suicidal enemies, or ones that prioritize attacking over their own safety.
+
+### GetDeathEffect
+
+Signature: `SkillEffect GetDeathEffect()`
+
+Returns a SkillEffect that's supposed to be executed once the pawn dies. This is a function defined on the Pawn table, not userdata.
 
 ### GetHealth
 
@@ -245,9 +257,17 @@ Signature: `boolean IsActive()`
 
 Returns `true` if this Pawn can still move this turn. `false` if this Pawn has already moved this turn.
 
-### ~IsAvoidingMines~
+### IsAvoidingMines
 
-### ~IsBusy~
+Signature: `boolean IsAvoidingMines()`
+
+Returns `true` if this Pawn tries to avoid mines when selecting tiles for movement. This is generally set to false for all pawns, except mine-laying bots on Pinnacle island.
+
+### IsBusy
+
+Signature: `boolean IsBusy()`
+
+Probably behaves similarly to `Board:IsBusy()`, which returns true as long as there's an action happening on the board, such as a pawn moving, vek burrowing out, weapon firing, etc.
 
 ### IsDamaged
 
@@ -340,7 +360,11 @@ Signature: `boolean IsTeleporter()`
 
 Returns `true` if this Pawn moves by teleporting directly to its destination. `false` otherwise.
 
-### ~IsUndoPossible~
+### IsUndoPossible
+
+Signature: `boolean IsUndoPossible()`
+
+Returns `true` if the Pawn's action can be undone. False otherwise.
 
 ### IsWeaponArmed
 
@@ -417,7 +441,11 @@ Signature: `void SetMech()`
 
 Sets the type of the unit to mech. Gives the pawn the `Repair` skill.
 
-### ~SetMissionCritical~
+### SetMissionCritical
+
+Signature: `void SetMissionCritical(boolean)`
+
+Appears to have no effect.
 
 ### SetMoveSpeed
 
@@ -457,7 +485,11 @@ Signature: `void SetPowered(boolean)`
 
 Settings this to `false` causes the Pawn to become permanently inactive, until set back to `true`. The Pawn will not become active during its turn, and its animation will be suspended.
 
-### ~SetPriorityTarget~
+### SetPriorityTarget
+
+Signature: `void SetPriorityTarget(Point)`
+
+Limits targeting area of the Pawn to the specified point. Appears to have no effect on player-controlled units.
 
 ### SetShield
 
