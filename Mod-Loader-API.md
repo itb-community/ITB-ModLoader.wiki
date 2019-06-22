@@ -2,7 +2,7 @@ Heads up: some documentation has been moved to subpages:
 * [[modApi]]
 * [[sdlext]]
 
-## Table of Contents
+# Table of Contents
 
 * [GetScreenCenter](#getscreencenter)
 * [GetHangarOrigin](#gethangarorigin)
@@ -36,35 +36,35 @@ Heads up: some documentation has been moved to subpages:
 
 &nbsp;
 
-## Global
+# Global
 
-***
+&nbsp;
 
-### `GetScreenCenter`
+## `GetScreenCenter`
 
 Returns a `Point` center of the screen.
 
-***
+&nbsp;
 
-### `GetHangarOrigin`
+## `GetHangarOrigin`
 
 Returns a `Point` representing hangar origin - a reference point that can be used by modded UI to position itself in the hangar in relation to game's own UI.
 
-***
+&nbsp;
 
-### `HangarGetSelectedMechs`
+## `HangarGetSelectedMechs`
 
 Returns a list of pawn types that constitute the currently selected squad. Only works in the hangar.
 
-***
+&nbsp;
 
-### `GetRealDifficulty`
+## `GetRealDifficulty`
 
 Returns the real difficulty used by the game (the one used to calculate score). This is a direct reference to the original `GetDifficulty` function.
 
-***
+&nbsp;
 
-### `SetDifficulty`
+## `SetDifficulty`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -83,9 +83,9 @@ Example:
 SetDifficulty(DIFF_VERY_HARD)
 ```
 
-***
+&nbsp;
 
-### `AddDifficulty`
+## `AddDifficulty`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -110,9 +110,9 @@ AddDifficulty(
 )
 ```
 
-***
+&nbsp;
 
-### `GetDifficultyId`
+## `GetDifficultyId`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -125,9 +125,9 @@ Example:
 LOG(GetDifficultyId(DIFF_EASY)) -- prints DIFF_EASY
 ```
 
-***
+&nbsp;
 
-### `GetBaselineDifficulty`
+## `GetBaselineDifficulty`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -142,9 +142,9 @@ Example:
 LOG(GetBaselineDifficulty(DIFF_VERY_HARD)) -- prints value of DIFF_HARD
 ```
 
-***
+&nbsp;
 
-### `IsVanillaDifficultyLevel`
+## `IsVanillaDifficultyLevel`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -152,9 +152,9 @@ LOG(GetBaselineDifficulty(DIFF_VERY_HARD)) -- prints value of DIFF_HARD
 
 Returns `true` if the level specified in argument is a vanilla difficulty level (`DIFF_EASY`, `DIFF_NORMAL`, `DIFF_HARD`), accounting for shifting done by `AddDifficulty`.
 
-***
+&nbsp;
 
-### `InterpolateColor`
+## `InterpolateColor`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -171,9 +171,9 @@ local c2 = sdl.rgb(0, 0, 255) -- blue
 local c3 = InterpolateColor(c1, c2, 0.66) -- purple (84, 0, 168)
 ```
 
-***
+&nbsp;
 
-### `IsColorEqual`
+## `IsColorEqual`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -189,9 +189,9 @@ local c2 = sdl.rgb(0, 0, 255) -- blue
 LOG(IsColorEqual(c1, c2)) -- prints 'false'
 ```
 
-***
+&nbsp;
 
-### `compare_tables`
+## `compare_tables`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -200,9 +200,9 @@ LOG(IsColorEqual(c1, c2)) -- prints 'false'
 
 Compares two distinct tables for equality, checking member table fields recursively using the same function. Fields that cannot be compared (eg. userdata) are ignored. Does not explicitly account for metatables. Returns `true` if both tables hold the same data, `false` otherwise.
 
-***
+&nbsp;
 
-### `list_indexof`
+## `list_indexof`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -211,18 +211,18 @@ Compares two distinct tables for equality, checking member table fields recursiv
 
 Returns index of the `value` object in the specified list, or `nil` if not found.
 
-***
+&nbsp;
 
-### `rect_intersects`
+## `rect_intersects`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `r1` | rect | First rect to test for intersection |
 | `r2` | rect | Second rect to test for intersection |
 
-***
+&nbsp;
 
-### `table:OnSerializationStart`
+## `table:OnSerializationStart`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -250,9 +250,9 @@ funtion MyMission:OnSerializationStart(t)
 end
 ```
 
-***
+&nbsp;
 
-### `table:OnSerializationEnd`
+## `table:OnSerializationEnd`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -276,9 +276,9 @@ function MyMission:OnSerializationEnd(t)
 end
 ```
 
-***
+&nbsp;
 
-### `RegisterRepairIconReplacement`
+## `RegisterRepairIconReplacement`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -295,27 +295,27 @@ Example:
 RegisterRepairIconReplacement("Original", "img/weapons/repair_mantis.png")
 ```
 
-***
+&nbsp;
 
-### `GetCurrentRegion`
+## `GetCurrentRegion`
 
 Returns a savedata table holding information about the region the player is currently in. Returns `nil` when not in a mission.
 
-***
+&nbsp;
 
-### `GetCurrentMission`
+## `GetCurrentMission`
 
 Returns a savedata table holding information about the current mission. Returns `nil` when not in a mission.
 
-***
+&nbsp;
 
-### `IsTestMechScenario`
+## `IsTestMechScenario`
 
 Returns `true` if the player is in the test mech scenario. `false` otherwise.
 
-***
+&nbsp;
 
-### `CreatePilotPersonality`
+## `CreatePilotPersonality`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -335,9 +335,9 @@ Personality[id]["Gamestart"] = {
 }
 ```
 
-***
+&nbsp;
 
-### `Mission:PreprocessSpawningPawn`
+## `Mission:PreprocessSpawningPawn`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -358,9 +358,9 @@ function MyMission:PreprocessSpawningPawn(pawn)
 end
 ```
 
-***
+&nbsp;
 
-### `Mission:GetSpawnPointData`
+## `Mission:GetSpawnPointData`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -388,9 +388,9 @@ else
 end
 ```
 
-***
+&nbsp;
 
-### `Mission:RemoveSpawnPoint`
+## `Mission:RemoveSpawnPoint`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -403,9 +403,9 @@ Example:
 Mission:RemoveSpawnPoint(Point(3, 5))
 ```
 
-***
+&nbsp;
 
-### `Mission:MoveSpawnPoint`
+## `Mission:MoveSpawnPoint`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -419,9 +419,9 @@ Example:
 Mission:MoveSpawnPoint(Point(3, 5), Point(3, 6))
 ```
 
-***
+&nbsp;
 
-### `Mission:ChangeSpawnPointPawnType`
+## `Mission:ChangeSpawnPointPawnType`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -435,9 +435,9 @@ Example:
 Mission:ChangeSpawnPointPawnType(Point(3, 5), "Leaper1")
 ```
 
-***
+&nbsp;
 
-### `Mission:ModifySpawnPoint`
+## `Mission:ModifySpawnPoint`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -460,9 +460,9 @@ Mission:ModifySpawnPoint(Point(3, 5), {
 })
 ```
 
-***
+&nbsp;
 
-### `GetParentPath`
+## `GetParentPath`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -481,9 +481,9 @@ local dir = GetParentPath(...)
 require(dir .. "another_module")
 ```
 
-***
+&nbsp;
 
-### `UpdateSaveData`
+## `UpdateSaveData`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -499,16 +499,4 @@ UpdateSaveData(function(save)
 	-- this change will be overwritten by the game.
 	save.SquadData.money = 1000
 end)
-```
-
-***
-
-### `Pawn:ClearUndoMove`
-
-Clear's the pawn's undoable flag, so that its most recent move cannot be undone by the player. Useful to prevent undo abuse with some modded weapons / move skills.
-
-Example:
-```lua
-local pawn = Game:GetPawn(1) -- grab some pawn userdata reference
-pawn:ClearUndoMove()
 ```
