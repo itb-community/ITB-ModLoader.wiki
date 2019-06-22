@@ -17,6 +17,7 @@ List of functions:
 - [IsArmor](#isarmor)
 - [GetQueued](#getqueued)
 - [IsQueued](#isqueued)
+- [ApplyDamage](#applyDamage)
 
 &nbsp;
 
@@ -66,4 +67,14 @@ Behaves the same way as vanilla `SetPowered`, except saves the game immediately 
 Signature: `boolean IsPowered()`
 
 Returns `true` if the pawn is powered and able to act. `false` otherwise.
+Returns `nil` if called while not in a mission.
+
+&nbsp;
+
+## `ApplyDamage`
+
+Signature: `Point ApplyDamage(SpaceDamage)`
+
+Applies a SpaceDamage event directly to the pawn instead of it's tile.
+
 Returns `nil` if called while not in a mission.
