@@ -14,7 +14,7 @@
 * [sdlext.isAltDown](#sdlextisaltdown)
 * [sdlext.isCtrlDown](#sdlextisctrldown)
 
-***
+&nbsp;
 
 ## sdlext
 
