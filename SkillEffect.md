@@ -1,17 +1,17 @@
 ## Table of Contents
 
-* [`SkillEffect:AddQueuedAirStrike`](#skilleffectaddqueuedairstrike)
-* [`SkillEffect:AddQueuedAnimation`](#skilleffectaddqueuedanimation)
-* [`SkillEffect:AddQueuedBoardshake`](#skilleffectaddqueuedboardshake)
-* [`SkillEffect:AddQueuedBounce`](#skilleffectaddqueuedbounce)
-* [`SkillEffect:AddQueuedDelay`](#skilleffectaddqueueddelay)
-* [`SkillEffect:AddQueuedDropper`](#skilleffectaddqueueddropper)
-* [`SkillEffect:AddQueuedEmitter`](#skilleffectaddqueuedemitter)
-* [`SkillEffect:AddQueuedGrapple`](#skilleffectaddqueuedgrapple)
-* [`SkillEffect:AddQueuedLeap`](#skilleffectaddqueuedleap)
-* [`SkillEffect:AddQueuedSound`](#skilleffectaddqueuedsound)
-* [`SkillEffect:GetMetadata`](#skilleffectgetmetadata)
-* [`SkillEffect:GetQueuedMetadata`](#skilleffectgetqueuedmetadata)
+* [SkillEffect:AddQueuedAirStrike](#skilleffectaddqueuedairstrike)
+* [SkillEffect:AddQueuedAnimation](#skilleffectaddqueuedanimation)
+* [SkillEffect:AddQueuedBoardshake](#skilleffectaddqueuedboardshake)
+* [SkillEffect:AddQueuedBounce](#skilleffectaddqueuedbounce)
+* [SkillEffect:AddQueuedDelay](#skilleffectaddqueueddelay)
+* [SkillEffect:AddQueuedDropper](#skilleffectaddqueueddropper)
+* [SkillEffect:AddQueuedEmitter](#skilleffectaddqueuedemitter)
+* [SkillEffect:AddQueuedGrapple](#skilleffectaddqueuedgrapple)
+* [SkillEffect:AddQueuedLeap](#skilleffectaddqueuedleap)
+* [SkillEffect:AddQueuedSound](#skilleffectaddqueuedsound)
+* [SkillEffect:GetMetadata](#skilleffectgetmetadata)
+* [SkillEffect:GetQueuedMetadata](#skilleffectgetqueuedmetadata)
 
 &nbsp;
 
