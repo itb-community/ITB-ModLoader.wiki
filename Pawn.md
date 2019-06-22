@@ -38,6 +38,8 @@ Signature: `boolean IsNeutral()`
 Returns `true` if the pawn is neutral. `false` otherwise.
 Returns `nil` if called while not in a mission.
 
+&nbsp;
+
 ## `SetPowered`
 
 Signature: `void SetPowered(boolean)`
