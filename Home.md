@@ -8,4 +8,5 @@
     * [[modApi]]
     * [[sdlext]]
     * [[SkillEffect]]
+    * [[Pawn]]
 * [[Mod Loader Hooks|Mod-Loader-Hooks]]
