@@ -7,6 +7,7 @@ For a page about the `Pawn` class as defined in vanilla version of the game, see
 &nbsp;
 
 List of functions:
+- [ClearUndoMove](#clearundomove)
 - [SetNeutral](#setneutral)
 - [IsNeutral](#isneutral)
 - [SetPowered](#setpowered)
@@ -20,6 +21,18 @@ List of functions:
 &nbsp;
 
 # Functions
+
+&nbsp;
+
+## `ClearUndoMove`
+
+Clear's the pawn's undoable flag, so that its most recent move cannot be undone by the player. Useful to prevent undo abuse with some modded weapons / move skills.
+
+Example:
+```lua
+local pawn = Game:GetPawn(1) -- grab some pawn userdata reference
+pawn:ClearUndoMove()
+```
 
 &nbsp;
 
