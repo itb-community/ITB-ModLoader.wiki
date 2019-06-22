@@ -19,28 +19,34 @@ List of functions:
 
 &nbsp;
 
-## Functions
+# Functions
 
-### SetNeutral
+&nbsp;
+
+## `SetNeutral`
 
 Signature: `void SetNeutral(boolean)`
 
 Behaves the same way as vanilla `SetNeutral`, except saves the game immediately if the operation succeeds.
 
-### IsNeutral
+&nbsp;
+
+## `IsNeutral`
 
 Signature: `boolean IsNeutral()`
 
 Returns `true` if the pawn is neutral. `false` otherwise.
 Returns `nil` if called while not in a mission.
 
-### SetPowered
+## `SetPowered`
 
 Signature: `void SetPowered(boolean)`
 
 Behaves the same way as vanilla `SetPowered`, except saves the game immediately if the operation succeeds.
 
-### IsPowered
+&nbsp;
+
+## `IsPowered`
 
 Signature: `boolean IsPowered()`
 
