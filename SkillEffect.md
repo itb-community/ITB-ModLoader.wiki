@@ -1,4 +1,4 @@
-## Table of Contents
+# Table of Contents
 
 * [SkillEffect:AddQueuedAirStrike](#skilleffectaddqueuedairstrike)
 * [SkillEffect:AddQueuedAnimation](#skilleffectaddqueuedanimation)
@@ -15,71 +15,61 @@
 
 &nbsp;
 
-## SkillEffect
+# SkillEffect
 
 &nbsp;
 
-### `SkillEffect:AddQueuedAirStrike`
+## `SkillEffect:AddQueuedAirStrike`
 
 Adds a queued air strike to the skill effect.
 
-***
 
-### `SkillEffect:AddQueuedAnimation`
+## `SkillEffect:AddQueuedAnimation`
 
 Adds a queued animation to the skill effect.
 
-***
 
-### `SkillEffect:AddQueuedBoardshake`
+## `SkillEffect:AddQueuedBoardshake`
 
 Adds a queued board shake to the skill effect.
 
-***
 
-### `SkillEffect:AddQueuedBounce`
+## `SkillEffect:AddQueuedBounce`
 
 Adds a queued bounce to the skill effect.
 
-***
 
-### `SkillEffect:AddQueuedDelay`
+## `SkillEffect:AddQueuedDelay`
 
 Adds a queued delay to the skill effect.
 
-***
 
-### `SkillEffect:AddQueuedDropper`
+## `SkillEffect:AddQueuedDropper`
 
 Adds a queued dropper to the skill effect.
 
-***
 
-### `SkillEffect:AddQueuedEmitter`
+## `SkillEffect:AddQueuedEmitter`
 
 Adds a queued emitter to the skill effect.
 
-***
 
-### `SkillEffect:AddQueuedGrapple`
+## `SkillEffect:AddQueuedGrapple`
 
 Adds a queued grappling attack to the skill effect.
 
-***
 
-### `SkillEffect:AddQueuedLeap`
+## `SkillEffect:AddQueuedLeap`
 
 Adds a queued leap to the skill effect.
 
-***
 
-### `SkillEffect:AddQueuedSound`
+## `SkillEffect:AddQueuedSound`
 
 Adds a queued sound to the skill effect.
 
-***
 
-### `SkillEffect:GetMetadata`
+## `SkillEffect:GetMetadata`
 
 Extracts metadata from the skill effect's damage list instance and returns it as a list of tables.
 Each index in the list corresponds to a `SpaceDamage` instance in the skill effect's damage list. If the damage list is empty (skill effect consists only of queued attacks), the metadata list is also be empty.
@@ -116,8 +106,7 @@ for i, v in ipairs(metadata) do
 end
 ```
 
-***
 
-### `SkillEffect:GetQueuedMetadata`
+## `SkillEffect:GetQueuedMetadata`
 
 See [`SkillEffect:GetMetadata`](#skilleffectgetmetadata) - this does the same thing, except for queued `SpaceDamage` instances.
