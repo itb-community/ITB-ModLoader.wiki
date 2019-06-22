@@ -1,4 +1,4 @@
-## Table of Contents
+# Table of Contents
 
 * [sdlext.isConsoleOpen](#sdlextisconsoleopen)
 * [sdlext.isMainMenu](#sdlextismainmenu)
@@ -16,37 +16,37 @@
 
 &nbsp;
 
-## sdlext
+# sdlext
 
 ### `sdlext.isConsoleOpen`
 
 Returns `true` if console is currently open. `false` otherwise.
 
-***
+&nbsp;
 
 ### `sdlext.isMainMenu`
 
 Returns `true` if the player is currently in the main menu. `false` otherwise.
 
-***
+&nbsp;
 
 ### `sdlext.isHangar`
 
 Returns `true` if the player is currently in the hangar. `false` otherwise.
 
-***
+&nbsp;
 
 ### `sdlext.isGame`
 
 Returns `true` if the player is currently in a game. `false` otherwise.
 
-***
+&nbsp;
 
 ### `sdlext.getUiRoot`
 
 Returns the root UI element.
 
-***
+&nbsp;
 
 ### `sdlext.showDialog`
 
@@ -98,7 +98,7 @@ sdlext.showDialog(function(ui, quit)
 end)
 ```
 
-***
+&nbsp;
 
 ### `sdlext.showTextDialog`
 
@@ -121,7 +121,7 @@ sdlext.showTextDialog(
 )
 ```
 
-***
+&nbsp;
 
 ### `sdlext.showAlertDialog`
 
@@ -158,7 +158,7 @@ sdlext.showAlertDialog(
 )
 ```
 
-***
+&nbsp;
 
 ### `sdlext.showInfoDialog`
 
@@ -174,7 +174,7 @@ Convenience function to display an information dialog.
 
 Shows an undismissable dialog with the specified title and text, and an `OK` button.
 
-***
+&nbsp;
 
 ### `sdlext.showConfirmDialog`
 
@@ -190,19 +190,19 @@ Convenience function to display a confirmation dialog.
 
 Shows an undismissable dialog with the specified title and text, and `YES` and `NO` buttons.
 
-***
+&nbsp;
 
 ### `sdlext.isShiftDown`
 
 Returns true if either left or right Shift modifier button is being held down.
 
-***
+&nbsp;
 
 ### `sdlext.isAltDown`
 
 Returns true if either left or right Alt modifier button is being held down.
 
-***
+&nbsp;
 
 ### `sdlext.isCtrlDown`
 
