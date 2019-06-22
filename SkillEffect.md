@@ -17,7 +17,7 @@
 
 ## SkillEffect
 
-***
+&nbsp;
 
 ### `SkillEffect:AddQueuedAirStrike`
 
