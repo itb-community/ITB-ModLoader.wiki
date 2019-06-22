@@ -1,4 +1,4 @@
-## Table of Contents
+# Table of Contents
 
 * modApi
 	* [preMissionAvailableHook](#premissionavailablehook)
@@ -26,6 +26,11 @@
 	* [preprocessVekRetreatHook](#preprocessvekretreathook)
 	* [processvekRetreatHook](#processvekretreathook)
 	* [postprocessVekRetreatHook](#postprocessvekretreathook)
+
+
+&nbsp;
+
+
 * sdlext
 	* [settingsChangedHook](#settingschangedhook)
 	* [continueClickHook](#continueclickhook)
@@ -51,9 +56,13 @@
 	* [altToggledHook](#alttoggledhook)
 	* [ctrlToggledHook](#ctrltoggledhook)
 
-## modApi
+&nbsp;
 
-### `preMissionAvailableHook`
+# modApi
+
+&nbsp;
+
+## `preMissionAvailableHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -70,8 +79,9 @@ end
 modApi:addPreMissionAvailableHook(hook)
 ```
 
+&nbsp;
 
-### `postMissionAvailableHook`
+## `postMissionAvailableHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -88,8 +98,9 @@ end
 modApi:addPostMissionAvailableHook(hook)
 ```
 
+&nbsp;
 
-### `preEnvironmentHook`
+## `preEnvironmentHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -106,8 +117,9 @@ end
 modApi:addPreEnvironmentHook(hook)
 ```
 
+&nbsp;
 
-### `postEnvironmentHook`
+## `postEnvironmentHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -124,8 +136,9 @@ end
 modApi:addPostEnvironmentHook(hook)
 ```
 
+&nbsp;
 
-### `nextTurnHook`
+## `nextTurnHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -144,8 +157,9 @@ end
 modApi:addNextTurnHook(hook)
 ```
 
+&nbsp;
 
-### `missionUpdateHook`
+## `missionUpdateHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -162,8 +176,9 @@ end
 modApi:addMissionUpdateHook(hook)
 ```
 
+&nbsp;
 
-### `missionStartHook`
+## `missionStartHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -180,8 +195,9 @@ end
 modApi:addMissionStartHook(hook)
 ```
 
+&nbsp;
 
-### `missionEndHook`
+## `missionEndHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -200,8 +216,9 @@ end
 modApi:addMissionEndHook(hook)
 ```
 
+&nbsp;
 
-### `missionNextPhaseCreatedHook`
+## `missionNextPhaseCreatedHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -219,8 +236,9 @@ end
 modApi:addMissionNextPhaseCreatedHook(hook)
 ```
 
+&nbsp;
 
-### `voiceEventHook`
+## `voiceEventHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -246,8 +264,9 @@ end
 modApi:addVoiceEventHook(hook)
 ```
 
+&nbsp;
 
-### `preIslandSelectionHook`
+## `preIslandSelectionHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -265,8 +284,9 @@ end
 modApi:addPreIslandSelectionHook(hook)
 ```
 
+&nbsp;
 
-### `postIslandSelectionHook`
+## `postIslandSelectionHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -284,8 +304,9 @@ end
 modApi:addPostIslandSelectionHook(hook)
 ```
 
+&nbsp;
 
-### `preStartGameHook`
+## `preStartGameHook`
 
 Fired right after the player exits the hangar and right after mods are loaded, but before game variables are set up (`GAME`, `Game`, `GameData`, `SquadData`, `RegionData`, etc.)
 
@@ -298,8 +319,9 @@ end
 modApi:addPreStartGameHook(hook)
 ```
 
+&nbsp;
 
-### `postStartGameHook`
+## `postStartGameHook`
 
 Fired after the player exits the hangar and game variables are set up (`GAME`, `Game`, `GameData`, `SquadData`, `RegionData`, etc.).
 
@@ -312,8 +334,9 @@ end
 modApi:addPostStartGameHook(hook)
 ```
 
+&nbsp;
 
-### `preLoadGameHook`
+## `preLoadGameHook`
 
 Fired after mods are loaded, but before savegame data is loaded. Triggers when pressing "Continue" and when resetting turn.
 
@@ -326,8 +349,9 @@ end
 modApi:addPreLoadGameHook(hook)
 ```
 
+&nbsp;
 
-### `postLoadGameHook`
+## `postLoadGameHook`
 
 Fired after savegame data is loaded. Triggers when pressing "Continue" and when resetting turn.
 
@@ -340,8 +364,9 @@ end
 modApi:addPostLoadGameHook(hook)
 ```
 
+&nbsp;
 
-### `saveGameHook`
+## `saveGameHook`
 
 Fired before the game is saved.
 
@@ -354,8 +379,9 @@ end
 modApi:addSaveGameHook(hook)
 ```
 
+&nbsp;
 
-### `vekSpawnAddedHook`
+## `vekSpawnAddedHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -375,8 +401,9 @@ end
 modApi:addVekSpawnAddedHook(hook)
 ```
 
+&nbsp;
 
-### `vekSpawnRemovedHook`
+## `vekSpawnRemovedHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -396,8 +423,9 @@ end
 modApi:addVekSpawnRemovedHook(hook)
 ```
 
+&nbsp;
 
-### `modsLoadedHook`
+## `modsLoadedHook`
 
 Fired when all enabled mods have been loaded.
 
@@ -408,8 +436,9 @@ modApi:addModsLoadedHook(function()
 end)
 ```
 
+&nbsp;
 
-### `testMechEnteredHook`
+## `testMechEnteredHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -424,8 +453,9 @@ modApi:addTestMechEnteredHook(function(mission)
 end)
 ```
 
+&nbsp;
 
-### `testMechExitedHook`
+## `testMechExitedHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -440,8 +470,9 @@ modApi:addTestMechExitedHook(function(mission)
 end)
 ```
 
+&nbsp;
 
-### `preprocessVekRetreatHook`
+## `preprocessVekRetreatHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -458,8 +489,9 @@ modApi:addPreprocessVekRetreatHook(function(mission, endFx)
 end)
 ```
 
+&nbsp;
 
-### `processVekRetreatHook`
+## `processVekRetreatHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -480,8 +512,9 @@ modApi:addProcessVekRetreatHook(function(mission, endFx, pawn)
 end)
 ```
 
+&nbsp;
 
-### `postprocessVekRetreatHook`
+## `postprocessVekRetreatHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -502,8 +535,9 @@ end)
 
 ## sdlext
 
+&nbsp;
 
-### `settingsChangedHook`
+## `settingsChangedHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -521,8 +555,9 @@ sdlext.addSettingsChangedHook(function(old, new)
 end)
 ```
 
+&nbsp;
 
-### `continueClickHook`
+## `continueClickHook`
 
 Fired when the Continue button in main menu is clicked.
 
@@ -535,8 +570,9 @@ sdlext.addContinueClickHook(function()
 end)
 ```
 
+&nbsp;
 
-### `newGameClickHook`
+## `newGameClickHook`
 
 Fired when the New Game button in main menu is clicked (does not account for the confirmation popup when trying to start a new game while still having a game you can return to -- for that, use [`mainMenuLeavingHook`](#mainmenuleavinghook)).
 
@@ -549,8 +585,9 @@ sdlext.addNewGameClickHook(function()
 end)
 ```
 
+&nbsp;
 
-### `uiRootCreatedHook`
+## `uiRootCreatedHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -570,8 +607,9 @@ sdlext.addUiRootCreatedHook(function(screen, uiRoot)
 end)
 ```
 
+&nbsp;
 
-### `mainMenuEnteredHook`
+## `mainMenuEnteredHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -590,8 +628,9 @@ sdlext.addMainMenuEnteredHook(function(screen, wasHangar, wasGame)
 end)
 ```
 
+&nbsp;
 
-### `mainMenuExitedHook`
+## `mainMenuExitedHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -608,8 +647,9 @@ sdlext.addMainMenuExitedHook(function(screen)
 end)
 ```
 
+&nbsp;
 
-### `mainMenuLeavingHook`
+## `mainMenuLeavingHook`
 
 Fired when the player starts leaving the main menu screen.
 
@@ -622,8 +662,9 @@ sdlext.addMainMenuLeavingHook(function()
 end)
 ```
 
+&nbsp;
 
-### `hangarEnteredHook`
+## `hangarEnteredHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -640,8 +681,9 @@ sdlext.addHangarEnteredHook(function(screen)
 end)
 ```
 
+&nbsp;
 
-### `hangarExitedHook`
+## `hangarExitedHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -658,8 +700,9 @@ sdlext.addHangarExitedHook(function(screen)
 end)
 ```
 
+&nbsp;
 
-### `hangarLeavingHook`
+## `hangarLeavingHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -676,8 +719,9 @@ sdlext.addHangarLeavingHook(function(startGame)
 end)
 ```
 
+&nbsp;
 
-### `gameEnteredHook`
+## `gameEnteredHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -694,8 +738,9 @@ sdlext.addGameEnteredHook(function(screen)
 end)
 ```
 
+&nbsp;
 
-### `gameExitedHook`
+## `gameExitedHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -712,8 +757,9 @@ sdlext.addGameExitedHook(function(screen)
 end)
 ```
 
+&nbsp;
 
-### `frameDrawnHook`
+## `frameDrawnHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -730,8 +776,9 @@ sdlext.addFrameDrawnHook(function(screen)
 end)
 ```
 
+&nbsp;
 
-### `windowVisibleHook`
+## `windowVisibleHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -754,8 +801,9 @@ sdlext.addWindowVisibleHook(function(screen, wx, wy, ww, wh)
 end)
 ```
 
+&nbsp;
 
-### `gameWindowResizedHook`
+## `gameWindowResizedHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -773,8 +821,9 @@ sdlext.addGameWindowResizedHook(function(screen, oldSize)
 end)
 ```
 
+&nbsp;
 
-### `preKeyDownHook`
+## `preKeyDownHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -795,8 +844,9 @@ sdlext.addPreKeyDownHook(function(keycode)
 end
 ```
 
+&nbsp;
 
-### `preKeyUpHook`
+## `preKeyUpHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -817,8 +867,9 @@ sdlext.addPreKeyUpHook(function(keycode)
 end
 ```
 
+&nbsp;
 
-### `postKeyDownHook`
+## `postKeyDownHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -837,8 +888,9 @@ sdlext.addPostKeyDownHook(function(keycode)
 end
 ```
 
+&nbsp;
 
-### `postKeyUpHook`
+## `postKeyUpHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -856,8 +908,9 @@ sdlext.addPostKeyUpHook(function(keycode)
 	LOG("Released key: " .. keycode)
 end
 ```
+&nbsp;
 
-### `consoleToggledHook`
+## `consoleToggledHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -875,8 +928,9 @@ sdlext.addConsoleToggledHook(function(open)
 	end
 end)
 ```
+&nbsp;
 
-### `shiftToggledHook`
+## `shiftToggledHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -894,8 +948,9 @@ sdlext.addShiftToggledHook(function(pressed)
 	end
 end)
 ```
+&nbsp;
 
-### `altToggledHook`
+## `altToggledHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -913,8 +968,9 @@ sdlext.addAltToggledHook(function(pressed)
 	end
 end)
 ```
+&nbsp;
 
-### `ctrlToggledHook`
+## `ctrlToggledHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
