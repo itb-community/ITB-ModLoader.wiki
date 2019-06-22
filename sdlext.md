@@ -48,7 +48,7 @@ Returns the root UI element.
 
 &nbsp;
 
-### `sdlext.showDialog`
+## `sdlext.showDialog`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -100,7 +100,7 @@ end)
 
 &nbsp;
 
-### `sdlext.showTextDialog`
+## `sdlext.showTextDialog`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -123,7 +123,7 @@ sdlext.showTextDialog(
 
 &nbsp;
 
-### `sdlext.showAlertDialog`
+## `sdlext.showAlertDialog`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -160,7 +160,7 @@ sdlext.showAlertDialog(
 
 &nbsp;
 
-### `sdlext.showInfoDialog`
+## `sdlext.showInfoDialog`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -176,7 +176,7 @@ Shows an undismissable dialog with the specified title and text, and an `OK` but
 
 &nbsp;
 
-### `sdlext.showConfirmDialog`
+## `sdlext.showConfirmDialog`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -192,18 +192,18 @@ Shows an undismissable dialog with the specified title and text, and `YES` and `
 
 &nbsp;
 
-### `sdlext.isShiftDown`
+## `sdlext.isShiftDown`
 
 Returns true if either left or right Shift modifier button is being held down.
 
 &nbsp;
 
-### `sdlext.isAltDown`
+## `sdlext.isAltDown`
 
 Returns true if either left or right Alt modifier button is being held down.
 
 &nbsp;
 
-### `sdlext.isCtrlDown`
+## `sdlext.isCtrlDown`
 
 Returns true if either left or right Control modifier button is being held down.
