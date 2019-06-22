@@ -18,31 +18,31 @@
 
 # sdlext
 
-### `sdlext.isConsoleOpen`
+## `sdlext.isConsoleOpen`
 
 Returns `true` if console is currently open. `false` otherwise.
 
 &nbsp;
 
-### `sdlext.isMainMenu`
+## `sdlext.isMainMenu`
 
 Returns `true` if the player is currently in the main menu. `false` otherwise.
 
 &nbsp;
 
-### `sdlext.isHangar`
+## `sdlext.isHangar`
 
 Returns `true` if the player is currently in the hangar. `false` otherwise.
 
 &nbsp;
 
-### `sdlext.isGame`
+## `sdlext.isGame`
 
 Returns `true` if the player is currently in a game. `false` otherwise.
 
 &nbsp;
 
-### `sdlext.getUiRoot`
+## `sdlext.getUiRoot`
 
 Returns the root UI element.
 
