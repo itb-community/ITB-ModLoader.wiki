@@ -23,51 +23,61 @@
 
 Adds a queued air strike to the skill effect.
 
+&nbsp;
 
 ## `SkillEffect:AddQueuedAnimation`
 
 Adds a queued animation to the skill effect.
 
+&nbsp;
 
 ## `SkillEffect:AddQueuedBoardshake`
 
 Adds a queued board shake to the skill effect.
 
+&nbsp;
 
 ## `SkillEffect:AddQueuedBounce`
 
 Adds a queued bounce to the skill effect.
 
+&nbsp;
 
 ## `SkillEffect:AddQueuedDelay`
 
 Adds a queued delay to the skill effect.
 
+&nbsp;
 
 ## `SkillEffect:AddQueuedDropper`
 
 Adds a queued dropper to the skill effect.
 
+&nbsp;
 
 ## `SkillEffect:AddQueuedEmitter`
 
 Adds a queued emitter to the skill effect.
 
+&nbsp;
 
 ## `SkillEffect:AddQueuedGrapple`
 
 Adds a queued grappling attack to the skill effect.
 
+&nbsp;
 
 ## `SkillEffect:AddQueuedLeap`
 
 Adds a queued leap to the skill effect.
 
+&nbsp;
 
 ## `SkillEffect:AddQueuedSound`
 
 Adds a queued sound to the skill effect.
 
+&nbsp;
 
 ## `SkillEffect:GetMetadata`
 
@@ -106,6 +116,7 @@ for i, v in ipairs(metadata) do
 end
 ```
 
+&nbsp;
 
 ## `SkillEffect:GetQueuedMetadata`
 
