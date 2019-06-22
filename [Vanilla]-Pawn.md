@@ -72,6 +72,8 @@ List of functions:
 - [SetTeam](#setteam)
 - [SpawnAnimation](#spawnanimation)
 
+&nbsp;
+
 ## Functions
 
 ### AddMoveBonus
