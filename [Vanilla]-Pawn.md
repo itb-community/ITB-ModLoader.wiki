@@ -4,7 +4,8 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 
 &nbsp;
 
-List of functions:
+# Table of Contents
+
 - [AddMoveBonus](#addmovebonus)
 - [AddWeapon](#addweapon)
 - [ClearQueued](#clearqueued)
@@ -74,9 +75,11 @@ List of functions:
 
 &nbsp;
 
-## Functions
+# Functions
 
-### AddMoveBonus
+&nbsp;
+
+## `AddMoveBonus`
 
 Signature: `void AddMoveBonus(int)`
 
@@ -84,25 +87,33 @@ Gives the Pawn bonus movement speed. When called with positive values, also puts
 
 Calling this after the Pawn has already moved does not allow it to move again this turn.
 
-### AddWeapon
+&nbsp;
+
+## `AddWeapon`
 
 Signature: `void AddWeapon(string)`
 
 Adds the specified weapon to the pawn.
 
-### ClearQueued
+&nbsp;
+
+## `ClearQueued`
 
 Signature: `void ClearQueued()`
 
 Clears (cancels) all attacks this Pawn has queued, as if it were affected by smoke.
 
-### Fall
+&nbsp;
+
+## `Fall`
 
 Signature: `void Fall()`
 
 For player's mechs has no effect -- only plays a whooshing sound as if the Pawn were falling, but has no other noticeable effect. For enemy pawns, makes them fall down as if they were thrown into a chasm, even if the tile they're standing on is solid ground.
 
-### FireWeapon
+&nbsp;
+
+## `FireWeapon`
 
 Signature: `boolean FireWeapon(Point, int)`
 
@@ -112,61 +123,81 @@ Index is 1-based: value of 1 corresponds to the first weapon the Pawn has equipp
 
 *Note*: if the weapon in the specified index is a passive, the Pawn's turn is ended and the screen shakes, but no damage is done.
 
-### FlyAway
+&nbsp;
+
+## `FlyAway`
 
 Signature: `void FlyAway()`
 
 Causes the Pawn to fly away upwards, and die instantly.
 
-### GetArmedWeaponId
+&nbsp;
+
+## `GetArmedWeaponId`
 
 Signature: `int GetArmedWeaponId()`
 
 For player-controlled Pawns and while in targeting mode, returns index of the weapon that the player is currently aiming. Returns `-1` otherwise.
 
-### GetCustomPositionScore
+&nbsp;
+
+## `GetCustomPositionScore`
 
 Signature: `int GetCustomPositionScore(Point)`
 
 Calculates custom score for the pawn's positioning for the given point.
 
-### GetDangerScore
+&nbsp;
+
+## `GetDangerScore`
 
 Signature: `int GetDangerScore()`
 
 Returns danger score for the pawn. Appears to return -10 for all pawns. Oddly enough, used in positioning scoring algorithm to determine score of tiles that are targeted by a queued attack. So you can use that to make suicidal enemies, or ones that prioritize attacking over their own safety.
 
-### GetDeathEffect
+&nbsp;
+
+## `GetDeathEffect`
 
 Signature: `SkillEffect GetDeathEffect()`
 
 Returns a SkillEffect that's supposed to be executed once the pawn dies. This is a function defined on the Pawn table, not userdata.
 
-### GetHealth
+&nbsp;
+
+## `GetHealth`
 
 Signature: `int GetHealth()`
 
 Returns a number indicating the amount of remaining health this Pawn has.
 
-### GetId
+&nbsp;
+
+## `GetId`
 
 Signature: `int GetId()`
 
 Returns a number the game uses to uniquely identify this particular Pawn.
 
-### GetMechName
+&nbsp;
+
+## `GetMechName`
 
 Signature: `string GetMechName()`
 
 Returns the Pawn's display name. Works for Vek as well. Examples: for `PunchMech` returns `Punch Mech`; for `Leaper1` returns `Leaper`.
 
-### GetMoveSpeed
+&nbsp;
+
+## `GetMoveSpeed`
 
 Signature: `int GetMoveSpeed()`
 
 Returns the number of squares the Pawn can move (ie. its move speed).
 
-### GetPathProf
+&nbsp;
+
+## `GetPathProf`
 
 Signature: `boolean GetPathProf(Point, int)`
 
@@ -179,37 +210,49 @@ Checks whether this pawn can reach the specified point from its current position
 - PATH_PROJECTILE
 - PATH_ROADRUNNER
 
-### GetPersonality
+&nbsp;
+
+## `GetPersonality`
 
 Signature: `string GetPersonality()`
 
 Returns the name of the Personality associated with the pilot of the Pawn. Returns `Artificial` for unpiloted Mechs, Pawns with no pilot and Vek.
 
-### GetPilotName
+&nbsp;
+
+## `GetPilotName`
 
 Signature: `string GetPilotName(int)`
 
 Returns the last name of the Pawn's pilot. For Vek, returns their display name.
 
-### GetSelectedWeapon
+&nbsp;
+
+## `GetSelectedWeapon`
 
 Signature: `int GetSelectedWeapon()`
 
 For Pawns with a queued attack, returns index of the weapon whose attack has been queued.
 
-### GetSpace
+&nbsp;
+
+## `GetSpace`
 
 Signature: `Point GetSpace()`
 
 Returns the position of this Pawn on the game board as a Point.
 
-### GetTarget
+&nbsp;
+
+## `GetTarget`
 
 Signature: `Point GetTarget()`
 
 Appears to always return a Point with both `x` and `y` set to -1.
 
-### GetTeam
+&nbsp;
+
+## `GetTeam`
 
 Signature: `int GetTeam()`
 
@@ -223,189 +266,251 @@ Returns number representing the team this Pawn belongs to:
 - TEAM_NONE
 - TEAM_PLAYER
 
-### GetTurnCount
+&nbsp;
+
+## `GetTurnCount`
 
 Signature: `int GetTurnCount()`
 
 Returns the number of turns the Pawn has been alive for.
 
-### GetType
+&nbsp;
+
+## `GetType`
 
 Signature: `string GetType()`
 
 Returns the name of the pawn in Lua files. For example, for the Rift Walker's Prime mech, this function returns `PunchMech`; for the basic Leaper Vek, this function returns `Leaper1`, and so on.
 
-### GuardPawn
+&nbsp;
+
+## `GuardPawn`
 
 Signature: `void GuardPawn(boolean)`
 
 Doesn't make the Pawn unpushable. Appears to have no effect, regardless of the argument.
 
-### IsAbility
+&nbsp;
+
+## `IsAbility`
 
 Signature: `boolean IsAbility(string)`
 
 Checks whether this Pawn has the specified pilot skill, and if that skill requires power to function, checks if it is powered. If so, returns `true`; otherwise returns `false`.
 
-### IsAcid
+&nbsp;
+
+## `IsAcid`
 
 Signature: `boolean IsAcid()`
 
 Returns `true` if this Pawn is affected by ACID. `false` otherwise.
 
-### IsActive
+&nbsp;
+
+## `IsActive`
 
 Signature: `boolean IsActive()`
 
 Returns `true` if this Pawn can still move this turn. `false` if this Pawn has already moved this turn.
 
-### IsAvoidingMines
+&nbsp;
+
+## `IsAvoidingMines`
 
 Signature: `boolean IsAvoidingMines()`
 
 Returns `true` if this Pawn tries to avoid mines when selecting tiles for movement. This is generally set to false for all pawns, except mine-laying bots on Pinnacle island.
 
-### IsBusy
+&nbsp;
+
+## `IsBusy`
 
 Signature: `boolean IsBusy()`
 
 Probably behaves similarly to `Board:IsBusy()`, which returns true as long as there's an action happening on the board, such as a pawn moving, vek burrowing out, weapon firing, etc.
 
-### IsDamaged
+&nbsp;
+
+## `IsDamaged`
 
 Signature: `boolean IsDamaged()`
 
 Returns `true` if this Pawn has been damaged and is no longer at full HP. Returns `false` otherwise. If this Pawn has taken damage and then regained the lost health, this function returns `false`.
 
-### IsDead
+&nbsp;
+
+## `IsDead`
 
 Signature: `boolean IsDead()`
 
 Returs `true` if Pawn's health is at 0. `false` otherwise.
 
-### IsEnemy
+&nbsp;
+
+## `IsEnemy`
 
 Signature: `boolean IsEnemy()`
 
 Returns `true` if the Pawn is hostile to the player. `false` if it is friendly or neutral.
 
-### IsFire
+&nbsp;
+
+## `IsFire`
 
 Signature: `boolean IsFire()`
 
 Returns `true` if the Pawn is afflicted by the Fire status. `false` otherwise.
 
-### IsFlying
+&nbsp;
+
+## `IsFlying`
 
 Signature: `boolean IsFlying()`
 
 Returns `true` if this Pawn is flying. `false` otherwise.
 
-### IsFrozen
+&nbsp;
+
+## `IsFrozen`
 
 Signature: `boolean IsFrozen()`
 
 Returns `true` if this Pawn is frozen. `false` otherwise.
 
-### IsGrappled
+&nbsp;
+
+## `IsGrappled`
 
 Signature: `boolean IsGrappled()`
 
 Returns `true` if the Pawn is caught in webbing, and unable to move. `false` otherwise.
 
-### IsGuarding
+&nbsp;
+
+## `IsGuarding`
 
 Signature: `boolean IsGuarding()`
 
 Returns `true` if this Pawn is immune to push effects. `false` otherwise
 
-### IsJumper
+&nbsp;
+
+## `IsJumper`
 
 Signature: `boolean IsJumper()`
 
 Returns `true` if this Pawn moves by leaping to its destination. `false` otherwise.
 
-### IsMech
+&nbsp;
+
+## `IsMech`
 
 Signature: `boolean IsMech()`
 
 Returns `true` if this Pawn is a mech, ie. has the `Repair` skill. `false` otherwise.
 
-### IsPlayer
+&nbsp;
+
+## `IsPlayer`
 
 Signature: `boolean IsPlayer()`
 
 Appears to returns `true` if this Pawn is not hostile to the player, regardless of whether the player can actually control the pawn or not. `false` for enemy pawns.
 
-### IsRanged
+&nbsp;
+
+## `IsRanged`
 
 Signature: `boolean IsRanged()`
 
 Appears to always return `false` for player mechs. For other pawns, returns `true` if the pawn has a ranged attack. `false` otherwise.
 
-### IsSelected
+&nbsp;
+
+## `IsSelected`
 
 Signature: `boolean IsSelected()`
 
 Returns `true` if the Pawn is currently selected by the player. `false` otherwise.  
 **Note**: during enemy turn, Pawns taking action are automatically selected.
 
-### IsShield
+&nbsp;
+
+## `IsShield`
 
 Signature: `boolean IsShield()`
 
 Returns `true` if the Pawn is shielded. `false` otherwise.
 
-### IsTeleporter
+&nbsp;
+
+## `IsTeleporter`
 
 Signature: `boolean IsTeleporter()`
 
 Returns `true` if this Pawn moves by teleporting directly to its destination. `false` otherwise.
 
-### IsUndoPossible
+&nbsp;
+
+## `IsUndoPossible`
 
 Signature: `boolean IsUndoPossible()`
 
 Returns `true` if the Pawn's action can be undone. False otherwise.
 
-### IsWeaponArmed
+&nbsp;
+
+## `IsWeaponArmed`
 
 Signature: `boolean IsWeaponArmed()`
 
 Appears to return `true` if it is currently the Pawn's turn, and it hasn't taken an action yet. Appears to always return `false` for non-player pawns.
 
-### Kill
+&nbsp;
+
+## `Kill`
 
 Signature: `void Kill(boolean)`
 
 Instantly kills this Pawn. Passing `true` as argument suppreses the death animation. Passing `false` plays the death animation as if the pawn was killed during normal gameplay.
 **Note**: this function failed to kill a Pawn that had 999 HP.
 
-### Move
+&nbsp;
+
+## `Move`
 
 Signature: `boolean Move(Point)`
 
 Orders the Pawn to move towards the specified point. This function ignores the Pawn's normal move speed, meaning that as long as there is a path to the specified point, the Pawn will reach it. If the point is occupied by another Pawn, building, mountain, or another obstacle, the Pawn will move to the nearest available point. If no path is available (eg. blocked by Vek), then the Pawn will not move. If the Pawn's turn is over, this function does nothing and returns `false`. Otherwise appears to always return `true` (even for points outside of the game board).
 
-### ResetUses
+&nbsp;
+
+## `ResetUses`
 
 Signature: `void ResetUses()`
 
 Resets the uses counter on weapons with a limited number of uses.
 
-### Retreat
+&nbsp;
+
+## `Retreat`
 
 Signature: `void Retreat()`
 
 Appears to just kill the Pawn. Normal death animation is played, Vek do not burrow away.
 
-### SetAcid
+&nbsp;
+
+## `SetAcid`
 
 Signature: `void SetAcid(boolean)`
 
 Setting this to `true` makes the Pawn affected by ACID. Setting to `false` removes it.
 
-### SetActive
+&nbsp;
+
+## `SetActive`
 
 Signature: `void SetActive(boolean)`
 
@@ -413,7 +518,9 @@ Setting this to `false` marks the Pawn as having already made its move this turn
 
 Setting this to `true` after the Pawn has already made its move this turn will allow it to attack again. If the Pawn has attacked without moving, this allows the Pawn to move again.
 
-### SetCustomAnim
+&nbsp;
+
+## `SetCustomAnim`
 
 Signature: `void SetCustomAnim(string)`
 
@@ -425,37 +532,49 @@ The appearance persists after the mission is over, displaying the custom animati
 
 To revert back to the pawn's default animation, use `pawn:SetCustomAnim(_G[pawn:GetType()].Image)`
 
-### SetFrozen
+&nbsp;
+
+## `SetFrozen`
 
 Signature: `void SetFrozen(boolean)`
 
 Setting this to `true` freezes the Pawn, encasing it in ice. Setting this to `false` frees the Pawn from ice. Animations play as expected.
 
-### SetInvisible
+&nbsp;
+
+## `SetInvisible`
 
 Signature: `void SetInvisible(boolean)`
 
 Makes this Pawn invisible. Invisible pawns still occupy spaces they stand on, and can be selected by the player. Invisible enemies still execute their attacks, and their attack predictions are still visible to the player.
 
-### SetMech
+&nbsp;
+
+## `SetMech`
 
 Signature: `void SetMech()`
 
 Sets the type of the unit to mech. Gives the pawn the `Repair` skill.
 
-### SetMissionCritical
+&nbsp;
+
+## `SetMissionCritical`
 
 Signature: `void SetMissionCritical(boolean)`
 
 Appears to have no effect.
 
-### SetMoveSpeed
+&nbsp;
+
+## `SetMoveSpeed`
 
 Signature: `void SetMoveSpeed(int)`
 
 Sets the move speed of this Pawn to the specified value. Negative values are capped to 0.
 
-### SetMutation
+&nbsp;
+
+## `SetMutation`
 
 Signature: `void SetMutation(int)`
 
@@ -475,37 +594,49 @@ Calling this function when the Pawn is affected by the specified aura has no eff
 | 7 | Overpowered |
 | 8 | Tentacle (damage every turn) |
 
-### SetNeutral
+&nbsp;
+
+## `SetNeutral`
 
 Signature: `void SetNeutral(boolean)`
 
 Has no apparent effect for player's mechs and enemy pawns. For non-mech pawns under the player's control, setting this to `true` allows to revoke the player's control over the Pawn. Setting to `false` restores player's control over the pawn. Neutral units are controlled by the computer during enemy turn.
 
-### SetPowered
+&nbsp;
+
+## `SetPowered`
 
 Signature: `void SetPowered(boolean)`
 
 Settings this to `false` causes the Pawn to become permanently inactive, until set back to `true`. The Pawn will not become active during its turn, and its animation will be suspended.
 
-### SetPriorityTarget
+&nbsp;
+
+## `SetPriorityTarget`
 
 Signature: `void SetPriorityTarget(Point)`
 
 Limits targeting area of the Pawn to the specified point. Appears to have no effect on player-controlled units.
 
-### SetShield
+&nbsp;
+
+## `SetShield`
 
 Signature: `void SetShield(boolean)`
 
 Setting this to `true` puts a shield bubble on the Pawn. Setting to `false` removes the shield. Animation plays as expected, but there's no sound.
 
-### SetSpace
+&nbsp;
+
+## `SetSpace`
 
 Signature: `void SetSpace(Point)`
 
 Forcibly moves the Pawn to the specified point, ignoring all game limitations. Can be used to move the Pawn on top of another pawn, a building, or mountain -- even outside the game board.
 
-### SetTeam
+&nbsp;
+
+## `SetTeam`
 
 Signature: `void SetTeam(int)`
 
@@ -519,7 +650,9 @@ Sets the team of the Pawn. This changes ownership of the Pawn, making it hostile
 - TEAM_NONE
 - TEAM_PLAYER
 
-### SpawnAnimation
+&nbsp;
+
+## `SpawnAnimation`
 
 Signature: `void SpawnAnimation()`
 
