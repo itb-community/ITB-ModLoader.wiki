@@ -106,6 +106,7 @@ Returns `nil` if the pawn has not queued an attack.
 Returns `nil` if called while not in a mission.
 
 Returned table:
+
 | Table field | Type | Description |
 |---|---|---|
 | piOrigin | Point | Origin of pawn |
