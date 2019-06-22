@@ -1,4 +1,4 @@
-## Table of Contents
+# Table of Contents
 
 * [modApi:deltaTime](#modapideltatime)
 * [modApi:elapsedTime](#modapielapsedtime)
@@ -33,21 +33,23 @@
 
 &nbsp;
 
-## modApi
+# modApi
 
-### `modApi:deltaTime`
+&nbsp;
+
+## `modApi:deltaTime`
 
 Returns time between frames in milliseconds. For 60 FPS, this is 16ms. For 30 FPS, this is 33ms.
 
-***
+&nbsp;
 
-### `modApi:elapsedTime`
+## `modApi:elapsedTime`
 
 Returns the amount of time that has passed since the game has been launched, in milliseconds.
 
-***
+&nbsp;
 
-### `modApi:scheduleHook`
+## `modApi:scheduleHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -67,9 +69,9 @@ modApi:scheduleHook(1000, function()
 end)
 ```
 
-***
+&nbsp;
 
-### `modApi:conditionalHook`
+## `modApi:conditionalHook`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -92,9 +94,9 @@ modApi:conditionalHook(
 )
 ```
 
-***
+&nbsp;
 
-### `modApi:runLater`
+## `modApi:runLater`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -123,9 +125,9 @@ modApi:runLater(function()
 end)
 ```
 
-***
+&nbsp;
 
-### `modApi:splitString`
+## `modApi:splitString`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -134,9 +136,9 @@ end)
 
 Splits the input string around the provided separator string, and returns a table holding the split string. Does not include empty strings.
 
-***
+&nbsp;
 
-### `modApi:splitStringEmpty`
+## `modApi:splitStringEmpty`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -145,9 +147,9 @@ Splits the input string around the provided separator string, and returns a tabl
 
 Splits the input string around the provided separator string, and returns a table holding the split string. Includes empty strings.
 
-***
+&nbsp;
 
-### `modApi:trimString`
+## `modApi:trimString`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -160,9 +162,9 @@ Example:
 LOG(modApi:trimString("   some text !   ")) -- prints 'some text !'
 ```
 
-***
+&nbsp;
 
-### `modApi:stringStartsWith`
+## `modApi:stringStartsWith`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -179,9 +181,9 @@ if modApi:stringStartsWith(string, "Punch") then
 end
 ```
 
-***
+&nbsp;
 
-### `modApi:stringEndsWith`
+## `modApi:stringEndsWith`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -198,9 +200,9 @@ if modApi:stringEndsWith(string, "Mech") then
 end
 ```
 
-***
+&nbsp;
 
-### `modApi:isVersion`
+## `modApi:isVersion`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -225,9 +227,9 @@ else
 end
 ```
 
-***
+&nbsp;
 
-### `modApi:addGenerationOption`
+## `modApi:addGenerationOption`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -288,9 +290,9 @@ local function load(self, options, version)
 end
 ```
 
-***
+&nbsp;
 
-### `modApi:writeAsset`
+## `modApi:writeAsset`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -299,9 +301,9 @@ end
 
 Writes a file with the specified content to the `resource.dat` archive, either creating a new file or overwriting one if it already exists. All calls to this function must be inside your mod's `init` function.
 
-***
+&nbsp;
 
-### `modApi:readAsset`
+## `modApi:readAsset`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -314,9 +316,9 @@ Example:
 modApi:readAsset("img/units/player/mech_punch.png")
 ```
 
-***
+&nbsp;
 
-### `modApi:appendAsset`
+## `modApi:appendAsset`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -330,9 +332,9 @@ Example:
 modApi:appendAsset("img/weapons/Whip.png",self.resourcePath.."/weapons/Whip.png")
 ```
 
-***
+&nbsp;
 
-### `modApi:copyAsset`
+## `modApi:copyAsset`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -347,9 +349,9 @@ Example:
 modApi:copyAsset("img/weapons/support_destruct.png", "img/weapons/reactor_core.png")
 ```
 
-***
+&nbsp;
 
-### `modApi:addSquad`
+## `modApi:addSquad`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -370,18 +372,18 @@ modApi:addSquad(
 )
 ```
 
-***
+&nbsp;
 
-### `modApi:overwriteText`
+## `modApi:overwriteText`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `id` | string | Identifier of the text to be replaced |
 | `text` | string | New text |
 
-***
+&nbsp;
 
-### `modApi:addWeapon_Texts`
+## `modApi:addWeapon_Texts`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -437,9 +439,9 @@ And then add them to the game using:
 modApi:addWeapon_Texts(require(self.scriptPath.."text_weapons"))
 ```
 
-***
+&nbsp;
 
-### `modApi:addPopEvent`
+## `modApi:addPopEvent`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -448,9 +450,9 @@ modApi:addWeapon_Texts(require(self.scriptPath.."text_weapons"))
 
 Registers PopEvent, the text shown near cities when certain actions happen ("The mechs are here, we're saved!", "Get away from the windows!").
 
-***
+&nbsp;
 
-### `modApi:setPopEventOdds`
+## `modApi:setPopEventOdds`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -459,9 +461,9 @@ Registers PopEvent, the text shown near cities when certain actions happen ("The
 
 Sets the probability of the PopEvent occuring.
 
-***
+&nbsp;
 
-### `modApi:addOnPopEvent`
+## `modApi:addOnPopEvent`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -488,9 +490,9 @@ function modApi:addOnPopEvent(function(text, texts, i, event, count)
 end)
 ```
 
-***
+&nbsp;
 
-### `modApi:addMap`
+## `modApi:addMap`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -507,9 +509,9 @@ local function init(self)
 end
 ```
 
-***
+&nbsp;
 
-### `modApi:loadIntoEnv`
+## `modApi:loadIntoEnv`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -527,9 +529,9 @@ GlobalVar = env.var1       -- this variable will be accessible globally
 local localVar = env.var2  -- this variable will not
 ```
 
-***
+&nbsp;
 
-### `modApi:loadSettings`
+## `modApi:loadSettings`
 
 Reloads the settings file to have access to selected settings from in-game lua scripts. Generally you shouldn't have to call this, the mod loader reloads the file on its own and stores the result in global `Settings` table.
 
@@ -540,9 +542,9 @@ Example:
 local settings = modApi:loadSettings()
 ```
 
-***
+&nbsp;
 
-### `modApi:loadProfile`
+## `modApi:loadProfile`
 
 Reloads profile data of the currently selected profile. Generally you shouldn't have to call this, the mod loader reloads the profile data on its own and stores the result in global `Profile` table.
 
@@ -551,9 +553,9 @@ Example:
 local profile = modApi:loadProfile()
 ```
 
-***
+&nbsp;
 
-### `modApi:writeProfileData`
+## `modApi:writeProfileData`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -568,9 +570,9 @@ local diff = GetDifficulty()
 modApi:writeProfileData("CustomDifficulty", level)
 ```
 
-***
+&nbsp;
 
-### `modApi:readProfileData`
+## `modApi:readProfileData`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -583,9 +585,9 @@ Example:
 local diff = modApi:readProfileData("CustomDifficulty")
 ```
 
-***
+&nbsp;
 
-### `modApi:writeModData`
+## `modApi:writeModData`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -600,9 +602,9 @@ local diff = GetDifficulty()
 modApi:writeModData("CustomDifficulty", level)
 ```
 
-***
+&nbsp;
 
-### `modApi:readModData`
+## `modApi:readModData`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
