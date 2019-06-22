@@ -13,6 +13,7 @@
 * [`SkillEffect:GetMetadata`](#skilleffectgetmetadata)
 * [`SkillEffect:GetQueuedMetadata`](#skilleffectgetqueuedmetadata)
 
+&nbsp;
 
 ## SkillEffect
 
