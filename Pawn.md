@@ -1,6 +1,7 @@
 # Pawn
 
-This describes functions that have been added or changed as part of modding API.
+This page describes functions of `Pawn` that have been added or changed as part of modding API.
+
 For a page about the `Pawn` class as defined in vanilla version of the game, see [[[Vanilla] Pawn]]
 
 &nbsp;
@@ -16,6 +17,7 @@ List of functions:
 - [GetQueued](#getqueued)
 - [IsQueued](#isqueued)
 
+&nbsp;
 
 ## Functions
 
