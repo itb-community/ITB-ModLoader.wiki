@@ -18,6 +18,8 @@ List of functions:
 - [GetQueued](#getqueued)
 - [IsQueued](#isqueued)
 - [ApplyDamage](#applyDamage)
+- [SetFire](#setFire)
+- [IsHighlighted](#isHighlighted)
 
 &nbsp;
 
@@ -126,8 +128,23 @@ Returns `true` if a pawn has queued up an attack. `false` otherwise.
 
 ## `ApplyDamage`
 
-Signature: `Point ApplyDamage(SpaceDamage)`
+Signature: `void ApplyDamage(SpaceDamage)`
 
-Applies a `SpaceDamage` event directly to the pawn instead of it's tile.
+Applies a `SpaceDamage` event directly to the pawn instead of it's tile. Forests/Sand/Ice on the same tile as the pawn will be unaffected.
 
+&nbsp;
+
+## `SetFire`
+
+Signature: `void SetFire(boolean)`
+
+Setting this to `true` applies fire to the pawn. Setting to `false` removes it.
+
+&nbsp;
+
+## `IsHighlighted`
+
+Signature: `boolean IsHighlighted()`
+
+Returns `true` if the pawn is highlighted, otherwise `false`.
 Returns `nil` if called while not in a mission.
