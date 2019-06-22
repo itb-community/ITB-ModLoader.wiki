@@ -71,10 +71,62 @@ Returns `nil` if called while not in a mission.
 
 &nbsp;
 
+## `GetMutation`
+
+Signature: `int GetMutation()`
+
+Returns the current mutation (Psion buff) of the pawn, or `nil` if it has none. See: `SetMutation` for more info about mutations.
+Returns `nil` if called while not in a mission.
+
+&nbsp;
+
+## `IsMutation`
+
+Signature: `boolean IsMutation(int)`
+
+Returns `true` if a pawn has the specific mutation(Psion buff). `false` otherwise. See: `SetMutation` for more info about mutations.
+Returns `nil` if called while not in a mission.
+
+&nbsp;
+
+## `IsArmor`
+
+Signature: `boolean IsArmor()`
+
+Returns `true` if a pawn has armor. `false` otherwise.
+
+&nbsp;
+
+## `GetQueued`
+
+Signature: `table GetQueued()`
+
+Returns a `table` of data containing information about the pawn's current queued attack.
+Returns `nil` if the pawn has not queued an attack.
+Returns `nil` if called while not in a mission.
+
+Returned table:
+| Table field | Type | Description |
+|---|---|---|
+| piOrigin | Point | Origin of pawn |
+| piTarget | Point | Unknown. More testing needed |
+| piQueuedShot | Point | Target tile of attack |
+| iQueuedSkill | string | id of Skill being queued |
+
+&nbsp;
+
+## `IsQueued`
+
+Signature: `boolean IsQueued()`
+
+Returns `true` if a pawn has queued up an attack. `false` otherwise.
+
+&nbsp;
+
 ## `ApplyDamage`
 
 Signature: `Point ApplyDamage(SpaceDamage)`
 
-Applies a SpaceDamage event directly to the pawn instead of it's tile.
+Applies a `SpaceDamage` event directly to the pawn instead of it's tile.
 
 Returns `nil` if called while not in a mission.
