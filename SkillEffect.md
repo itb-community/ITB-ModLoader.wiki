@@ -1,17 +1,17 @@
 # Table of Contents
 
-* [SkillEffect:AddQueuedAirStrike](#skilleffectaddqueuedairstrike)
-* [SkillEffect:AddQueuedAnimation](#skilleffectaddqueuedanimation)
-* [SkillEffect:AddQueuedBoardshake](#skilleffectaddqueuedboardshake)
-* [SkillEffect:AddQueuedBounce](#skilleffectaddqueuedbounce)
-* [SkillEffect:AddQueuedDelay](#skilleffectaddqueueddelay)
-* [SkillEffect:AddQueuedDropper](#skilleffectaddqueueddropper)
-* [SkillEffect:AddQueuedEmitter](#skilleffectaddqueuedemitter)
-* [SkillEffect:AddQueuedGrapple](#skilleffectaddqueuedgrapple)
-* [SkillEffect:AddQueuedLeap](#skilleffectaddqueuedleap)
-* [SkillEffect:AddQueuedSound](#skilleffectaddqueuedsound)
-* [SkillEffect:GetMetadata](#skilleffectgetmetadata)
-* [SkillEffect:GetQueuedMetadata](#skilleffectgetqueuedmetadata)
+* [AddQueuedAirStrike](#addqueuedairstrike)
+* [AddQueuedAnimation](#addqueuedanimation)
+* [AddQueuedBoardshake](#addqueuedboardshake)
+* [AddQueuedBounce](#addqueuedbounce)
+* [AddQueuedDelay](#addqueueddelay)
+* [AddQueuedDropper](#addqueueddropper)
+* [AddQueuedEmitter](#addqueuedemitter)
+* [AddQueuedGrapple](#addqueuedgrapple)
+* [AddQueuedLeap](#addqueuedleap)
+* [AddQueuedSound](#addqueuedsound)
+* [GetMetadata](#getmetadata)
+* [GetQueuedMetadata](#getqueuedmetadata)
 
 &nbsp;
 
@@ -19,67 +19,67 @@
 
 &nbsp;
 
-## `SkillEffect:AddQueuedAirStrike`
+## `AddQueuedAirStrike`
 
 Adds a queued air strike to the skill effect.
 
 &nbsp;
 
-## `SkillEffect:AddQueuedAnimation`
+## `AddQueuedAnimation`
 
 Adds a queued animation to the skill effect.
 
 &nbsp;
 
-## `SkillEffect:AddQueuedBoardshake`
+## `AddQueuedBoardshake`
 
 Adds a queued board shake to the skill effect.
 
 &nbsp;
 
-## `SkillEffect:AddQueuedBounce`
+## `AddQueuedBounce`
 
 Adds a queued bounce to the skill effect.
 
 &nbsp;
 
-## `SkillEffect:AddQueuedDelay`
+## `AddQueuedDelay`
 
 Adds a queued delay to the skill effect.
 
 &nbsp;
 
-## `SkillEffect:AddQueuedDropper`
+## `AddQueuedDropper`
 
 Adds a queued dropper to the skill effect.
 
 &nbsp;
 
-## `SkillEffect:AddQueuedEmitter`
+## `AddQueuedEmitter`
 
 Adds a queued emitter to the skill effect.
 
 &nbsp;
 
-## `SkillEffect:AddQueuedGrapple`
+## `AddQueuedGrapple`
 
 Adds a queued grappling attack to the skill effect.
 
 &nbsp;
 
-## `SkillEffect:AddQueuedLeap`
+## `AddQueuedLeap`
 
 Adds a queued leap to the skill effect.
 
 &nbsp;
 
-## `SkillEffect:AddQueuedSound`
+## `AddQueuedSound`
 
 Adds a queued sound to the skill effect.
 
 &nbsp;
 
-## `SkillEffect:GetMetadata`
+## `GetMetadata`
 
 Extracts metadata from the skill effect's damage list instance and returns it as a list of tables.
 Each index in the list corresponds to a `SpaceDamage` instance in the skill effect's damage list. If the damage list is empty (skill effect consists only of queued attacks), the metadata list is also be empty.
@@ -118,6 +118,6 @@ end
 
 &nbsp;
 
-## `SkillEffect:GetQueuedMetadata`
+## `GetQueuedMetadata`
 
-See [`SkillEffect:GetMetadata`](#skilleffectgetmetadata) - this does the same thing, except for queued `SpaceDamage` instances.
+See [`GetMetadata`](#getmetadata) - this does the same thing, except for queued `SpaceDamage` instances.
