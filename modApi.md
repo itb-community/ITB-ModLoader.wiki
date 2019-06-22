@@ -31,7 +31,7 @@
 * [modApi:writeModData](#modapiwritemoddata)
 * [modApi:readModData](#modapireadmoddata)
 
-***
+&nbsp;
 
 ## modApi
 
