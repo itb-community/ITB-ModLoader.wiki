@@ -376,7 +376,7 @@ Appears to return `true` if it is currently the Pawn's turn, and it hasn't taken
 
 Signature: `void Kill(boolean)`
 
-Instantly kills this Pawn. Changing the value of the argument had no noticeable effect.  
+Instantly kills this Pawn. Passing `true` as argument suppreses the death animation. Passing `false` plays the death animation as if the pawn was killed during normal gameplay.
 **Note**: this function failed to kill a Pawn that had 999 HP.
 
 ### Move
