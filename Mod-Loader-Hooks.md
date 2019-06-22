@@ -26,7 +26,7 @@
 	* [preprocessVekRetreatHook](#preprocessvekretreathook)
 	* [processvekRetreatHook](#processvekretreathook)
 	* [postprocessVekRetreatHook](#postprocessvekretreathook)
-
+	* [saveDataUpdatedHooks](#savedataupdatedhooks)
 
 &nbsp;
 
@@ -531,7 +531,14 @@ modApi:addPreprocessVekRetreatHook(function(mission, endFx)
 end)
 ```
 
+&nbsp;
 
+## `saveDataUpdatedHooks`
+
+Fired when save game data is reloaded by the mod loader, and the `GameData`, `RegionData`, and `SquadData` globals have been updated with fresh data straight from the save file.
+
+
+&nbsp;
 
 ## sdlext
 
