@@ -26,7 +26,7 @@
 	* [preprocessVekRetreatHook](#preprocessvekretreathook)
 	* [processvekRetreatHook](#processvekretreathook)
 	* [postprocessVekRetreatHook](#postprocessvekretreathook)
-	* [saveDataUpdatedHooks](#savedataupdatedhooks)
+	* [saveDataUpdatedHook](#savedataupdatedhook)
 
 &nbsp;
 
@@ -533,7 +533,7 @@ end)
 
 &nbsp;
 
-## `saveDataUpdatedHooks`
+## `saveDataUpdatedHook`
 
 Fired when save game data is reloaded by the mod loader, and the `GameData`, `RegionData`, and `SquadData` globals have been updated with fresh data straight from the save file.
 
