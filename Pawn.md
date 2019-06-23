@@ -130,7 +130,7 @@ Returns `true` if a pawn has queued up an attack. `false` otherwise.
 
 Signature: `void ApplyDamage(SpaceDamage)`
 
-Applies a `SpaceDamage` event directly to the pawn instead of it's tile. Forests/Sand/Ice on the same tile as the pawn will be unaffected.
+Applies a `SpaceDamage` event directly to the pawn, without affecting the Board. This function uses [`SkillEffect:AddSafeDamage`](//github.com/kartoFlane/ITB-ModLoader/wiki/SkillEffect#addsafedamage) under the hood.
 
 &nbsp;
 
