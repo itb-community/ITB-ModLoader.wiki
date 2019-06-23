@@ -73,7 +73,10 @@ See [`GetMetadata`](#getmetadata) - this does the same thing, except for queued 
 | `spaceDamage` | SpaceDamage | The space damage instance describing the damage to deal |
 
 Adds the specified damage instance to this SkillEffect in a way that deals damage only to pawns at the specified location, without causing any side effects to the board.
-Does nothing if the space damage's location points to a building.
+
+One exception to this is fire: if the pawn happens to be standing on a forest tile, the tile will also be set on fire, since the game propagates the Fire status from the pawn onto the tile.
+
+This function does nothing if the space damage's location points to a building, since there's no way to avoid damaging the buildings without affecting the board in other ways.
 
 Example:
 ```lua
