@@ -8,5 +8,7 @@
     * [[modApi]]
     * [[sdlext]]
     * [[SkillEffect]]
+    * [[SpaceDamage]]
     * [[Pawn]]
+    * [[Board]]
 * [[Mod Loader Hooks|Mod-Loader-Hooks]]
