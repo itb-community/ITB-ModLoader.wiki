@@ -61,7 +61,7 @@ Use in conjunction with [`MovePawnsFromTile`](#movepawnsfromtile)
 | `loc` | Point | The tile that will be affected |
 | `fire` | boolean | Whether the tile should be set on fire, or extinguished |
 
-Sets the specified tile on fire if the second argument is `true`, or extinguishes it if it is `false`.
+Sets the specified tile on fire if the second argument is `true`, or extinguishes it if it is `false`. Extinguishing the tile does not remove the Fire status from pawns standing on the tile.
 
 &nbsp;
 
