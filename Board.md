@@ -1,13 +1,54 @@
 # Table of Contents
 
+* [GetHighlighted](#gethighlighted)
+* [IsHighlighted](#ishighlighted)
+* [IsMissionBoard](#ismissionboard)
+* [IsTipImage](#istipimage)
 * [MovePawnsFromTile](#movepawnsfromtile)
 * [RestorePawnsToTile](#restorepawnstotile)
 * [SetFire](#setfire)
-* [IsMissionBoard](#ismissionboard)
+* [SetShield](#setshield)
 
 &nbsp;
 
 # Board
+
+&nbsp;
+
+## `GetHighlighted`
+
+Signature: `Point GetHighlighted()`
+
+Returns the current tile being highlighted by the mouse cursor.
+Returns `nil` if no tile is highlighted.
+
+&nbsp;
+
+## `IsHighlighted`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `loc` | Point | The tile we want to check |
+
+Returns true if the specified tile is currently highlighted by the mouse cursor. `false` otherwise.
+
+&nbsp;
+
+## `IsMissionBoard`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mission` | table | Optional argument. If provided, the function will check whether this instance is the board used in the specified mission. Defaults to currently active mission. |
+
+Returns `true` if this `Board` is the main board used in the specified mission. `false` otherwise, or when no mission is currently active.
+
+&nbsp;
+
+## `IsTipImage`
+
+Signature: `boolean IsTipImage()`
+
+Returns true if this board is part of a tip image. `false` otherwise.
 
 &nbsp;
 
@@ -65,10 +106,11 @@ Sets the specified tile on fire if the second argument is `true`, or extinguishe
 
 &nbsp;
 
-## `IsMissionBoard`
+## `SetShield`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
-| `mission` | table | Optional argument. If provided, the function will check whether this instance is the board used in the specified mission. Defaults to currently active mission. |
+| `loc` | Point | The tile that will be affected |
+| `shield` | boolean | Whether the tile should be shielded, or unshielded |
 
-Returns `true` if this `Board` is the main board used in the specified mission. `false` otherwise, or when no mission is currently active.
+Adds a shield to any pawn, building or mountain on the specified tile if the second argument is `true`, or removes any shield if it is `false`.
