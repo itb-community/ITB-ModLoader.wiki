@@ -7,23 +7,31 @@ For a page about the `Pawn` class as defined in vanilla version of the game, see
 &nbsp;
 
 List of functions:
-- [ClearUndoMove](#clearundomove)
-- [SetNeutral](#setneutral)
-- [IsNeutral](#isneutral)
-- [SetPowered](#setpowered)
-- [IsPowered](#ispowered)
-- [GetMutation](#getmutation)
-- [IsMutation](#ismutation)
-- [IsArmor](#isarmor)
-- [GetQueued](#getqueued)
-- [IsQueued](#isqueued)
 - [ApplyDamage](#applyDamage)
-- [SetFire](#setFire)
+- [ClearUndoMove](#clearundomove)
+- [GetMutation](#getmutation)
+- [GetQueued](#getqueued)
+- [IsArmor](#isarmor)
 - [IsHighlighted](#isHighlighted)
+- [IsMutation](#ismutation)
+- [IsNeutral](#isneutral)
+- [IsPowered](#ispowered)
+- [IsQueued](#isqueued)
+- [SetFire](#setFire)
+- [SetNeutral](#setneutral)
+- [SetPowered](#setpowered)
 
 &nbsp;
 
 # Functions
+
+&nbsp;
+
+## `ApplyDamage`
+
+Signature: `void ApplyDamage(SpaceDamage)`
+
+Applies a `SpaceDamage` event directly to the pawn, without affecting the Board. This function uses [`SkillEffect:AddSafeDamage`](//github.com/kartoFlane/ITB-ModLoader/wiki/SkillEffect#addsafedamage) under the hood.
 
 &nbsp;
 
@@ -39,63 +47,12 @@ pawn:ClearUndoMove()
 
 &nbsp;
 
-## `SetNeutral`
-
-Signature: `void SetNeutral(boolean)`
-
-Behaves the same way as vanilla `SetNeutral`, except saves the game immediately if the operation succeeds.
-
-&nbsp;
-
-## `IsNeutral`
-
-Signature: `boolean IsNeutral()`
-
-Returns `true` if the pawn is neutral. `false` otherwise.
-Returns `nil` if called while not in a mission.
-
-&nbsp;
-
-## `SetPowered`
-
-Signature: `void SetPowered(boolean)`
-
-Behaves the same way as vanilla `SetPowered`, except saves the game immediately if the operation succeeds.
-
-&nbsp;
-
-## `IsPowered`
-
-Signature: `boolean IsPowered()`
-
-Returns `true` if the pawn is powered and able to act. `false` otherwise.
-Returns `nil` if called while not in a mission.
-
-&nbsp;
-
 ## `GetMutation`
 
 Signature: `int GetMutation()`
 
 Returns the current mutation (Psion buff) of the pawn, or `nil` if it has none. See: `SetMutation` for more info about mutations.
 Returns `nil` if called while not in a mission.
-
-&nbsp;
-
-## `IsMutation`
-
-Signature: `boolean IsMutation(int)`
-
-Returns `true` if a pawn has the specific mutation(Psion buff). `false` otherwise. See: `SetMutation` for more info about mutations.
-Returns `nil` if called while not in a mission.
-
-&nbsp;
-
-## `IsArmor`
-
-Signature: `boolean IsArmor()`
-
-Returns `true` if a pawn has armor. `false` otherwise.
 
 &nbsp;
 
@@ -118,19 +75,55 @@ Returned table:
 
 &nbsp;
 
+## `IsArmor`
+
+Signature: `boolean IsArmor()`
+
+Returns `true` if a pawn has armor. `false` otherwise.
+
+&nbsp;
+
+## `IsHighlighted`
+
+Signature: `boolean IsHighlighted()`
+
+Returns `true` if the pawn is highlighted, otherwise `false`.
+Returns `nil` if called while not in a mission.
+
+&nbsp;
+
+## `IsMutation`
+
+Signature: `boolean IsMutation(int)`
+
+Returns `true` if a pawn has the specific mutation(Psion buff). `false` otherwise. See: `SetMutation` for more info about mutations.
+Returns `nil` if called while not in a mission.
+
+&nbsp;
+
+## `IsNeutral`
+
+Signature: `boolean IsNeutral()`
+
+Returns `true` if the pawn is neutral. `false` otherwise.
+Returns `nil` if called while not in a mission.
+
+&nbsp;
+
+## `IsPowered`
+
+Signature: `boolean IsPowered()`
+
+Returns `true` if the pawn is powered and able to act. `false` otherwise.
+Returns `nil` if called while not in a mission.
+
+&nbsp;
+
 ## `IsQueued`
 
 Signature: `boolean IsQueued()`
 
 Returns `true` if a pawn has queued up an attack. `false` otherwise.
-
-&nbsp;
-
-## `ApplyDamage`
-
-Signature: `void ApplyDamage(SpaceDamage)`
-
-Applies a `SpaceDamage` event directly to the pawn, without affecting the Board. This function uses [`SkillEffect:AddSafeDamage`](//github.com/kartoFlane/ITB-ModLoader/wiki/SkillEffect#addsafedamage) under the hood.
 
 &nbsp;
 
@@ -142,9 +135,16 @@ Setting this to `true` applies fire to the pawn. Setting to `false` removes it.
 
 &nbsp;
 
-## `IsHighlighted`
+## `SetNeutral`
 
-Signature: `boolean IsHighlighted()`
+Signature: `void SetNeutral(boolean)`
 
-Returns `true` if the pawn is highlighted, otherwise `false`.
-Returns `nil` if called while not in a mission.
+Behaves the same way as vanilla `SetNeutral`, except saves the game immediately if the operation succeeds.
+
+&nbsp;
+
+## `SetPowered`
+
+Signature: `void SetPowered(boolean)`
+
+Behaves the same way as vanilla `SetPowered`, except saves the game immediately if the operation succeeds.
