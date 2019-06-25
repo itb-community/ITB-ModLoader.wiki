@@ -13,6 +13,9 @@ List of functions:
 - [GetQueued](#getqueued)
 - [IsArmor](#isarmor)
 - [IsHighlighted](#isHighlighted)
+- [IsIgnoreFire](#isIgnoreFire)
+- [IsIgnoreSmoke](#isIgnoreSmoke)
+- [IsIgnoreWeb](#isIgnoreWeb)
 - [IsMutation](#ismutation)
 - [IsNeutral](#isneutral)
 - [IsPowered](#ispowered)
@@ -92,11 +95,35 @@ Returns `nil` if called while not in a mission.
 
 &nbsp;
 
+## `IsIgnoreFire`
+
+Signature: `boolean IsIgnoreFire()`
+
+Returns `true` if the pawn is immune to fire, otherwise `false`.
+
+&nbsp;
+
+## `IsIgnoreSmoke`
+
+Signature: `boolean IsIgnoreSmoke()`
+
+Returns `true` if the pawn ignores smoke, otherwise `false`.
+
+&nbsp;
+
+## `IsIgnoreWeb`
+
+Signature: `boolean IsIgnoreWeb()`
+
+Returns `true` if the pawn is immune to being webbed, otherwise `false`.
+
+&nbsp;
+
 ## `IsMutation`
 
 Signature: `boolean IsMutation(int)`
 
-Returns `true` if a pawn has the specific mutation(Psion buff). `false` otherwise. See: `SetMutation` for more info about mutations.
+Returns `true` if a pawn has the specific mutation (Psion buff). `false` otherwise. See: `SetMutation` for more info about mutations.
 Returns `nil` if called while not in a mission.
 
 &nbsp;
