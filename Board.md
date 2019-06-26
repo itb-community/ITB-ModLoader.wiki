@@ -26,6 +26,8 @@ Returns `nil` if no tile is highlighted.
 
 ## `IsHighlighted`
 
+Signature: `boolean IsHighlighted(Point)`
+
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `loc` | Point | The tile we want to check |
@@ -35,6 +37,8 @@ Returns true if the specified tile is currently highlighted by the mouse cursor.
 &nbsp;
 
 ## `IsMissionBoard`
+
+Signature: `boolean IsMissionBoard(table)`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -53,6 +57,8 @@ Returns true if this board is part of a tip image. `false` otherwise.
 &nbsp;
 
 ## `MovePawnsFromTile`
+
+Signature: `table MovePawnsFromTile(Point)`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -84,6 +90,8 @@ Board:AddEffect(fx)
 
 ## `RestorePawnsToTile`
 
+Signature: `void RestorePawnsToTile(Point, table)`
+
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `loc` | Point | The location to restore the pawns to |
@@ -97,6 +105,8 @@ Use in conjunction with [`MovePawnsFromTile`](#movepawnsfromtile)
 
 ## `SetFire`
 
+Signature: `void SetFire(Point, boolean)`
+
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `loc` | Point | The tile that will be affected |
@@ -107,6 +117,8 @@ Sets the specified tile on fire if the second argument is `true`, or extinguishe
 &nbsp;
 
 ## `SetShield`
+
+Signature: `void SetShield(Point, boolean)`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
