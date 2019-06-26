@@ -13,6 +13,8 @@
 
 ## `ListFields`
 
+Signature: `table ListFields()`
+
 Lists all fields a `SpaceDamage` can hold. Useful for iterating.
 
 Example:
@@ -26,6 +28,8 @@ end
 &nbsp;
 
 ## `Clone`
+
+Signature: `SpaceDamage Clone()`
 
 Copies this `SpaceDamage` instance and returns a new one, that holds the exact same data.
 
@@ -43,6 +47,8 @@ Board:DamageSpace(dmg2)
 
 ## `ToTable`
 
+Signature: `table ToTable()`
+
 Converts this `SpaceDamage` to a table.
 
 Example:
@@ -55,6 +61,8 @@ LOG(table.loc, table.iDamage)
 &nbsp;
 
 ## `IsMetadata`
+
+Signature: `boolean IsMetadata()`
 
 Returns `true` if this `SpaceDamage` instance is a metadata instance added by the mod loader.  
 Metadata instances hold additional information about the `SpaceDamage` instance that comes after them in the `DamageList`.
