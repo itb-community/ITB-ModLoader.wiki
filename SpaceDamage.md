@@ -15,17 +15,40 @@
 
 Lists all fields a `SpaceDamage` can hold. Useful for iterating.
 
+Example:
+```lua
+for _, k in ipairs(spaceDamage:ListFields()) do
+    LOG(k)
+end
+```
+
 &nbsp;
 
 ## `Clone`
 
 Copies this `SpaceDamage` instance and returns a new one, that holds the exact same data.
 
+Example:
+```lua
+local dmg1 = SpaceDamage(Point(0, 0), 1)
+local dmg2 = source:Clone()
+dmg2.iDamage = 2
+Board:DamageSpace(dmg1)
+Board:DamageSpace(dmg2)
+-- 3 damage total to Point(0, 0)
+```
+
 &nbsp;
 
 ## `ToTable`
 
 Converts this `SpaceDamage` to a table.
+
+Example:
+```lua
+local table = spaceDamage:ToTable()
+LOG(table.loc, table.iDamage)
+```
 
 &nbsp;
 
