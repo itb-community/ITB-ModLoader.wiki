@@ -17,6 +17,7 @@ Lists all fields a `SpaceDamage` can hold. Useful for iterating.
 
 Example:
 ```lua
+local spaceDamage = SpaceDamage()
 for _, k in ipairs(spaceDamage:ListFields()) do
     LOG(k)
 end
@@ -31,7 +32,7 @@ Copies this `SpaceDamage` instance and returns a new one, that holds the exact s
 Example:
 ```lua
 local dmg1 = SpaceDamage(Point(0, 0), 1)
-local dmg2 = source:Clone()
+local dmg2 = dmg1:Clone()
 dmg2.iDamage = 2
 Board:DamageSpace(dmg1)
 Board:DamageSpace(dmg2)
@@ -46,6 +47,7 @@ Converts this `SpaceDamage` to a table.
 
 Example:
 ```lua
+local spaceDamage = SpaceDamage(Point(1, 2), 3)
 local table = spaceDamage:ToTable()
 LOG(table.loc, table.iDamage)
 ```
