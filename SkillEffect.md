@@ -23,6 +23,8 @@
 
 ## `GetMetadata`
 
+Signature: `table GetMetadata()`
+
 Extracts metadata from the skill effect's damage list instance and returns it as a list of tables.
 Each index in the list corresponds to a `SpaceDamage` instance in the skill effect's damage list. If the damage list is empty (skill effect consists only of queued attacks), the metadata list is also be empty.
 
@@ -62,11 +64,15 @@ end
 
 ## `GetQueuedMetadata`
 
+Signature: `table GetQueuedMetadata()`
+
 See [`GetMetadata`](#getmetadata) - this does the same thing, except for queued `SpaceDamage` instances.
 
 &nbsp;
 
 ## `AddSafeDamage`
+
+Signature: `void AddSafeDamage(SpaceDamage)`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -93,6 +99,8 @@ Board:AddEffect(fx)
 &nbsp;
 
 ## `AddQueuedSafeDamage`
+
+Signature: `void AddQueuedSafeDamage(SpaceDamage)`
 
 See [`AddSafeDamage`](#addsafedamage) - this does the same thing, except for queued `SpaceDamage` instances.
 
