@@ -40,6 +40,8 @@ Applies a `SpaceDamage` event directly to the pawn, without affecting the Board.
 
 ## `ClearUndoMove`
 
+Signature: `void ClearUndoMove()`
+
 Clear's the pawn's undoable flag, so that its most recent move cannot be undone by the player. Useful to prevent undo abuse with some modded weapons / move skills.
 
 Example:
