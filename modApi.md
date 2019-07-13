@@ -24,6 +24,7 @@
 * [modApi:addOnPopEvent](#modapiaddonpopevent)
 * [modApi:addMap](#modapiaddmap)
 * [modApi:loadIntoEnv](#modapiloadintoenv)
+* [modApi:runInEnv](#modapiruninenv)
 * [modApi:loadSettings](#modapiloadsettings)
 * [modApi:loadProfile](#modapiloadprofile)
 * [modApi:writeProfileData](#modapiwriteprofiledata)
@@ -527,6 +528,47 @@ Example:
 local env = modApi:loadIntoEnv("some/file.lua")
 GlobalVar = env.var1       -- this variable will be accessible globally
 local localVar = env.var2  -- this variable will not
+```
+
+&nbsp;
+
+## `modApi:runInEnv`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `script` | string or function | The script to execute, either in the form of a string or an argumentless function. |
+| `envTable` | table | The environment the script will be executed in. Will hold all global variables the script defines. Can be omitted, defaulting to an empty table. |
+
+Executes the function or script inside of a sandboxed environment, (*hopefully completely*) separate from the "real" environment used by the game. 
+
+This function returns 3 values, in the specified order:
+- the table that served as the global table for the script, which holds all globals it defined;
+- boolean value indicating whether an error occurred during the script's exeuction;
+- result of the script's execution (if it returned any value, and no error occurred), or error text if an error occurred.
+
+Example 1:
+```lua
+local env, ok, result = modApi:runInEnv("return 5")
+
+if ok then
+	-- happy path, use the script's result
+	LOG(5 + result)
+else
+	-- script failed, handle errors
+	LOG(result)
+end
+```	
+
+Example 2:
+```lua
+local myVar = 5
+local function myScript()
+	myVar = 10
+	LOG("Value of myVar in script's environment:", myVar)
+end
+
+local env, ok, result = modApi:runInEnv(myScript)
+LOG("Value of myVar in real environment:", myVar)
 ```
 
 &nbsp;
