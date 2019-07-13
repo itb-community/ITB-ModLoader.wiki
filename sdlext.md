@@ -13,6 +13,7 @@
 * [sdlext.isShiftDown](#sdlextisshiftdown)
 * [sdlext.isAltDown](#sdlextisaltdown)
 * [sdlext.isCtrlDown](#sdlextisctrldown)
+* [sdlext.getSurface](#sdlextgetsurface)
 
 &nbsp;
 
@@ -207,3 +208,52 @@ Returns true if either left or right Alt modifier button is being held down.
 ## `sdlext.isCtrlDown`
 
 Returns true if either left or right Control modifier button is being held down.
+
+&nbsp;
+
+## `sdlext.getSurface`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tbl` | table | Table describing the surface to fetch |
+
+Provides caching functionality for SDL surfaces. This way each requested surface is only created once, and then reused, which makes the game more performant.
+
+Fields of `tbl` argument:
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path` | string | Path to the image in resource.dat. Required. |
+| `scale` | number | Scale of image. Optional. |
+| `outline` | table | Table describing the surface outline. See below. Optional. |
+| `colormap` | table | Table describing the surface color map. See below. Optional. |
+
+&nbsp;
+- `outline`:
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `border` | number | Outline thickness. Default: 1 |
+| `color` | sdl.rgb | Outline color. Default: whtie |
+
+&nbsp;
+- `colormap`: an array of color substitutions, with the following pattern:
+
+`{ sdl.rgb(), sdl.rgb(), ... etc. }`
+
+Where color at index 1 is substituted for color at index 2; 3 for 4, and so on.
+
+Example:
+```lua
+-- Creates a surface of the Punch Mech sprite at 2x the scale,
+-- with a white border 2px wide, and with part of its coloration
+-- replaced with pure green
+local surface = sdlext.getSurface({
+	path = "img/units/player/mech_punch.png",
+	scale = 2,
+	outline = { border = 2 },
+	color = {
+		{ sdl.rgb(136, 126, 68), sdl.rgb(0, 255, 0) }
+	}
+})
+```
