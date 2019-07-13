@@ -32,7 +32,7 @@ Heads up: some documentation has been moved to subpages:
 * [Mission:ModifySpawnPoint](#missionmodifyspawnpoint)
 * [GetParentPath](#getparentpath)
 * [UpdateSaveData](#updatesavedata)
-* [Pawn:ClearUndoMove](#pawnclearundomove)
+* [DoSaveGame](#dosavegame)
 
 &nbsp;
 
@@ -499,4 +499,17 @@ UpdateSaveData(function(save)
 	-- this change will be overwritten by the game.
 	save.SquadData.money = 1000
 end)
+```
+
+&nbsp;
+
+## `DoSaveGame`
+
+Forces the game to save the current board state.  Only works during missions. Useful when you make changes to pawn via scripts, and need them to stick through reloads, which normally doesn't happen immediately, leading to potential desync in *actual* and *saved* states.
+
+Example:
+```lua
+Pawn:SetAcid(true)
+DoSaveGame()
+-- If you restart the game now (without moving the pawn or doing anything else), the pawn will still be acided.
 ```
