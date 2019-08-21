@@ -20,6 +20,7 @@
 	* [saveGameHook](#savegamehook)
 	* [vekSpawnAddedHook](#vekspawnaddedhook)
 	* [vekSpawnRemovedHook](#vekspawnremovedhook)
+	* [modsInitializedHook](#modsinitializedhook)
 	* [modsLoadedHook](#modsloadedhook)
 	* [testMechEnteredHook](#testmechenteredhook)
 	* [testMechExitedHook](#testmechexitedhook)
@@ -421,6 +422,19 @@ local hook = function(mission, spawnData)
 end
 
 modApi:addVekSpawnRemovedHook(hook)
+```
+
+&nbsp;
+
+## `modsInitializedHook`
+
+Fired when all mods have been initialized, but before the mod loader starts loading them.
+
+Example:
+```lua
+modApi:addModsInitializedHook(function()
+	LOG("All mods have been initialized!")
+end)
 ```
 
 &nbsp;
