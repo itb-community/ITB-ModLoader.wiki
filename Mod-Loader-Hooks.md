@@ -391,7 +391,7 @@ modApi:addSaveGameHook(hook)
 
 Fired when a Vek spawn is added onto the game board. Doesn't work for spawns added via `Board:SpawnPawn()`; use `Mission:SpawnPawn(location, enemyType)` if you wish for the spawn to be detected by this hook.
 
-See [GetSpawnPointData()](//github.com/kartoFlane/ITB-ModLoader/wiki/Mod-Loader-API#getspawnpointdata) for contents of the `spawnData` table.
+See [GetSpawnPointData()](//github.com/kartoFlane/ITB-ModLoader/wiki/Mod-Loader-API#missiongetspawnpointdata) for contents of the `spawnData` table.
 
 Example:
 ```lua
@@ -413,7 +413,7 @@ modApi:addVekSpawnAddedHook(hook)
 
 Fired when a Vek spawn is no longer on the game board (either when the Vek successfully spawned, or when the spawn was removed via API).
 
-See [GetSpawnPointData()](//github.com/kartoFlane/ITB-ModLoader/wiki/Mod-Loader-API#getspawnpointdata) for contents of the `spawnData` table.
+See [GetSpawnPointData()](//github.com/kartoFlane/ITB-ModLoader/wiki/Mod-Loader-API#missiongetspawnpointdata) for contents of the `spawnData` table.
 
 Example:
 ```lua
