@@ -39,8 +39,8 @@ The file, when executed, must return a table with following fields:
 | Argument | Description |
 | --- | --- |
 | `self` | The mod object. |
-| `options` | Mod options. Presumably a table. Possiblty not fully implemented yet. |
-| `version` | Mod version *(why is it here?)*. |
+| `options` | Mod options tale. |
+| `version` | Mod version, the same as the version specified in the mod object. Not used for anything at the moment. |
 
 The `self` object, passed as first argument to all three functions, is the table you previously returned from `init.lua` with following useful fields added:
 
@@ -70,7 +70,7 @@ return {
 	name = "Sample mod",
 	description = "Description of the sample mod",
 	version = "1.0.0",
-	modApiVersion = "2.2.5",
+	modApiVersion = "2.4.0",
 	requirements = {},
 	metadata = metadata,
 	init = init,
