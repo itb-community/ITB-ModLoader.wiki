@@ -19,34 +19,122 @@
 
 ## `Event:subscribe`
 
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `fn` | function | Function that will be notified when this event fires. Its argument list should match the events own. |
+
+Subscribes a function to this event; this call is analogous to `modApi:add__Hook()` in old hooks API.
+
+Returns a subscription object that can be used to cancel the subscription, preventing the function from being called anymore.
+
+Example:
+```lua
+local myEvent = Event()
+myEvent:subscribe(function(arg1, arg2, arg3)
+    LOG("myEvent has been fired with args:", arg1, arg2, arg3)
+end)
+
+myEvent:fire(1, 2, 3)
+```
+
 &nbsp;
 
 ## `Event:isSubscribed`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `subscription` | `Subscription` or `function` | Subscription to check |
+
+Returns true if the specified subscription is subscribed to this event, false otherwise.
+
+```lua
+local myEvent = Event()
+local fn = function() end
+local sub = myEvent:subscribe(fn)
+
+LOG("is subscribed?", myEvent:isSubscribed(sub))
+LOG("is subscribed?", myEvent:isSubscribed(fn))
+```
 
 &nbsp;
 
 ## `Event:unsubscribe`
 
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `subscription` | `Subscription` or `function` | Subscription to cancel |
+
+See [`Subscription:unsubscribe()`](#subscriptionunsubscribe).
+
 &nbsp;
 
 ## `Event:unsubscribeAll`
+
+Unsubscribes all subscriptions from this event. See [`Subscription:unsubscribe()`](#subscriptionunsubscribe).
 
 &nbsp;
 
 ## `Event:fire`
 
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `...` | any | Any number of any arguments. |
+
+Fires the event, notifying all subscribers. If any arguments have been passed to this function, they will be passed to all subscribers of this event.
+
+Example:
+```lua
+local myEvent = Event()
+myEvent:subscribe(function(arg1, arg2, arg3)
+    LOG("myEvent has been fired with args:", arg1, arg2, arg3)
+end)
+
+myEvent:fire(1, 2, 3)
+```
+
 &nbsp;
 
 # Subscription
+
+Represents an active event subscription, ie. a function that will be invoked when an event is fired. Can be used to cancel the subscription, thus preventing the function from being invoked anymore.
 
 &nbsp;
 
 ## `Subscription:unsubscribe`
 
+Cancels the subscription, preventing its associated function from being invoked when the event is fired. Fires and then cleans up all teardown functions defined on the subscription.
+
+Example:
+```lua
+local myEvent = Event()
+local sub = myEvent:subscribe(function() ... end)
+
+sub:unsubscribe()
+```
+
 &nbsp;
 
 ## `Subscription:addTeardown`
 
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `fn` | function | Teardown function. |
+
+Adds a function that will be invoked when this subscription is cancelled. This can be useful for some complex scenarios, where excessive cleanup is required.
+
+Example:
+```lua
+local myEvent = Event()
+local sub = myEvent:subscribe(function() ... end)
+sub:addTeardown(function()
+  LOG("myEvent subscriber has been unsubscribed!")
+end)
+
+sub:unsubscribe()
+```
+
 &nbsp;
 
 ## `Subscription:isClosed`
+
+Returns true if this subscription has been cancelled, and its function will no longer be invoked when the event is fired.
