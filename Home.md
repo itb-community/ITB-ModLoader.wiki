@@ -11,5 +11,5 @@
     * [[SpaceDamage]]
     * [[Pawn]]
     * [[Board]]
-    * [[Event]]
+    * [[Event system]]
 * [[Mod Loader Hooks|Mod-Loader-Hooks]]
