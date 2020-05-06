@@ -15,6 +15,10 @@
 
 # Event
 
+Event class that allows to easily create events - or 'hooks', as we tend to call them.
+
+Unlike hooks, events are not cleaned up by default when loading, so if you define your own event, you have to take care of removing subscriptions when it makes sense in your case (eg. mission is over, or a UI dialog closed, etc.)
+
 &nbsp;
 
 ## `Event:subscribe`
