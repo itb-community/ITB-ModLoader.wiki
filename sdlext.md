@@ -261,4 +261,10 @@ local surface = sdlext.getSurface({
 	},
 	multiply = sdl.rgba(255, 0, 0, 255)
 })
+
+-- Creates a semi-transparent surface of the Punch Mech sprite
+local transparentSurface = sdlext.getSurface({
+	path = "img/units/player/mech_punch.png",
+	multiply = sdl.rgba(255, 255, 255, 128)
+})
 ```
