@@ -227,6 +227,10 @@ Fields of `tbl` argument:
 | `scale` | number | Scale of image. Optional. |
 | `outline` | table | Table describing the surface outline. See below. Optional. |
 | `colormap` | table | Table describing the surface color map. See below. Optional. |
+| `multiply` | color | Color tint of the image. Optional. |
+| `grayscale` | boolean | If true, the image will be turned to grayscale. Optional. |
+
+Operations are applied in the order listed in the table above.
 
 &nbsp;
 - `outline`:
@@ -247,13 +251,14 @@ Example:
 ```lua
 -- Creates a surface of the Punch Mech sprite at 2x the scale,
 -- with a white border 2px wide, and with part of its coloration
--- replaced with pure green
+-- replaced with pure green, then tinted red.
 local surface = sdlext.getSurface({
 	path = "img/units/player/mech_punch.png",
 	scale = 2,
 	outline = { border = 2 },
-	color = {
+	colormap = {
 		{ sdl.rgb(136, 126, 68), sdl.rgb(0, 255, 0) }
-	}
+	},
+	multiply = sdl.rgba(255, 0, 0, 255)
 })
 ```
