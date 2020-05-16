@@ -1,8 +1,8 @@
 # Table of Contents
 
-# [Skill](#skill)
-  # [Skill.CustomRarity](#skillcustomrarity)
-  # [Skill.Unlocked](#skillunlocked)
+* [Skill](#skill)
+  * [Skill.CustomRarity](#skillcustomrarity)
+  * [Skill.Unlocked](#skillunlocked)
 
 &nbsp;
 
