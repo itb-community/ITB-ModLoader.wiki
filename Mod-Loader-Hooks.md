@@ -22,6 +22,7 @@
 	* [vekSpawnRemovedHook](#vekspawnremovedhook)
 	* [modsInitializedHook](#modsinitializedhook)
 	* [modsLoadedHook](#modsloadedhook)
+	* [modsFirstLoadedHook](#modsfirstloadedhook)
 	* [testMechEnteredHook](#testmechenteredhook)
 	* [testMechExitedHook](#testmechexitedhook)
 	* [preprocessVekRetreatHook](#preprocessvekretreathook)
@@ -428,7 +429,7 @@ modApi:addVekSpawnRemovedHook(hook)
 
 ## `modsInitializedHook`
 
-Fired when all mods have been initialized, but before the mod loader starts loading them.
+Fired when all mods have been initialized, but before the mod loader starts loading them. Unlike other mod hooks, this will not be reset during `load`, so it should generally be added in `init.
 
 Example:
 ```lua
@@ -441,12 +442,25 @@ end)
 
 ## `modsLoadedHook`
 
-Fired when all enabled mods have been loaded.
+Fired when all enabled mods have been loaded. May be fired multiple times when mods are loaded again, such as when starting a game.
 
 Example:
 ```lua
 modApi:addModsLoadedHook(function()
 	LOG("All mods have been loaded!")
+end)
+```
+
+&nbsp;
+
+## `modsFirstLoadedHook`
+
+Fired after the first time that all enabled mods have been loaded. Unlike other mod hooks, this will not be reset during `load`, so it should generally be added in `init.
+
+Example:
+```lua
+modApi:addFirstModsLoadedHook(function()
+	LOG("Mods are first loaded!")
 end)
 ```
 
