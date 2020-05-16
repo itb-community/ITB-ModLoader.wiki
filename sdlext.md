@@ -224,13 +224,18 @@ Fields of `tbl` argument:
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `path` | string | Path to the image in resource.dat. Required. |
+| `transformations` | table | Table of transformations to apply to the surface. See below. Optional. |
+
+&nbsp;
+- `transformations`: a list of transformations to apply to the surface. Transformations are applied in the order listed, and can repeat.
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
 | `scale` | number | Scale of image. Optional. |
 | `colormap` | table | Table describing the surface color map. See below. Optional. |
 | `grayscale` | boolean | If true, the image will be turned to grayscale. Optional. |
 | `multiply` | color | Color tint of the image. Optional. |
 | `outline` | table | Table describing the surface outline. See below. Optional. |
-
-Operations are applied in the order listed in the table above.
 
 &nbsp;
 - `outline`:
@@ -254,15 +259,18 @@ Example:
 -- replaced with pure green, then tinted red.
 local surface = sdlext.getSurface({
 	path = "img/units/player/mech_punch.png",
-	scale = 2,
-	outline = { border = 2 },
-	colormap = {
-		{ sdl.rgb(136, 126, 68), sdl.rgb(0, 255, 0) }
-	},
-	multiply = sdl.rgba(255, 0, 0, 255)
+	transformations = {
+		{ scale = 2 },
+		{ outline = { border = 2 } },
+		{ colormap = {
+			{ sdl.rgb(136, 126, 68), sdl.rgb(0, 255, 0) }
+		} },
+		{ multiply = sdl.rgba(255, 0, 0, 255) }
+	}
 })
 
--- Creates a semi-transparent surface of the Punch Mech sprite
+-- Creates a semi-transparent surface of the Punch Mech sprite.
+-- For simple surfaces, the old way of passing arguments is also supported.
 local transparentSurface = sdlext.getSurface({
 	path = "img/units/player/mech_punch.png",
 	multiply = sdl.rgba(255, 255, 255, 128)
