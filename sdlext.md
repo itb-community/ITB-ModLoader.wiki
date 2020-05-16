@@ -265,7 +265,7 @@ local surface = sdlext.getSurface({
 		{ colormap = {
 			{ sdl.rgb(136, 126, 68), sdl.rgb(0, 255, 0) }
 		} },
-		{ multiply = sdl.rgba(255, 0, 0, 255) }
+		{ multiply = sdl.rgba(255, 192, 192, 255) }
 	}
 })
 
