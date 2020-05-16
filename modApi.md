@@ -1,40 +1,353 @@
 # Table of Contents
 
-* [modApi:deltaTime](#modapideltatime)
-* [modApi:elapsedTime](#modapielapsedtime)
-* [modApi:scheduleHook](#modapischedulehook)
-* [modApi:conditionalHook](#modapiconditionalhook)
-* [modApi:runLater](#modapirunlater)
-* [modApi:splitString](#modapisplitstring)
-* [modApi:splitStringEmpty](#modapisplitstringempty)
-* [modApi:trimString](#modapitrimstring)
-* [modApi:stringStartsWith](#modapistringstartswith)
-* [modApi:stringEndsWith](#modapistringendswith)
-* [modApi:isVersion](#modapiisversion)
-* [modApi:addGenerationOption](#modapiaddgenerationoption)
-* [modApi:writeAsset](#modapiwriteasset)
-* [modApi:readAsset](#modapireadasset)
-* [modApi:appendAsset](#modapiappendasset)
-* [modApi:copyAsset](#modapicopyasset)
-* [modApi:addSquad](#modapiaddsquad)
-* [modApi:overwriteText](#modapioverwritetext)
-* [modApi:addWeapon_Texts](#modapiaddweapon_texts)
-* [modApi:addPopEvent](#modapiaddpopevent)
-* [modApi:setPopEventOdds](#modapisetpopeventodds)
-* [modApi:addOnPopEvent](#modapiaddonpopevent)
-* [modApi:addMap](#modapiaddmap)
-* [modApi:loadIntoEnv](#modapiloadintoenv)
-* [modApi:runInEnv](#modapiruninenv)
-* [modApi:loadSettings](#modapiloadsettings)
-* [modApi:loadProfile](#modapiloadprofile)
-* [modApi:writeProfileData](#modapiwriteprofiledata)
-* [modApi:readProfileData](#modapireadprofiledata)
-* [modApi:writeModData](#modapiwritemoddata)
-* [modApi:readModData](#modapireadmoddata)
+* [Assets](#assets)
+  * [modApi:appendAsset](#modapiappendasset)
+  * [modApi:copyAsset](#modapicopyasset)
+  * [modApi:readAsset](#modapireadasset)
+  * [modApi:writeAsset](#modapiwriteasset)
+* [Configuration and Save Data](#configuration-and-save-data)
+  * [modApi:addGenerationOption](#modapiaddgenerationoption)
+  * [modApi:loadSettings](#modapiloadsettings)
+  * [modApi:loadProfile](#modapiloadprofile)
+  * [modApi:readModData](#modapireadmoddata)
+  * [modApi:writeModData](#modapiwritemoddata)
+  * [modApi:readProfileData](#modapireadprofiledata)
+  * [modApi:writeProfileData](#modapiwriteprofiledata)
+* [Content](#content)
+  * [modApi:addMap](#modapiaddmap)
+  * [modApi:addSquad](#modapiaddsquad)
+  * [modApi:addWeaponDrop](#modapiaddweapondrop)
+  * [modApi:getWeaponDeck](#modapigetweapondeck)
+  * [modApi:isDefaultWeapon](#modapiisdefaultweapon)
+* [Miscellaneous](#miscellaneous)
+  * [modApi:deltaTime](#modapideltatime)
+  * [modApi:elapsedTime](#modapielapsedtime)
+  * [modApi:isVersion](#modapiisversion)
+  * [modApi:loadIntoEnv](#modapiloadintoenv)
+  * [modApi:runInEnv](#modapiruninenv)
+* [Pop Events](#popevents)
+  * [modApi:addPopEvent](#modapiaddpopevent)
+  * [modApi:setPopEventOdds](#modapisetpopeventodds)
+  * [modApi:addOnPopEvent](#modapiaddonpopevent)
+* [Scheduling](#scheduling)
+  * [modApi:scheduleHook](#modapischedulehook)
+  * [modApi:conditionalHook](#modapiconditionalhook)
+  * [modApi:runLater](#modapirunlater)
+* [String Utilities](#string-utilities)
+  * [modApi:splitString](#modapisplitstring)
+  * [modApi:splitStringEmpty](#modapisplitstringempty)
+  * [modApi:trimString](#modapitrimstring)
+  * [modApi:stringStartsWith](#modapistringstartswith)
+  * [modApi:stringEndsWith](#modapistringendswith)
+* [Texts and Localization](#texts-and-localization)
+  * [modApi:addWeapon_Texts](#modapiaddweapon_texts)
+  * [modApi:getLanguageIndex](#modapigetlanguageindex)
+  * [modApi:getLanguageDisplayName](#modapigetlanguageindex)
+  * [modApi:getLanguageId](#modapigetlanguageindex)
+  * [modApi:setText](#modapisettext)
 
 &nbsp;
 
-# modApi
+# Assets
+
+Functions related to assets in `resource.dat`.
+
+&nbsp;
+
+## `modApi:appendAsset`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `resource` | string | Path inside resource.dat where your asset should be placed. Use forward slahes (`/`). |
+| `filePath` | string | Path to the asset in local filesystem. A common practice is to prepend `self.resourcePath` (which is the root directory of your mod) to the path. |
+
+Adds an asset (image or font) to the game (by putting it into `resources/resource.dat` file). All calls to this function must be inside your mod's `init` function.
+
+Example:
+```lua
+modApi:appendAsset("img/weapons/Whip.png",self.resourcePath.."/weapons/Whip.png")
+```
+
+&nbsp;
+
+## `modApi:copyAsset`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `src` | string | Path inside `resource.dat`, specifying the file to be copied. Use forward slahes (`/`). |
+| `dst` | string | Path inside `resource.dat`, specifying the destination the file will be copied to. |
+
+Copies an existing asset within the `resource.dat` archive to another path within the `resource.dat` archive. Can overwrite existing files. All calls to this function must be inside your mod's `init` function.
+
+Example:
+```lua
+-- replaces reactor core image with The Button
+modApi:copyAsset("img/weapons/support_destruct.png", "img/weapons/reactor_core.png")
+```
+
+&nbsp;
+
+## `modApi:readAsset`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `resource` | string | Path inside resource.dat where your asset should be placed. Use forward slahes (`/`). |
+
+Reads the specified file from the `resource.dat` archive, and returns its contents as a string. Throws an error if the file could not be found. All calls to this function must be inside your mod's `init` function.
+
+Example:
+```lua
+modApi:readAsset("img/units/player/mech_punch.png")
+```
+
+&nbsp;
+
+## `modApi:writeAsset`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `resource` | string | Path inside resource.dat where your asset should be placed. Use forward slahes (`/`). |
+| `content` | string | String content to be written to the file |
+
+Writes a file with the specified content to the `resource.dat` archive, either creating a new file or overwriting one if it already exists. All calls to this function must be inside your mod's `init` function.
+
+&nbsp;
+
+# Configuration and Save Data
+
+Functions related to reading and writing data in save data, including mod configuration.
+
+&nbsp;
+
+## `modApi:addGenerationOption`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `id` | string | Identifier for the option |
+| `name` | string | Name of the option that will be shown to the player |
+| `tip` | string | Tooltip text shown when hovering over this option. Can be nil. |
+| `data` | table | Table describing the option. Defaults to a checkbox option if omitted. |
+
+Adds a new configuration option to the mod that is currently being initialized by the mod loader.
+
+Example:
+```lua
+local function init(self)
+	modApi:addGenerationOption(
+		"someCheckbox",
+		"Some Checkbox Option",
+		"This is a checkbox option that can be switched on and off. It is unchecked by default.",
+		{ enabled = false }
+	)
+
+	modApi:addGenerationOption(
+		"someCheckbox2",
+		"Another Checkbox Option",
+		"This is a checkbox option that can be switched on and off. It is checked by default.",
+		{}
+	)
+
+	modApi:addGenerationOption(
+		"someDropdown",
+		"Some Dropdown Option",
+		"This is a dropdown in which the user can select one of multiple values.",
+		{
+			-- Internal values of the options
+			values = { 1, 2, "a string", true },
+
+			-- Names of the options that will be shown to the player.
+			-- Defaults to a string representation of the entry from `values` table
+			-- if there's no entry in the `strings` table at the corresponding index.
+			strings = { "Option 1", "Option 2", "Option 3", "Option 4" },
+
+			-- The value that is selected by default.
+			-- Defaults to the first entry in the `values` table if omitted.
+			value = "a string"
+		}
+	)
+end
+
+local function load(self, options, version)
+	if options["someCheckbox"].enabled then
+		LOG("Some Checkbox Option is checked")
+	end
+
+	if options["someCheckbox2"].enabled then
+		LOG("Another Checkbox Option is checked")
+	end
+
+	LOG("Selected multivalue option: " .. options["someDropdown"].value)
+end
+```
+
+&nbsp;
+
+## `modApi:loadSettings`
+
+Reloads the settings file to have access to selected settings from in-game lua scripts. Generally you shouldn't have to call this, the mod loader reloads the file on its own and stores the result in global `Settings` table.
+
+If you need to be notified when settings change, see [settingsChangedHook](https://github.com/kartoFlane/ITB-ModLoader/wiki/Mod-Loader-Hooks#settingschangedhook).
+
+Example:
+```lua
+local settings = modApi:loadSettings()
+```
+
+&nbsp;
+
+## `modApi:loadProfile`
+
+Reloads profile data of the currently selected profile. Generally you shouldn't have to call this, the mod loader reloads the profile data on its own and stores the result in global `Profile` table.
+
+Example:
+```lua
+local profile = modApi:loadProfile()
+```
+
+&nbsp;
+
+## `modApi:readModData`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `id` | string | Key the data will be saved as in the modded settings table |
+
+Reads the object under the specified key from `modcontent.lua` file in game's savedata directory.
+
+Example:
+```lua
+local diff = modApi:readModData("CustomDifficulty")
+```
+
+&nbsp;
+
+## `modApi:writeModData`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `id` | string | Key the data will be saved as in the modded settings table |
+| `obj` | object | A lua object to store in the modded settings table |
+
+Stores the specified object under the specified key in `modcontent.lua` file in game's savedata directory.
+
+Example:
+```lua
+local diff = GetDifficulty()
+modApi:writeModData("CustomDifficulty", level)
+```
+
+&nbsp;
+
+## `modApi:readProfileData`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `id` | string | Key of the data to be retrieved from the modded profile table |
+
+Reads the object under the specified key from `modcontent.lua` file in the currently selected profile's directory.
+
+Example:
+```lua
+local diff = modApi:readProfileData("CustomDifficulty")
+```
+
+&nbsp;
+
+## `modApi:writeProfileData`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `id` | string | Key the data will be saved as in the modded profile table |
+| `obj` | object | A lua object to store in the modded profile table |
+
+Stores the specified object under the specified key in `modcontent.lua` file in the currently selected profile's directory.
+
+Example:
+```lua
+local diff = GetDifficulty()
+modApi:writeProfileData("CustomDifficulty", level)
+```
+
+&nbsp;
+
+# Content
+
+Functions related to adding content to the vanilla game.
+
+&nbsp;
+
+## `modApi:addMap`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mapPath` | string | Path to the map file. |
+
+Copies the specified map to the game's `maps/` directory. Cannot overwrite default (vanilla) maps. **Call in your mod's `init()` function.**
+
+This function ignores the file's parent directories, and only takes the filename into consideration. `some/long/path/to/mymap.map` and `path/mymap.map` will both be copied to `maps/mymap.map`.
+
+Example:
+```lua
+local function init(self)
+	modApi:addMap(self.resourcePath .. "maps/somemap.map")
+end
+```
+
+&nbsp;
+
+## `modApi:addSquad`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `squad` | table | A table with 4 values - text identifier of the squad, followed by three mech text identifiers. Each mech mentioned must exist as a global variable, created similarly to game's mechs in `pawns.lua` file. |
+| `name` | string | Name of the squad displayed to user. |
+| `desc` | string | Description of the squad displayed to user. |
+| `icon` | string | Icon used in custom squad selection UI. |
+
+Adds a new squad to the game.
+
+Example:
+```lua
+modApi:addSquad(
+    { "Chess Squad", "AUTO_King", "AUTO_Knight", "AUTO_Rook" },
+    "Chess Squad",
+    "Chess piece themed mechs.",
+    self.resourcePath.."/icon.png"
+)
+```
+
+&nbsp;
+
+## `modApi:addWeaponDrop`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `id` | string | ID of the weapon to add, should be the name of a global variable containing a skill |
+| `enabled` | boolean | Sets the default enabled status of this weapon. Defaults to true if unset. |
+
+Adds a weapon to the weapon deck, causing it to appear in shops, time pods, and perfect island bonuses.
+
+The enabled parameter will determine the default enabled status of this weapon, though that can be overridden by the Weapon Deck UI. If called multiple times with the same ID, the latest value will overwrite earlier values unless enabled is unset.
+
+## `modApi:getWeaponDeck`
+
+Gets the full list of weapons that will be added to the weapon deck at the start of new runs.
+
+&nbsp;
+
+## `modApi:isDefaultWeapon`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `id` | string | ID of the weapon to add, should be the name of a global variable containing a skill |
+
+Returns true if the weapon is available in the weapon deck in the default (vanilla) game. Returns false for mod added weapons or vanilla weapons that are normally unavailable.
+
+&nbsp;
+
+# Miscellaneous 
+
+Utilities that did not fit in another category.
 
 &nbsp;
 
@@ -47,6 +360,157 @@ Returns time between frames in milliseconds. For 60 FPS, this is 16ms. For 30 FP
 ## `modApi:elapsedTime`
 
 Returns the amount of time that has passed since the game has been launched, in milliseconds.
+
+&nbsp;
+
+## `modApi:loadIntoEnv`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path` | string | Path to the file to load. |
+| `envTable` | table | The environment the file will be loaded to. Will hold all global variables the file defines. Can be omitted, defaulting to an empty table. |
+
+Loads the specified file, loading any global variable definitions into the specified table instead of the global namespace (\_G). The file can still access variables defined in \_G, but not write to them by default (unless specifically doing \_G.foo = bar).
+
+Return value of the loaded file is ignored by this function.
+
+Example:
+```lua
+local env = modApi:loadIntoEnv("some/file.lua")
+GlobalVar = env.var1       -- this variable will be accessible globally
+local localVar = env.var2  -- this variable will not
+```
+
+&nbsp;
+
+## `modApi:runInEnv`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `script` | string or function | The script to execute, either in the form of a string or an argumentless function. |
+| `envTable` | table | The environment the script will be executed in. Will hold all global variables the script defines. Can be omitted, defaulting to an empty table. |
+
+Executes the function or script inside of a sandboxed environment, (*hopefully completely*) separate from the "real" environment used by the game. 
+
+This function returns 3 values, in the specified order:
+- the table that served as the global table for the script, which holds all globals it defined;
+- boolean value indicating whether an error occurred during the script's exeuction;
+- result of the script's execution (if it returned any value, and no error occurred), or error text if an error occurred.
+
+Example 1:
+```lua
+local env, ok, result = modApi:runInEnv("return 5")
+
+if ok then
+	-- happy path, use the script's result
+	LOG(5 + result)
+else
+	-- script failed, handle errors
+	LOG(result)
+end
+```	
+
+Example 2:
+```lua
+local myVar = 5
+local function myScript()
+	myVar = 10
+	LOG("Value of myVar in script's environment:", myVar)
+end
+
+local env, ok, result = modApi:runInEnv(myScript)
+LOG("Value of myVar in real environment:", myVar)
+```
+
+&nbsp;
+
+## `modApi:isVersion`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `version` | string | Version to test |
+| `comparedTo` | string | Version to compare the first argument to. Defaults to mod loader's version if omitted. |
+
+Returns true if `version` argument is less than or equal to `comparedTo`. False otherwise.
+
+Example:
+```lua
+if modApi:isVersion("2.1.1") then
+	LOG("Mod loader is version 2.1.1 or higher.")
+end
+
+-- ...
+
+someModVersion = "1.2"
+if modApi:isVersion("1.1", someModVersion) then
+	LOG("someMod is version 1.1 or higher, we can use stuff added in this version")
+else
+	LOG("Whoops, someMod is lower version than 1.1, we need to use some compatibility fall-back plan, or we just fail to load.")
+end
+```
+
+&nbsp;
+
+# Pop Events
+
+Functions related to working with pop events in the game.
+
+&nbsp;
+
+## `modApi:addPopEvent`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `event` | string | Event id, text identifier specifying which exactly event is being extended. Possible values for event are: `"Opening"`, `"Closing"`, `"Closing_Dead"`, `"Closing_Perfect"`, `"Closing_Bad"`, `"Threatened"`, `"Killed"`, `"Shielded"`, `"Frozen"` |
+| `msg` | string | Text displayed to user. Inside the string, `#squad` and `#corp` can be used to refer to current squad name and coropration name respectively. |
+
+Registers PopEvent, the text shown near cities when certain actions happen ("The mechs are here, we're saved!", "Get away from the windows!").
+
+&nbsp;
+
+## `modApi:setPopEventOdds`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `event` | string | Event id |
+| `msg` | number | A number from 0 to 100 indicating the probability of the PopEvent happening. |
+
+Sets the probability of the PopEvent occuring.
+
+&nbsp;
+
+## `modApi:addOnPopEvent`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `fn` | function | Function to be called when the event occurs. |
+
+Registers the function to be called when a PopEvent occurs. This function is called with 5 arguments, once for each text in the PopEvent.
+
+Arguments to the function are:
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text` | string | The text to be displayed to user. |
+| `texts` | table | List of all texts registered for that event (and the first argumkent is one of them). |
+| `i` | number | index of `text` in `texts` list. |
+| `event` | string | Event id. |
+| `count` | number | How many texts the game is expecting. |
+
+The function should modify (or leave as it is) and return its first argument - the text displayed to user.
+
+Example:
+```lua
+function modApi:addOnPopEvent(function(text, texts, i, event, count)
+    return text.."!!!"
+end)
+```
+
+&nbsp;
+
+# Scheduling
+
+Functions related to scheduling logic around game timing.
 
 &nbsp;
 
@@ -128,6 +592,12 @@ end)
 
 &nbsp;
 
+# String Utilities
+
+Functions for working with strings.
+
+&nbsp;
+
 ## `modApi:splitString`
 
 | Argument name | Type | Description |
@@ -203,184 +673,9 @@ end
 
 &nbsp;
 
-## `modApi:isVersion`
+# Texts and Localization
 
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `version` | string | Version to test |
-| `comparedTo` | string | Version to compare the first argument to. Defaults to mod loader's version if omitted. |
-
-Returns true if `version` argument is less than or equal to `comparedTo`. False otherwise.
-
-Example:
-```lua
-if modApi:isVersion("2.1.1") then
-	LOG("Mod loader is version 2.1.1 or higher.")
-end
-
--- ...
-
-someModVersion = "1.2"
-if modApi:isVersion("1.1", someModVersion) then
-	LOG("someMod is version 1.1 or higher, we can use stuff added in this version")
-else
-	LOG("Whoops, someMod is lower version than 1.1, we need to use some compatibility fall-back plan, or we just fail to load.")
-end
-```
-
-&nbsp;
-
-## `modApi:addGenerationOption`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `id` | string | Identifier for the option |
-| `name` | string | Name of the option that will be shown to the player |
-| `tip` | string | Tooltip text shown when hovering over this option. Can be nil. |
-| `data` | table | Table describing the option. Defaults to a checkbox option if omitted. |
-
-Adds a new configuration option to the mod that is currently being initialized by the mod loader.
-
-Example:
-```lua
-local function init(self)
-	modApi:addGenerationOption(
-		"someCheckbox",
-		"Some Checkbox Option",
-		"This is a checkbox option that can be switched on and off. It is unchecked by default.",
-		{ enabled = false }
-	)
-
-	modApi:addGenerationOption(
-		"someCheckbox2",
-		"Another Checkbox Option",
-		"This is a checkbox option that can be switched on and off. It is checked by default.",
-		{}
-	)
-
-	modApi:addGenerationOption(
-		"someDropdown",
-		"Some Dropdown Option",
-		"This is a dropdown in which the user can select one of multiple values.",
-		{
-			-- Internal values of the options
-			values = { 1, 2, "a string", true },
-
-			-- Names of the options that will be shown to the player.
-			-- Defaults to a string representation of the entry from `values` table
-			-- if there's no entry in the `strings` table at the corresponding index.
-			strings = { "Option 1", "Option 2", "Option 3", "Option 4" },
-
-			-- The value that is selected by default.
-			-- Defaults to the first entry in the `values` table if omitted.
-			value = "a string"
-		}
-	)
-end
-
-local function load(self, options, version)
-	if options["someCheckbox"].enabled then
-		LOG("Some Checkbox Option is checked")
-	end
-
-	if options["someCheckbox2"].enabled then
-		LOG("Another Checkbox Option is checked")
-	end
-
-	LOG("Selected multivalue option: " .. options["someDropdown"].value)
-end
-```
-
-&nbsp;
-
-## `modApi:writeAsset`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `resource` | string | Path inside resource.dat where your asset should be placed. Use forward slahes (`/`). |
-| `content` | string | String content to be written to the file |
-
-Writes a file with the specified content to the `resource.dat` archive, either creating a new file or overwriting one if it already exists. All calls to this function must be inside your mod's `init` function.
-
-&nbsp;
-
-## `modApi:readAsset`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `resource` | string | Path inside resource.dat where your asset should be placed. Use forward slahes (`/`). |
-
-Reads the specified file from the `resource.dat` archive, and returns its contents as a string. Throws an error if the file could not be found. All calls to this function must be inside your mod's `init` function.
-
-Example:
-```lua
-modApi:readAsset("img/units/player/mech_punch.png")
-```
-
-&nbsp;
-
-## `modApi:appendAsset`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `resource` | string | Path inside resource.dat where your asset should be placed. Use forward slahes (`/`). |
-| `filePath` | string | Path to the asset in local filesystem. A common practice is to prepend `self.resourcePath` (which is the root directory of your mod) to the path. |
-
-Adds an asset (image or font) to the game (by putting it into `resources/resource.dat` file). All calls to this function must be inside your mod's `init` function.
-
-Example:
-```lua
-modApi:appendAsset("img/weapons/Whip.png",self.resourcePath.."/weapons/Whip.png")
-```
-
-&nbsp;
-
-## `modApi:copyAsset`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `src` | string | Path inside `resource.dat`, specifying the file to be copied. Use forward slahes (`/`). |
-| `dst` | string | Path inside `resource.dat`, specifying the destination the file will be copied to. |
-
-Copies an existing asset within the `resource.dat` archive to another path within the `resource.dat` archive. Can overwrite existing files. All calls to this function must be inside your mod's `init` function.
-
-Example:
-```lua
--- replaces reactor core image with The Button
-modApi:copyAsset("img/weapons/support_destruct.png", "img/weapons/reactor_core.png")
-```
-
-&nbsp;
-
-## `modApi:addSquad`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `squad` | table | A table with 4 values - text identifier of the squad, followed by three mech text identifiers. Each mech mentioned must exist as a global variable, created similarly to game's mechs in `pawns.lua` file. |
-| `name` | string | Name of the squad displayed to user. |
-| `desc` | string | Description of the squad displayed to user. |
-| `icon` | string | Icon used in custom squad selection UI. |
-
-Adds a new squad to the game.
-
-Example:
-```lua
-modApi:addSquad(
-    { "Chess Squad", "AUTO_King", "AUTO_Knight", "AUTO_Rook" },
-    "Chess Squad",
-    "Chess piece themed mechs.",
-    self.resourcePath.."/icon.png"
-)
-```
-
-&nbsp;
-
-## `modApi:overwriteText`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `id` | string | Identifier of the text to be replaced |
-| `text` | string | New text |
+Functions for adding texts to the game or working with localization.
 
 &nbsp;
 
@@ -442,219 +737,35 @@ modApi:addWeapon_Texts(require(self.scriptPath.."text_weapons"))
 
 &nbsp;
 
-## `modApi:addPopEvent`
+## `modApi:getLanguageIndex`
 
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `event` | string | Event id, text identifier specifying which exactly event is being extended. Possible values for event are: `"Opening"`, `"Closing"`, `"Closing_Dead"`, `"Closing_Perfect"`, `"Closing_Bad"`, `"Threatened"`, `"Killed"`, `"Shielded"`, `"Frozen"` |
-| `msg` | string | Text displayed to user. Inside the string, `#squad` and `#corp` can be used to refer to current squad name and coropration name respectively. |
-
-Registers PopEvent, the text shown near cities when certain actions happen ("The mechs are here, we're saved!", "Get away from the windows!").
+Returns the index of the currently loaded language.
 
 &nbsp;
 
-## `modApi:setPopEventOdds`
+## `modApi:getLanguageDisplayName`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
-| `event` | string | Event id |
-| `msg` | number | A number from 0 to 100 indicating the probability of the PopEvent happening. |
+| `languageIndex` | number | Index of the language to check, defaults to `modApi:getLanguageIndex()` |
 
-Sets the probability of the PopEvent occuring.
+Returns the display name for the given language by index.
 
 &nbsp;
 
-## `modApi:addOnPopEvent`
+## `modApi:getLanguageId`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
-| `fn` | function | Function to be called when the event occurs. |
+| `languageIndex` | number | Index of the language to check, defaults to `modApi:getLanguageIndex()` |
 
-Registers the function to be called when a PopEvent occurs. This function is called with 5 arguments, once for each text in the PopEvent.
+Returns the unique string ID of the given language by index.
 
-Arguments to the function are:
+&nbsp;
+
+## `modApi:setText`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
-| `text` | string | The text to be displayed to user. |
-| `texts` | table | List of all texts registered for that event (and the first argumkent is one of them). |
-| `i` | number | index of `text` in `texts` list. |
-| `event` | string | Event id. |
-| `count` | number | How many texts the game is expecting. |
-
-The function should modify (or leave as it is) and return its first argument - the text displayed to user.
-
-Example:
-```lua
-function modApi:addOnPopEvent(function(text, texts, i, event, count)
-    return text.."!!!"
-end)
-```
-
-&nbsp;
-
-## `modApi:addMap`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `mapPath` | string | Path to the map file. |
-
-Copies the specified map to the game's `maps/` directory. Cannot overwrite default (vanilla) maps. **Call in your mod's `init()` function.**
-
-This function ignores the file's parent directories, and only takes the filename into consideration. `some/long/path/to/mymap.map` and `path/mymap.map` will both be copied to `maps/mymap.map`.
-
-Example:
-```lua
-local function init(self)
-	modApi:addMap(self.resourcePath .. "maps/somemap.map")
-end
-```
-
-&nbsp;
-
-## `modApi:loadIntoEnv`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `path` | string | Path to the file to load. |
-| `envTable` | table | The environment the file will be loaded to. Will hold all global variables the file defines. Can be omitted, defaulting to an empty table. |
-
-Loads the specified file, loading any global variable definitions into the specified table instead of the global namespace (\_G). The file can still access variables defined in \_G, but not write to them by default (unless specifically doing \_G.foo = bar).
-
-Return value of the loaded file is ignored by this function.
-
-Example:
-```lua
-local env = modApi:loadIntoEnv("some/file.lua")
-GlobalVar = env.var1       -- this variable will be accessible globally
-local localVar = env.var2  -- this variable will not
-```
-
-&nbsp;
-
-## `modApi:runInEnv`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `script` | string or function | The script to execute, either in the form of a string or an argumentless function. |
-| `envTable` | table | The environment the script will be executed in. Will hold all global variables the script defines. Can be omitted, defaulting to an empty table. |
-
-Executes the function or script inside of a sandboxed environment, (*hopefully completely*) separate from the "real" environment used by the game. 
-
-This function returns 3 values, in the specified order:
-- the table that served as the global table for the script, which holds all globals it defined;
-- boolean value indicating whether an error occurred during the script's exeuction;
-- result of the script's execution (if it returned any value, and no error occurred), or error text if an error occurred.
-
-Example 1:
-```lua
-local env, ok, result = modApi:runInEnv("return 5")
-
-if ok then
-	-- happy path, use the script's result
-	LOG(5 + result)
-else
-	-- script failed, handle errors
-	LOG(result)
-end
-```	
-
-Example 2:
-```lua
-local myVar = 5
-local function myScript()
-	myVar = 10
-	LOG("Value of myVar in script's environment:", myVar)
-end
-
-local env, ok, result = modApi:runInEnv(myScript)
-LOG("Value of myVar in real environment:", myVar)
-```
-
-&nbsp;
-
-## `modApi:loadSettings`
-
-Reloads the settings file to have access to selected settings from in-game lua scripts. Generally you shouldn't have to call this, the mod loader reloads the file on its own and stores the result in global `Settings` table.
-
-If you need to be notified when settings change, see [settingsChangedHook](https://github.com/kartoFlane/ITB-ModLoader/wiki/Mod-Loader-Hooks#settingschangedhook).
-
-Example:
-```lua
-local settings = modApi:loadSettings()
-```
-
-&nbsp;
-
-## `modApi:loadProfile`
-
-Reloads profile data of the currently selected profile. Generally you shouldn't have to call this, the mod loader reloads the profile data on its own and stores the result in global `Profile` table.
-
-Example:
-```lua
-local profile = modApi:loadProfile()
-```
-
-&nbsp;
-
-## `modApi:writeProfileData`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `id` | string | Key the data will be saved as in the modded profile table |
-| `obj` | object | A lua object to store in the modded profile table |
-
-Stores the specified object under the specified key in `modcontent.lua` file in the currently selected profile's directory.
-
-Example:
-```lua
-local diff = GetDifficulty()
-modApi:writeProfileData("CustomDifficulty", level)
-```
-
-&nbsp;
-
-## `modApi:readProfileData`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `id` | string | Key of the data to be retrieved from the modded profile table |
-
-Reads the object under the specified key from `modcontent.lua` file in the currently selected profile's directory.
-
-Example:
-```lua
-local diff = modApi:readProfileData("CustomDifficulty")
-```
-
-&nbsp;
-
-## `modApi:writeModData`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `id` | string | Key the data will be saved as in the modded settings table |
-| `obj` | object | A lua object to store in the modded settings table |
-
-Stores the specified object under the specified key in `modcontent.lua` file in game's savedata directory.
-
-Example:
-```lua
-local diff = GetDifficulty()
-modApi:writeModData("CustomDifficulty", level)
-```
-
-&nbsp;
-
-## `modApi:readModData`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `id` | string | Key the data will be saved as in the modded settings table |
-
-Reads the object under the specified key from `modcontent.lua` file in game's savedata directory.
-
-Example:
-```lua
-local diff = modApi:readModData("CustomDifficulty")
-```
+| `id` | string | Identifier of the text to be added or replaced |
+| `text` | string | New text |
