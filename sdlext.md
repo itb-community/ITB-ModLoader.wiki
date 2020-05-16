@@ -225,10 +225,10 @@ Fields of `tbl` argument:
 |---------------|------|-------------|
 | `path` | string | Path to the image in resource.dat. Required. |
 | `scale` | number | Scale of image. Optional. |
-| `outline` | table | Table describing the surface outline. See below. Optional. |
 | `colormap` | table | Table describing the surface color map. See below. Optional. |
-| `multiply` | color | Color tint of the image. Optional. |
 | `grayscale` | boolean | If true, the image will be turned to grayscale. Optional. |
+| `multiply` | color | Color tint of the image. Optional. |
+| `outline` | table | Table describing the surface outline. See below. Optional. |
 
 Operations are applied in the order listed in the table above.
 
