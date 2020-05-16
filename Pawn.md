@@ -6,27 +6,31 @@ For a page about the `Pawn` class as defined in vanilla version of the game, see
 
 &nbsp;
 
-List of functions:
-- [ApplyDamage](#applyDamage)
-- [ClearUndoMove](#clearundomove)
-- [GetMutation](#getmutation)
-- [GetQueued](#getqueued)
-- [IsArmor](#isarmor)
-- [IsHighlighted](#isHighlighted)
-- [IsIgnoreFire](#isIgnoreFire)
-- [IsIgnoreSmoke](#isIgnoreSmoke)
-- [IsIgnoreWeb](#isIgnoreWeb)
-- [IsMutation](#ismutation)
-- [IsNeutral](#isneutral)
-- [IsPowered](#ispowered)
-- [IsQueued](#isqueued)
-- [SetFire](#setFire)
-- [SetNeutral](#setneutral)
-- [SetPowered](#setpowered)
+- [Board Pawn](#board-pawn):
+  - [ApplyDamage](#applyDamage)
+  - [ClearUndoMove](#clearundomove)
+  - [GetMutation](#getmutation)
+  - [GetQueued](#getqueued)
+  - [IsArmor](#isarmor)
+  - [IsHighlighted](#isHighlighted)
+  - [IsIgnoreFire](#isIgnoreFire)
+  - [IsIgnoreSmoke](#isIgnoreSmoke)
+  - [IsIgnoreWeb](#isIgnoreWeb)
+  - [IsMutation](#ismutation)
+  - [IsNeutral](#isneutral)
+  - [IsPowered](#ispowered)
+  - [IsQueued](#isqueued)
+  - [SetFire](#setFire)
+  - [SetNeutral](#setneutral)
+  - [SetPowered](#setpowered)
+- [Pawn Type](#pawn-class)
+  - [MoveSkill](#moveskill)
 
 &nbsp;
 
-# Functions
+# Board Pawn
+
+These functions are relevant to a pawn instance within the game, such as the one returned by `Board:GetPawn`.
 
 &nbsp;
 
@@ -177,3 +181,15 @@ Behaves the same way as vanilla `SetNeutral`, except saves the game immediately 
 Signature: `void SetPowered(boolean)`
 
 Behaves the same way as vanilla `SetPowered`, except saves the game immediately if the operation succeeds.
+
+# Pawn Type
+
+These functions and fields are relevant to a pawn type class created on initialization, such as the mech pawn classes.
+
+&nbsp;
+
+## `MoveSkill`
+
+Field containing a move `Skill` object to use for this pawn. Whenever the pawn moves, this skill will be called instead of the default logic.
+
+The skill can contain a `GetTargetArea` and a `GetSkillEffect` function, which will be called at the relevant times. Note that due to a modding limitation, `GetTargetArea` is not called on hovering over the pawn, but will be properly called once the pawn is selected.
