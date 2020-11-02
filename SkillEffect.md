@@ -30,7 +30,7 @@ Each index in the list corresponds to a `SpaceDamage` instance in the skill effe
 
 Shared metadata table fields:
 - `type` - type of the `SpaceDamage`
-- `source` - location of the pawn using the skill effect, or nil if not available. Not sure how it'll behave when used via `Board:AddEffect`.
+- `source` - location from which the projetile/artillery originated, or nil if not available.
 - `target` - location of the `SpaceDamage` instance (`SpaceDamage.loc`)
 
 Currently, metadata is only available for `SpaceDamage` instances added via the following methods (and their queued variants):
