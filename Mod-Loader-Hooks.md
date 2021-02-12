@@ -1,6 +1,8 @@
 # Table of Contents
 
 * modApi
+	* [pawnFocusedHook](#pawnFocusedHook)
+	* [pawnUnfocusedHook](#pawnUnfocusedHook)
 	* [preMissionAvailableHook](#premissionavailablehook)
 	* [postMissionAvailableHook](#postmissionavailablehook)
 	* [preEnvironmentHook](#preenvironmenthook)
@@ -25,6 +27,8 @@
 	* [modsFirstLoadedHook](#modsfirstloadedhook)
 	* [testMechEnteredHook](#testmechenteredhook)
 	* [testMechExitedHook](#testmechexitedhook)
+	* [tipImageHiddenHook](#tipImageHiddenHook)
+	* [tipImageShownHook](#tipImageShownHook)
 	* [preprocessVekRetreatHook](#preprocessvekretreathook)
 	* [processvekRetreatHook](#processvekretreathook)
 	* [postprocessVekRetreatHook](#postprocessvekretreathook)
@@ -61,6 +65,46 @@
 &nbsp;
 
 # modApi
+
+&nbsp;
+
+## `pawnFocusedHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawnType` | string | Pawn type of pawn being focused |
+
+Fired when a pawn is `focused`.
+`focused` here means when a pawn is either hovered or selected; and the game draws the ui for the pawn's pilot, traits and weapons at the bottom left of the screen, during a mission (including test mech scenario).
+
+Example:
+```lua
+local hook = function(pawnType)
+	LOGF("PawnType %s is now being focused!", pawnType)
+end
+
+modApi:addPawnFocusedHook(hook)
+```
+
+&nbsp;
+
+## `pawnUnfocusedHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawnType` | string | Pawn type of pawn being unfocused |
+
+Fired when a pawn is un`focused`.
+`focused` here means when a pawn is either hovered or selected; and the game draws the ui for the pawn's pilot, traits and weapons at the bottom left of the screen, during a mission (including test mech scenario).
+
+Example:
+```lua
+local hook = function(pawnType)
+	LOGF("PawnType %s was now unfocused!", pawnType)
+end
+
+modApi:addPawnUnfocusedHook(hook)
+```
 
 &nbsp;
 
@@ -495,6 +539,40 @@ Example:
 ```lua
 modApi:addTestMechExitedHook(function(mission)
 	LOG("Player has left the test mech scenario!")
+end)
+```
+
+&nbsp;
+
+## `tipImageHiddenHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `skillType` | string | Skill type of weapon having its tipimage hidden |
+
+Fired when a tipimage is hidden. Can fire during missions, test mech scenarior, in the hangar, and in the mech edit window. However, it does not fire when viewing tipimages for upgrades.
+
+Example:
+```lua
+modApi:addTipImageHiddenHook(function(skillType)
+	LOGF("Tipimage for skillType %s was now hidden!", skillType)
+end)
+```
+
+&nbsp;
+
+## `tipImageShownHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `skillType` | string | Skill type of weapon having its tipimage shown |
+
+Fired when a tipimage is shown. Can fire during missions, test mech scenarior, in the hangar, and in the mech edit window. However, it does not fire when viewing tipimages for upgrades.
+
+Example:
+```lua
+modApi:addTipImageShownHook(function(skillType)
+	LOGF("Tipimage for skillType %s is now being shown!", skillType)
 end)
 ```
 
