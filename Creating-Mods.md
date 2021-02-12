@@ -15,6 +15,7 @@ The file, when executed, must return a table with following fields:
 | `version` | A freeform string with mod's version. |
 | `modApiVersion` | Minimum version of the mod loader the mod requires to function. Optional. |
 | `requirements` | A table with mod ids of other mods. This will cause those mods to load before yours.  |
+| `submodFolders` | An optional table with paths relative to the root path of this mod, containing additional mods. Mainly to be used for modpacks or for organizing mods. |
 | `metadata` | The metadata function. |
 | `init` | The init function. |
 | `load` | The load function. |
