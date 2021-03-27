@@ -45,6 +45,7 @@
   * [modApi:getLanguageDisplayName](#modapigetlanguageindex)
   * [modApi:getLanguageId](#modapigetlanguageindex)
   * [modApi:setText](#modapisettext)
+  * [modApi:loadPersonalityCSV](#modapiloadpersonalitycsv)
 
 &nbsp;
 
@@ -769,3 +770,16 @@ Returns the unique string ID of the given language by index.
 |---------------|------|-------------|
 | `id` | string | Identifier of the text to be added or replaced |
 | `text` | string | New text |
+
+Sets a new text for the specified identifier. This can be used to override any text in the game.
+Texts set this way are cleared whenever mods are loaded.
+
+&nbsp;
+
+## `modApi:loadPersonalityCSV`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `fileList` | table | Table with two keys, `file` specifying the path to the .csv file to load, and `start`, specifying the last row containing csv comments, etc. - or, in other words, the row after which actual data starts |
+
+Loads a .csv file with pilot/CEO dialogs, and inserts them into `Personality` global table
