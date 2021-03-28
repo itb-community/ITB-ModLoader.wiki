@@ -782,4 +782,17 @@ Texts set this way are cleared whenever mods are loaded.
 |---------------|------|-------------|
 | `fileList` | table | Table with two keys, `file` specifying the path to the .csv file to load, and `start`, specifying the last row containing csv comments, etc. - or, in other words, the row after which actual data starts |
 
-Loads a .csv file with pilot/CEO dialogs, and inserts them into `Personality` global table
+Loads a .csv file with pilot/CEO dialogs, and inserts them into `Personality` global table.
+
+Example:
+```lua
+local path = mod_loader.mods[modApi.currentMod].scriptPath
+
+local filelist = {
+    -- The value of 'start' depends on the exact structure of your .csv file.
+    -- For reference, see /scripts/personalities/ in the game's own scripts
+    { file = GetWorkingDir() .. path .."/personalities/Pilots.csv", start = # }
+}
+
+modApi:loadPersonalityCSV(filelist)
+```
