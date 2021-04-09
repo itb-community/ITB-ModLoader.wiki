@@ -1,0 +1,1394 @@
+# Table of Contents
+
+* modApi.events
+	* [onModMetadataDone](#onModMetadataDone)
+	* [onModsMetadataDone](#onModsMetadataDone)
+	* [onModInitialized](#onModInitialized)
+	* [onModsInitialized](#onModsInitialized)
+	* [onModLoaded](#onModLoaded)
+	* [onModsLoaded](#onModsLoaded)
+	* [onModsFirstLoaded](#onModsFirstLoaded)
+	* [onInitialLoadingFinished](#onInitialLoadingFinished)
+	* [onUiRootCreating](#onUiRootCreating)
+	* [onUiRootCreated](#onUiRootCreated)
+	* [onGameWindowResized](#onGameWindowResized)
+	* [onConsoleToggled](#onConsoleToggled)
+	* [onFrameDrawStart](#onFrameDrawStart)
+	* [onFrameDrawn](#onFrameDrawn)
+	* [onWindowVisible](#onWindowVisible)
+	* [onMainMenuEntered](#onMainMenuEntered)
+	* [onMainMenuExited](#onMainMenuExited)
+	* [onMainMenuLeaving](#onMainMenuLeaving)
+	* [onHangarEntered](#onHangarEntered)
+	* [onHangarExited](#onHangarExited)
+	* [onHangarLeaving](#onHangarLeaving)
+	* [onHangarMechsSelected](#onHangarMechsSelected)
+	* [onHangarMechsCleared](#onHangarMechsCleared)
+	* [onHangarSquadSelected](#onHangarSquadSelected)
+	* [onHangarSquadCleared](#onHangarSquadCleared)
+	* [onGameEntered](#onGameEntered)
+	* [onGameExited](#onGameExited)
+	* [onNewGameClicked](#onNewGameClicked)
+	* [onContinueClicked](#onContinueClicked)
+	* [onSettingsChanged](#onSettingsChanged)
+	* [onProfileChanged](#onProfileChanged)
+	* [onProfileCreated](#onProfileCreated)
+	* [onProfileDeleted](#onProfileDeleted)
+	* [onHangarUiShown](#onHangarUiShown)
+	* [onHangarUiHidden](#onHangarUiHidden)
+	* [onEscapeMenuWindowShown](#onEscapeMenuWindowShown)
+	* [onEscapeMenuWindowHidden](#onEscapeMenuWindowHidden)
+	* [onSquadSelectionWindowShown](#onSquadSelectionWindowShown)
+	* [onSquadSelectionWindowHidden](#onSquadSelectionWindowHidden)
+	* [onCustomizeSquadWindowShown](#onCustomizeSquadWindowShown)
+	* [onCustomizeSquadWindowHidden](#onCustomizeSquadWindowHidden)
+	* [onPilotSelectionWindowShown](#onPilotSelectionWindowShown)
+	* [onPilotSelectionWindowHidden](#onPilotSelectionWindowHidden)
+	* [onAchievementsWindowShown](#onAchievementsWindowShown)
+	* [onAchievementsWindowHidden](#onAchievementsWindowHidden)
+	* [onOptionsWindowShown](#onOptionsWindowShown)
+	* [onOptionsWindowHidden](#onOptionsWindowHidden)
+	* [onLanguageSelectionWindowShown](#onLanguageSelectionWindowShown)
+	* [onLanguageSelectionWindowHidden](#onLanguageSelectionWindowHidden)
+	* [onHotkeyConfigurationWindowShown](#onHotkeyConfigurationWindowShown)
+	* [onHotkeyConfigurationWindowHidden](#onHotkeyConfigurationWindowHidden)
+	* [onProfileSelectionWindowShown](#onProfileSelectionWindowShown)
+	* [onProfileSelectionWindowHidden](#onProfileSelectionWindowHidden)
+	* [onCreateProfileConfirmationWindowShown](#onCreateProfileConfirmationWindowShown)
+	* [onCreateProfileConfirmationWindowHidden](#onCreateProfileConfirmationWindowHidden)
+	* [onDeleteProfileConfirmationWindowShown](#onDeleteProfileConfirmationWindowShown)
+	* [onDeleteProfileConfirmationWindowHidden](#onDeleteProfileConfirmationWindowHidden)
+	* [onStatisticsWindowShown](#onStatisticsWindowShown)
+	* [onStatisticsWindowHidden](#onStatisticsWindowHidden)
+	* [onNewGameWindowShown](#onNewGameWindowShown)
+	* [onNewGameWindowHidden](#onNewGameWindowHidden)
+	* [onAbandonTimelineWindowShown](#onAbandonTimelineWindowShown)
+	* [onAbandonTimelineWindowHidden](#onAbandonTimelineWindowHidden)
+	* [onShiftToggled](#onShiftToggled)
+	* [onAltTogged](#onAltTogged)
+	* [onCtrlToggled](#onCtrlToggled)
+	* [onKeyPressing](#onKeyPressing)
+	* [onKeyPressed](#onKeyPressed)
+	* [onKeyReleasing](#onKeyReleasing)
+	* [onKeyReleased](#onKeyReleased)
+
+&nbsp;
+
+# modApi.events
+
+&nbsp;
+
+## `onModMetadataDone`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mod_id` | string | Id of mod having its metadata run |
+
+Fired after a mod has run its metadata function.
+
+Example:
+```lua
+local event = function(mod_id)
+	LOGF("Mod with id %s has run its metadata function", mod_id)
+end
+
+modApi.events.onModMetadataDone:subscribe(event)
+```
+
+&nbsp;
+
+## `onModsMetadataDone`
+
+Fired after all mods have run their metadata functions.
+
+Example:
+```lua
+local event = function()
+	LOG("All mods have run their metadata functions")
+end
+
+modApi.events.onModsMetadataDone:subscribe(event)
+```
+
+&nbsp;
+
+## `onModInitialized`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mod_id` | string | Id of initialized mod |
+
+Fired after a mod has been initialized.
+
+Example:
+```lua
+local event = function(mod_id)
+	LOGF("Mod with id %s has been initialized", mod_id)
+end
+
+modApi.events.onModInitialized:subscribe(event)
+```
+
+&nbsp;
+
+## `onModsInitialized`
+
+Fired after all mods have been initialized.
+
+Example:
+```lua
+local event = function()
+	LOG("All mods have been initialized")
+end
+
+modApi.events.onModsInitialized:subscribe(event)
+```
+
+&nbsp;
+
+## `onModLoaded`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mod_id` | string | Id of loaded mod |
+
+Fired after a mod has been loaded.
+
+Example:
+```lua
+local event = function(mod_id)
+	LOGF("Mod with id %s has been loaded", mod_id)
+end
+
+modApi.events.onModLoaded:subscribe(event)
+```
+
+&nbsp;
+
+## `onModsLoaded`
+
+Fired after all mods have been loaded.
+
+Example:
+```lua
+local event = function()
+	LOG("All mods have been loaded")
+end
+
+modApi.events.onModsLoaded:subscribe(event)
+```
+
+&nbsp;
+
+## `onModsFirstLoaded`
+
+Fired after all mods have been loaded for the first time.
+
+Example:
+```lua
+local event = function()
+	LOG("All mods have been loaded for the first time")
+end
+
+modApi.events.onModsFirstLoaded:subscribe(event)
+```
+
+&nbsp;
+
+## `onInitialLoadingFinished`
+
+Fired when initial loading has been finished. Mods are loaded for the first time using this event. Any further events registered will be fired after mods have been loaded, but before any modded ui is created.
+
+Example:
+```lua
+local event = function()
+	LOG("Initial loading has finished")
+end
+
+modApi.events.onInitialLoadingFinished:subscribe(event)
+```
+
+&nbsp;
+
+## `onUiRootCreating`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired right before the Ui root is created. The Ui root is the parent object of all other modded ui objects.
+
+Example:
+```lua
+local event = function(screen)
+	LOG("Ui root is about to be created")
+end
+
+modApi.events.onUiRootCreating:subscribe(event)
+```
+
+&nbsp;
+
+## `onUiRootCreated`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+| `uiRoot` | table | Ui root object |
+
+Fired after the Ui root has been created. The Ui root is the parent object of all other modded ui objects.
+
+Example:
+```lua
+local event = function(screen, uiRoot)
+	LOG("Ui root has been created")
+end
+
+modApi.events.onUiRootCreated:subscribe(event)
+```
+
+&nbsp;
+
+## `onGameWindowResized`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+| `oldSize` | table | A table holding information about the old screen size |
+
+Fired after the game window has been resized.
+
+Example:
+```lua
+local event = function(screen, oldSize)
+	LOGF("The game window has been resized from (%s, %s) to (%s, %s)", screen:w(), screen:h(), oldSize.x, oldSize.y)
+end
+
+modApi.events.onGameWindowResized:subscribe(event)
+```
+
+&nbsp;
+
+## `onConsoleToggled`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `open` | bool | `true` if open, or `false` if closed |
+
+Fired after the console has been opened or closed.
+
+Example:
+```lua
+local event = function(open)
+	LOGF("The console has been toggled, and is now %s", open and "open" or "closed")
+end
+
+modApi.events.onConsoleToggled:subscribe(event)
+```
+
+&nbsp;
+
+## `onFrameDrawStart`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired each frame right before modded ui is about to be drawn.
+
+Example:
+```lua
+local event = function(screen)
+	LOG("Modded ui is about to be drawn")
+end
+
+modApi.events.onFrameDrawStart:subscribe(event)
+```
+
+&nbsp;
+
+## `onFrameDrawn`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired each frame after modded ui has been drawn.
+
+Example:
+```lua
+local event = function(screen)
+	LOG("Modded ui has just been drawn")
+end
+
+modApi.events.onFrameDrawn:subscribe(event)
+```
+
+&nbsp;
+
+## `onWindowVisible`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+| `x` | number | x coordinate of window |
+| `y` | number | y coordinate of window |
+| `w` | number | width of window |
+| `h` | number | height of window |
+
+Fired when a new vanilla game window has been detected. Fires before modded ui has been drawn for the current frame. 
+
+Example:
+```lua
+local event = function(screen, x, y, w, h)
+	LOGF("A new vanilla game window with dimentions { x = %s, y = %s, w = %s, h = %s } has been detected", x, y, w, h)
+end
+
+modApi.events.onWindowVisible:subscribe(event)
+```
+
+&nbsp;
+
+## `onMainMenuEntered`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+| `wasHangar` | bool | `true` if we entered the main menu by going back from the hangar |
+| `wasGame` | bool | `true` if we entered the main menu by leaving a game in progress |
+
+Fired when entering the main menu.
+
+Example:
+```lua
+local event = function(screen, wasHangar, wasGame)
+    if wasHangar then
+    	LOG("Entered the main menu from the hangar")
+    elseif wasGame then
+        LOG("Entered the main menu from a game in progress")
+    else
+        LOG("Entered the main menu")
+    end
+end
+
+modApi.events.onMainMenuEntered:subscribe(event)
+```
+
+&nbsp;
+
+## `onMainMenuExited`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired when the main menu has been fully exited.
+
+Example:
+```lua
+local event = function(screen)
+	LOG("Exited the main menu")
+end
+
+modApi.events.onMainMenuExited:subscribe(event)
+```
+
+&nbsp;
+
+## `onMainMenuLeaving`
+
+Fired immediately as a button has been clicked that prompts leaving the main menu
+
+Example:
+```lua
+local event = function()
+	LOG("Leaving the main menu")
+end
+
+modApi.events.onMainMenuLeaving:subscribe(event)
+```
+
+&nbsp;
+
+## `onHangarEntered`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired when the hangar has been entered.
+
+Example:
+```lua
+local event = function(screen)
+	LOG("Entered the hangar")
+end
+
+modApi.events.onHangarEntered:subscribe(event)
+```
+
+&nbsp;
+
+## `onHangarExited`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired when the hangar has been fully exited.
+
+Example:
+```lua
+local event = function(screen)
+	LOG("Exited the hangar")
+end
+
+modApi.events.onHangarExited:subscribe(event)
+```
+
+&nbsp;
+
+## `onHangarLeaving`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `isStartingGame` | bool | `true` if a game is about to start, `false` if leaving back to the main menu |
+
+Fired after savegame data is loaded. Triggers when pressing "Continue" and when resetting turn.
+
+Example:
+```lua
+local event = function(isStartingGame)
+    if isStartingGame then
+        LOG("Leaving the hangar, about to start a new game")
+    end
+    LOG("Leaving the hangar back to the main menu")
+end
+
+modApi.events.onHangarLeaving:subscribe(event)
+```
+
+&nbsp;
+
+## `onHangarMechsSelected`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `selectedMechs` | table | A table of the selected mech types |
+
+Fired while in the hangar, after a new set of mechs has been selected.
+
+Example:
+```lua
+local event = function(selectedMechs)
+    LOGF("New mechs have been selected: %s", save_table(selectedMechs))
+end
+
+modApi.events.onHangarMechsSelected:subscribe(event)
+```
+
+&nbsp;
+
+## `onHangarMechsCleared`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `clearedMechs` | table | A table of the previously selected mech types |
+
+Fired while in the hangar, when a new set of mechs has been selected.
+
+Example:
+```lua
+local event = function(clearedMechs)
+    LOGF("Old mechs have been cleared: %s", save_table(clearedMechs))
+end
+
+modApi.events.onHangarMechsCleared:subscribe(event)
+```
+
+&nbsp;
+
+## `onHangarSquadSelected`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `squad_id` | string | Id of selected squad |
+
+Fired while in the hangar, after a new squad has been selected.
+
+Example:
+```lua
+local event = function(squad_id)
+    LOGF("Squad with id %s has been selected", squad_id)
+end
+
+modApi.events.onHangarSquadSelected:subscribe(event)
+```
+
+&nbsp;
+
+## `onHangarSquadCleared`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `old_squad_id` | string | Id of previously selected squad |
+
+Fired while in the hangar, when a new squad has been selected.
+
+Example:
+```lua
+local event = function(old_squad_id)
+    LOGF("Squad with id %s has been cleared", old_squad_id)
+end
+
+modApi.events.onHangarSquadCleared:subscribe(event)
+```
+
+&nbsp;
+
+## `onGameEntered`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired after a game has been entered. This can either be from leaving the hangar an entering the island map overview, or by pressing continue from the main menu to enter a previously saved game.
+
+Example:
+```lua
+local event = function(screen)
+    LOG("A game has been entered")
+end
+
+modApi.events.onGameEntered:subscribe(event)
+```
+
+&nbsp;
+
+## `onGameExited`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired when a game has been exited back to the main menu.
+
+Example:
+```lua
+local event = function(screen)
+    LOG("A game has been exited")
+end
+
+modApi.events.onGameExited:subscribe(event)
+```
+
+&nbsp;
+
+## `onNewGameClicked`
+
+Fired after clicking the New Game button in the main menu.
+
+Example:
+```lua
+local event = function(screen)
+    LOG("New Game has been pressed.")
+end
+
+modApi.events.onNewGameClicked:subscribe(event)
+```
+
+&nbsp;
+
+## `onContinueClicked`
+
+Fired after clicking the Continue button in the main menu.
+
+Example:
+```lua
+local event = function(screen)
+    LOG("Continue has been pressed.")
+end
+
+modApi.events.onContinueClicked:subscribe(event)
+```
+
+&nbsp;
+
+## `onSettingsChanged`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `oldSettings` | table | A table containing information about the previous settings |
+| `newSettings` | table | A table containing information about the new settings |
+
+Fired after settings has been changed. The settings in question are the ones that can be changed in the Options menu from the main menu or the escape menu.
+
+Example:
+```lua
+local event = function(oldSettings, newSettings)
+    LOGF("Settings has been changed\nOld Settings:%s\nNew Settings:%s.", save_table(oldSettings), save_table(newSettings))
+end
+
+modApi.events.onSettingsChanged:subscribe(event)
+```
+
+&nbsp;
+
+## `onProfileChanged`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `oldProfile` | string | Name of previous profile |
+| `newProfile` | string | Name of new profile |
+
+Fired after profile has been changed. Note that both the old and the new profile can be `nil`, in the event that there was no profile previously, or if the current profile is deleted.
+
+Example:
+```lua
+local event = function(oldProfile, newProfile)
+    LOGF("Profile has been changed from %s to %s", tostring(oldProfile), tostring(newProfile))
+end
+
+modApi.events.onProfileChanged:subscribe(event)
+```
+
+&nbsp;
+
+## `onProfileCreated`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `createdProfile` | string | Name of created profile |
+
+Fired after a profile has been created. This will inevitably be followed by an `onProfileChanged` event, since a new profile will always be selected.
+
+Example:
+```lua
+local event = function(createdProfile)
+    LOGF("Profile %s has been created", createdProfile)
+end
+
+modApi.events.onProfileCreated:subscribe(event)
+```
+
+&nbsp;
+
+## `onProfileDeleted`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `deletedProfile` | string | Name of deleted profile |
+
+Fired after a profile has been deleted. If the current profile was deleted, this will be followed by an `onProfileChanged` event where newProfile is `nil`.
+
+Example:
+```lua
+local event = function(deletedProfile)
+    LOGF("Profile %s has been deleted", deletedProfile)
+end
+
+modApi.events.onProfileDeleted:subscribe(event)
+```
+
+&nbsp;
+
+## `onHangarUiShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the hangar ui is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Hangar Ui has been shown, using text id %s", text_id)
+end
+
+modApi.events.onHangarUiShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onHangarUiHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the hangar ui is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Hangar Uihas been hidden, using text id %s", text_id)
+end
+
+modApi.events.onHangarUiHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onEscapeMenuWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Escape Menu window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Escape Menu window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onEscapeMenuWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onEscapeMenuWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Escape Menu window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Escape Menu window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onEscapeMenuWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onSquadSelectionWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Squad Selection window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Squad Selection window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onSquadSelectionWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onSquadSelectionWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Squad Selection window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Squad Selection window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onSquadSelectionWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onCustomizeSquadWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Customize Squad window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Customize Squad window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onCustomizeSquadWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onCustomizeSquadWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Customize Squad window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Customize Squad window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onCustomizeSquadWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onPilotSelectionWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Pilot Selection window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Pilot Selection window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onPilotSelectionWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onPilotSelectionWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Pilot Selection window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Pilot Selection window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onPilotSelectionWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onAchievementsWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Achievements window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Achievements window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onAchievementsWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onAchievementsWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Achievements window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Achievements window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onAchievementsWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onOptionsWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Options window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Options window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onOptionsWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onOptionsWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Options window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Options window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onOptionsWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onLanguageSelectionWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Language Selection window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Language Selection window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onLanguageSelectionWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onLanguageSelectionWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Language Selection window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Language Selection window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onLanguageSelectionWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onHotkeyConfigurationWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Hotkey Configuration window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Hotkey Configuration window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onHotkeyConfigurationWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onHotkeyConfigurationWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Hotkey Configuration window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Hotkey Configuration window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onHotkeyConfigurationWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onProfileSelectionWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Profile Selection window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Profile Selection window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onProfileSelectionWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onProfileSelectionWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Profile Selection window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Profile Selection window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onProfileSelectionWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onCreateProfileConfirmationWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Create Profile Confirmation window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Create Profile Confirmation window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onCreateProfileConfirmationWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onCreateProfileConfirmationWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Create Profile Confirmation window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Create Profile Confirmation window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onCreateProfileConfirmationWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onDeleteProfileConfirmationWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Delete Profile Confirmation window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Delete Profile Confirmation window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onDeleteProfileConfirmationWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onDeleteProfileConfirmationWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Delete Profile Confirmation window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Delete Profile Confirmation window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onDeleteProfileConfirmationWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onStatisticsWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Statistics window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Statistics window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onStatisticsWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onStatisticsWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Statistics window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Statistics window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onStatisticsWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onNewGameWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the New Game window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("New Game window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onNewGameWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onNewGameWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the New Game window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("New Game window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onNewGameWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onAbandonTimelineWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after the Abandon Timeline window is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Abandon Timeline window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onAbandonTimelineWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onAbandonTimelineWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the Abandon Timeline window is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Abandon Timeline window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onAbandonTimelineWindowHidden:subscribe(event)
+```
+
+&nbsp;
+
+## `onShiftToggled`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `isShiftHeld` | bool | `true` if shift is held, `false` otherwise |
+
+Fired when shift has been pressed or unpressed.
+
+Example:
+```lua
+local event = function(isShiftHeld)
+    LOGF("Shift has been %s", isShiftHeld and "pressed" or "unpressed")
+end
+
+modApi.events.onShiftToggled:subscribe(event)
+```
+
+&nbsp;
+
+## `onAltTogged`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `isAltHeld` | bool | `true` if alt is held, `false` otherwise |
+
+Fired when alt has been pressed or unpressed.
+
+Example:
+```lua
+local event = function(isAltHeld)
+    LOGF("Alt has been %s", isAltHeld and "pressed" or "unpressed")
+end
+
+modApi.events.onAltTogged:subscribe(event)
+```
+
+&nbsp;
+
+## `onCtrlToggled`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `isCtrlHeld` | bool | `true` if ctrl is held, `false` otherwise |
+
+Fired when ctrl has been pressed or unpressed.
+
+Example:
+```lua
+local event = function(isCtrlHeld)
+    LOGF("Ctrl has been %s", isACtrlHeld and "pressed" or "unpressed")
+end
+
+modApi.events.onCtrlToggled:subscribe(event)
+```
+
+&nbsp;
+
+## `onKeyPressing`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `scancode` | number | Scancode of key being pressed |
+
+Fired when a key is being pressed, before the action has been processed.
+
+Example:
+```lua
+local event = function(scancode)
+    LOGF("Key with scancode %s is being pressed, but has not been processed yet", scancode)
+end
+
+modApi.events.onKeyPressing:subscribe(event)
+```
+
+&nbsp;
+
+## `onKeyPressed`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `scancode` | number | Scancode of key being pressed |
+
+Fired after a key has been pressed and processed.
+
+Example:
+```lua
+local event = function(scancode)
+    LOGF("Key with scancode %s is being pressed and processed", scancode)
+end
+
+modApi.events.onKeyPressed:subscribe(event)
+```
+
+&nbsp;
+
+## `onKeyReleasing`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `scancode` | number | Scancode of key being released |
+
+Fired when a key is being released, before the action has been processed.
+
+Example:
+```lua
+local event = function(scancode)
+    LOGF("Key with scancode %s is being released, but has not been processed yet", scancode)
+end
+
+modApi.events.onKeyReleasing:subscribe(event)
+```
+
+&nbsp;
+
+## `onKeyReleased`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `scancode` | number | Scancode of key being released |
+
+Fired after a key has been released and processed.
+
+Example:
+```lua
+local event = function(scancode)
+    LOGF("Key with scancode %s is being released and processed", scancode)
+end
+
+modApi.events.onKeyReleased:subscribe(event)
+```
