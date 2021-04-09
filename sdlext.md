@@ -4,6 +4,21 @@
 * [sdlext.isMainMenu](#sdlextismainmenu)
 * [sdlext.isHangar](#sdlextishangar)
 * [sdlext.isGame](#sdlextisgame)
+* [sdlext.isEscapeMenuWindowVisible](#sdlextisEscapeMenuWindowVisible)
+* [sdlext.isHangarUiVisible](#sdlextisHangarUiVisible)
+* [sdlext.isSquadSelectionWindowVisible](#sdlextisSquadSelectionWindowVisible)
+* [sdlext.isCustomizeSquadWindowVisible](#sdlextisCustomizeSquadWindowVisible)
+* [sdlext.isAchievementsWindowVisible](#sdlextisAchievementsWindowVisible)
+* [sdlext.isPilotSelectionWindowVisible](#sdlextisPilotSelectionWindowVisible)
+* [sdlext.isOptionsWindowVisible](#sdlextisOptionsWindowVisible)
+* [sdlext.isLanguageSelectionWindowVisible](#sdlextisLanguageSelectionWindowVisible)
+* [sdlext.isHotkeyConfigurationWindowVisible](#sdlextisHotkeyConfigurationWindowVisible)
+* [sdlext.isProfileSelectionWindowVisible](#sdlextisProfileSelectionWindowVisible)
+* [sdlext.isCreateProfileConfirmationWindowVisible](#sdlextisCreateProfileConfirmationWindowVisible)
+* [sdlext.isDeleteProfileConfirmationWindowVisible](#sdlextisDeleteProfileConfirmationWindowVisible)
+* [sdlext.isStatisticsWindowVisible](#sdlextisStatisticsWindowVisible)
+* [sdlext.isNewGameWindowVisible](#sdlextisNewGameWindowVisible)
+* [sdlext.isAbandonTimelineWindowVisible](#sdlextisAbandonTimelineWindowVisible)
 * [sdlext.getUiRoot](#sdlextgetuiroot)
 * [sdlext.showDialog](#sdlextshowdialog)
 * [sdlext.showTextDialog](#sdlextshowtextdialog)
@@ -40,6 +55,96 @@ Returns `true` if the player is currently in the hangar. `false` otherwise.
 ## `sdlext.isGame`
 
 Returns `true` if the player is currently in a game. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isHangarUiVisible`
+
+Returns `true` if the hangar ui is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isEscapeMenuWindowVisible`
+
+Returns `true` if the Escape Menu window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isSquadSelectionWindowVisible`
+
+Returns `true` if the Squad Selection window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isCustomizeSquadWindowVisible`
+
+Returns `true` if the Customize Squad window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isAchievementsWindowVisible`
+
+Returns `true` if the Achievements window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isPilotSelectionWindowVisible`
+
+Returns `true` if the Pilot Selection window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isOptionsWindowVisible`
+
+Returns `true` if the Options window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isLanguageSelectionWindowVisible`
+
+Returns `true` if the Language Selection window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isHotkeyConfigurationWindowVisible`
+
+Returns `true` if the Hotkey Configuration window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isProfileSelectionWindowVisible`
+
+Returns `true` if the Profile Selection window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isCreateProfileConfirmationWindowVisible`
+
+Returns `true` if the Create Profile Confirmation window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isDeleteProfileConfirmationWindowVisible`
+
+Returns `true` if the Delete Profile Confirmation window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isStatisticsWindowVisible`
+
+Returns `true` if the Statistics window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isNewGameWindowVisible`
+
+Returns `true` if the New Game window is visible. `false` otherwise.
+
+&nbsp;
+
+## `sdlext.isAbandonTimelineWindowVisible`
+
+Returns `true` if the Abandon Timeline window is visible. `false` otherwise.
 
 &nbsp;
 
