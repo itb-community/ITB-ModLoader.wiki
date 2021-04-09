@@ -1,5 +1,7 @@
 # Table of Contents
 
+* Documentation for how to use events: [[Event system]]
+
 * modApi.events
 	* [onModMetadataDone](#onModMetadataDone)
 	* [onModsMetadataDone](#onModsMetadataDone)
