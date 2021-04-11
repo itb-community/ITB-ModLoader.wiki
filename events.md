@@ -11,6 +11,8 @@
 	* [onModsLoaded](#onModsLoaded)
 	* [onModsFirstLoaded](#onModsFirstLoaded)
 	* [onInitialLoadingFinished](#onInitialLoadingFinished)
+	* [onFtldatFinalized](#onFtldatFinalized)
+	* [onModContentReset](#onModContentReset)
 	* [onUiRootCreating](#onUiRootCreating)
 	* [onUiRootCreated](#onUiRootCreated)
 	* [onGameWindowResized](#onGameWindowResized)
@@ -208,6 +210,38 @@ local event = function()
 end
 
 modApi.events.onInitialLoadingFinished:subscribe(event)
+```
+
+&nbsp;
+
+## `onFtldatFinalized`
+
+Fired when the mod loader has finished modifying the `resources.dat` file, and assets can be queried from it.
+
+Example:
+```lua
+local event = function()
+	LOG("resources.dat has been finalized")
+end
+
+modApi.events.onFtldatFinalized:subscribe(event)
+```
+
+&nbsp;
+
+## `onModContentReset`
+
+Fired when mod content is reset, just before mods' `load()` function is called. Useful for unsubscribing listeners that subscribe to events in `load` function, to make sure they're cleaned up properly.
+
+Example:
+```lua
+local event = function()
+	LOG("options window has been opened; this hook will get cleaned up when mods are reloaded")
+end
+
+modApi.events.onOptionsWindowShown
+	:subscribe(event)
+	:openUntil(modApi.events.onModContentReset)
 ```
 
 &nbsp;
