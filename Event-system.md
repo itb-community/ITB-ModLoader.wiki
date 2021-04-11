@@ -10,6 +10,7 @@
   * [unsubscribe](#subscriptionunsubscribe)
   * [addTeardown](#subscriptionaddteardown)
   * [isClosed](#subscriptionisclosed)
+  * [openUntil](#subscriptionopenuntil)
 
 &nbsp;
 
@@ -142,3 +143,20 @@ sub:unsubscribe()
 ## `Subscription:isClosed`
 
 Returns true if this subscription has been cancelled, and its function will no longer be invoked when the event is fired.
+
+&nbsp;
+
+## `Subscription:openUntil`
+
+Unsubscribes this Subscription the next time the event passed in argument is triggered. Useful for automated cleanup of events, when you don't want to manually manage subscriptions.
+
+Example:
+```lua
+local myEvent = Event()
+local resetEvent = Event()
+myEvent:subscribe(function() LOG("myEvent has been fired") end)
+  :addTeardown(function() LOG("myEvent has been unsubscribed") end)
+  :openUntil(resetEvent)
+
+resetEvent:dispatch()
+```
