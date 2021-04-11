@@ -5,7 +5,7 @@
   * [isSubscribed](#eventissubscribed)
   * [unsubscribe](#eventunsubscribe)
   * [unsubscribeAll](#eventunsubscribeall)
-  * [fire](#eventfire)
+  * [dispatch](#eventdispatch)
 * [Subscription](#subscription)
   * [unsubscribe](#subscriptionunsubscribe)
   * [addTeardown](#subscriptionaddteardown)
@@ -25,7 +25,7 @@ Unlike hooks, events are not cleaned up by default when loading, so if you defin
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
-| `fn` | function | Function that will be notified when this event fires. Its argument list should match the events own. |
+| `fn` | function | Function that will be notified when this event is dispatched. Its argument list should match the events own. |
 
 Subscribes a function to this event; this call is analogous to `modApi:add__Hook()` in old hooks API.
 
@@ -38,7 +38,7 @@ myEvent:subscribe(function(arg1, arg2, arg3)
     LOG("myEvent has been fired with args:", arg1, arg2, arg3)
 end)
 
-myEvent:fire(1, 2, 3)
+myEvent:dispatch(1, 2, 3)
 ```
 
 &nbsp;
@@ -78,7 +78,7 @@ Unsubscribes all subscriptions from this event. See [`Subscription:unsubscribe()
 
 &nbsp;
 
-## `Event:fire`
+## `Event:dispatch`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -93,7 +93,7 @@ myEvent:subscribe(function(arg1, arg2, arg3)
     LOG("myEvent has been fired with args:", arg1, arg2, arg3)
 end)
 
-myEvent:fire(1, 2, 3)
+myEvent:dispatch(1, 2, 3)
 ```
 
 &nbsp;
