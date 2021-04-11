@@ -115,7 +115,8 @@ Unsubscribes all subscriptions from this event. See [`Subscription:unsubscribe()
 |---------------|------|-------------|
 | `...` | any | Any number of any arguments. |
 
-Fires the event, notifying all subscribers. If any arguments have been passed to this function, they will be passed to all subscribers of this event.
+Fires this event, notifying all subscribers and passing all arguments that have been passed to this function to them.
+Arguments are passed as-is without any cloning or protection, so if you pass a table, and one subscriber modifies it, the changes will propagate to subsequent subscribers.
 
 Example:
 ```lua
