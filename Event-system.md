@@ -1,6 +1,8 @@
 # Table of Contents
 
 * [Event](#event)
+  * [options](#event-options)
+    * [SHORTCIRCUIT](#eventshortcircuit)
   * [subscribe](#eventsubscribe)
   * [isSubscribed](#eventissubscribed)
   * [unsubscribe](#eventunsubscribe)
@@ -18,7 +20,35 @@
 
 Event class that allows to easily create events - or 'hooks', as we tend to call them.
 
-Unlike hooks, events are not cleaned up by default when loading, so if you define your own event, you have to take care of removing subscriptions when it makes sense in your case (eg. mission is over, or a UI dialog closed, etc.)
+Unlike hooks, events are not cleaned up by default when loading, so if you define your own event, you have to take care of removing subscriptions when it makes sense in your case (eg. mission is over, or a UI dialog closed, etc.). See also [`Subscription:openUntil`](#subscriptionopenuntil).
+
+&nbsp;
+
+## `Event` options
+
+Events can be created with options passed to the event constructor. Example:
+```lua
+local myEvent = Event({ [Event.SHORTCIRCUIT] = true })
+```
+
+### `Event.SHORTCIRCUIT`
+
+When this event option is true, the event allows its subscribers to shortcircuit processing by returning `true`, preventing subscribers that come after from being notified of that particular event dispatch.
+
+Example:
+```lua
+local myEvent = Event({ [Event.SHORTCIRCUIT] = true })
+myEvent:subscribe(function()
+  LOG("subscriber 1 notified")
+  return true
+end)
+myEvent:subscribe(function()
+  LOG("subscriber 2 notified")
+end)
+myEvent:dispatch()
+
+-- The above will only print 'subscriber 1 notified'
+```
 
 &nbsp;
 
