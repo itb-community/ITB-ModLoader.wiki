@@ -38,6 +38,8 @@
 	* [onProfileChanged](#onProfileChanged)
 	* [onProfileCreated](#onProfileCreated)
 	* [onProfileDeleted](#onProfileDeleted)
+	* [onWindowShown](#onWindowShown)
+	* [onWindowHidden](#onWindowHidden)
 	* [onHangarUiShown](#onHangarUiShown)
 	* [onHangarUiHidden](#onHangarUiHidden)
 	* [onEscapeMenuWindowShown](#onEscapeMenuWindowShown)
@@ -728,11 +730,49 @@ modApi.events.onProfileDeleted:subscribe(event)
 
 &nbsp;
 
+## `onWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
+
+Fired after any of supported windows is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Window %s has been shown", text_id)
+end
+
+modApi.events.onWindowShown:subscribe(event)
+```
+
+&nbsp;
+
+## `onWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+
+Fired after any of the supported windows is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local event = function(text_id)
+    LOGF("Window %s has been hidden", text_id)
+end
+
+modApi.events.onWindowHidden:subscribe(event)
+```
+
 ## `onHangarUiShown`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the hangar ui is shown, but before the modded ui has been drawn.
 
@@ -758,7 +798,7 @@ Fired after the hangar ui is hidden, but before the modded ui has been drawn.
 Example:
 ```lua
 local event = function(text_id)
-    LOGF("Hangar Uihas been hidden, using text id %s", text_id)
+    LOGF("Hangar Ui has been hidden, using text id %s", text_id)
 end
 
 modApi.events.onHangarUiHidden:subscribe(event)
@@ -771,6 +811,7 @@ modApi.events.onHangarUiHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Escape Menu window is shown, but before the modded ui has been drawn.
 
@@ -809,6 +850,7 @@ modApi.events.onEscapeMenuWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Squad Selection window is shown, but before the modded ui has been drawn.
 
@@ -847,6 +889,7 @@ modApi.events.onSquadSelectionWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Customize Squad window is shown, but before the modded ui has been drawn.
 
@@ -885,6 +928,7 @@ modApi.events.onCustomizeSquadWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Pilot Selection window is shown, but before the modded ui has been drawn.
 
@@ -923,6 +967,7 @@ modApi.events.onPilotSelectionWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Achievements window is shown, but before the modded ui has been drawn.
 
@@ -961,6 +1006,7 @@ modApi.events.onAchievementsWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Options window is shown, but before the modded ui has been drawn.
 
@@ -999,6 +1045,7 @@ modApi.events.onOptionsWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Language Selection window is shown, but before the modded ui has been drawn.
 
@@ -1037,6 +1084,7 @@ modApi.events.onLanguageSelectionWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Hotkey Configuration window is shown, but before the modded ui has been drawn.
 
@@ -1075,6 +1123,7 @@ modApi.events.onHotkeyConfigurationWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Profile Selection window is shown, but before the modded ui has been drawn.
 
@@ -1113,6 +1162,7 @@ modApi.events.onProfileSelectionWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Create Profile Confirmation window is shown, but before the modded ui has been drawn.
 
@@ -1151,6 +1201,7 @@ modApi.events.onCreateProfileConfirmationWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Delete Profile Confirmation window is shown, but before the modded ui has been drawn.
 
@@ -1189,6 +1240,7 @@ modApi.events.onDeleteProfileConfirmationWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Statistics window is shown, but before the modded ui has been drawn.
 
@@ -1227,6 +1279,7 @@ modApi.events.onStatisticsWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the New Game window is shown, but before the modded ui has been drawn.
 
@@ -1265,6 +1318,7 @@ modApi.events.onNewGameWindowHidden:subscribe(event)
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
 
 Fired after the Abandon Timeline window is shown, but before the modded ui has been drawn.
 
