@@ -27,12 +27,14 @@
 		* [onHangarSquadCleared](#onHangarSquadCleared)
 		* [onGameEntered](#onGameEntered)
 		* [onGameExited](#onGameExited)
+		* [onGameVictory](#onGameVictory)
 		* [onNewGameClicked](#onNewGameClicked)
 		* [onContinueClicked](#onContinueClicked)
 		* [onSettingsChanged](#onSettingsChanged)
 		* [onProfileChanged](#onProfileChanged)
 		* [onProfileCreated](#onProfileCreated)
 		* [onProfileDeleted](#onProfileDeleted)
+		* [onMissionChanged](#onMissionChanged)
 	* Events related to UI:
 		* [onUiRootCreating](#onUiRootCreating)
 		* [onUiRootCreated](#onUiRootCreated)
@@ -73,6 +75,8 @@
 		* [onNewGameWindowHidden](#onNewGameWindowHidden)
 		* [onAbandonTimelineWindowShown](#onAbandonTimelineWindowShown)
 		* [onAbandonTimelineWindowHidden](#onAbandonTimelineWindowHidden)
+		* [onStatusTooltipWindowShown](#onStatusTooltipWindowShown)
+		* [onStatusTooltipWindowHidden](#onStatusTooltipWindowHidden)
 	* Events related to input:
 		* [onShiftToggled](#onShiftToggled)
 		* [onAltToggled](#onAltToggled)
@@ -269,13 +273,13 @@ Fired when entering the main menu.
 Example:
 ```lua
 local handler = function(screen, wasHangar, wasGame)
-if wasHangar then
-LOG("Entered the main menu from the hangar")
-elseif wasGame then
-LOG("Entered the main menu from a game in progress")
-else
-LOG("Entered the main menu")
-end
+	if wasHangar then
+		LOG("Entered the main menu from the hangar")
+	elseif wasGame then
+		LOG("Entered the main menu from a game in progress")
+	else
+		LOG("Entered the main menu")
+	end
 end
 
 modApi.events.onMainMenuEntered:subscribe(handler)
@@ -294,7 +298,7 @@ Fired when the main menu has been fully exited.
 Example:
 ```lua
 local handler = function(screen)
-LOG("Exited the main menu")
+	LOG("Exited the main menu")
 end
 
 modApi.events.onMainMenuExited:subscribe(handler)
@@ -309,7 +313,7 @@ Fired immediately as a button has been clicked that prompts leaving the main men
 Example:
 ```lua
 local handler = function()
-LOG("Leaving the main menu")
+	LOG("Leaving the main menu")
 end
 
 modApi.events.onMainMenuLeaving:subscribe(handler)
@@ -328,7 +332,7 @@ Fired when the hangar has been entered.
 Example:
 ```lua
 local handler = function(screen)
-LOG("Entered the hangar")
+	LOG("Entered the hangar")
 end
 
 modApi.events.onHangarEntered:subscribe(handler)
@@ -347,7 +351,7 @@ Fired when the hangar has been fully exited.
 Example:
 ```lua
 local handler = function(screen)
-LOG("Exited the hangar")
+	LOG("Exited the hangar")
 end
 
 modApi.events.onHangarExited:subscribe(handler)
@@ -367,9 +371,9 @@ Example:
 ```lua
 local handler = function(isStartingGame)
 if isStartingGame then
-LOG("Leaving the hangar, about to start a new game")
+	LOG("Leaving the hangar, about to start a new game")
 end
-LOG("Leaving the hangar back to the main menu")
+	LOG("Leaving the hangar back to the main menu")
 end
 
 modApi.events.onHangarLeaving:subscribe(handler)
@@ -388,7 +392,7 @@ Fired while in the hangar, after a new set of mechs has been selected.
 Example:
 ```lua
 local handler = function(selectedMechs)
-LOGF("New mechs have been selected: %s", save_table(selectedMechs))
+	LOGF("New mechs have been selected: %s", save_table(selectedMechs))
 end
 
 modApi.events.onHangarMechsSelected:subscribe(handler)
@@ -407,7 +411,7 @@ Fired while in the hangar, when a new set of mechs has been selected.
 Example:
 ```lua
 local handler = function(clearedMechs)
-LOGF("Old mechs have been cleared: %s", save_table(clearedMechs))
+	LOGF("Old mechs have been cleared: %s", save_table(clearedMechs))
 end
 
 modApi.events.onHangarMechsCleared:subscribe(handler)
@@ -426,7 +430,7 @@ Fired while in the hangar, after a new squad has been selected.
 Example:
 ```lua
 local handler = function(squad_id)
-LOGF("Squad with id %s has been selected", squad_id)
+	LOGF("Squad with id %s has been selected", squad_id)
 end
 
 modApi.events.onHangarSquadSelected:subscribe(handler)
@@ -445,7 +449,7 @@ Fired while in the hangar, when a new squad has been selected.
 Example:
 ```lua
 local handler = function(old_squad_id)
-LOGF("Squad with id %s has been cleared", old_squad_id)
+	LOGF("Squad with id %s has been cleared", old_squad_id)
 end
 
 modApi.events.onHangarSquadCleared:subscribe(handler)
@@ -464,7 +468,7 @@ Fired after a game has been entered. This can either be from leaving the hangar 
 Example:
 ```lua
 local handler = function(screen)
-LOG("A game has been entered")
+	LOG("A game has been entered")
 end
 
 modApi.events.onGameEntered:subscribe(handler)
@@ -483,10 +487,31 @@ Fired when a game has been exited back to the main menu.
 Example:
 ```lua
 local handler = function(screen)
-LOG("A game has been exited")
+	LOG("A game has been exited")
 end
 
 modApi.events.onGameExited:subscribe(handler)
+```
+
+&nbsp;
+
+## `onGameVictory`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `difficulty` | number | Integer values representing the *real* (not modded) difficulty. [0, 2] |
+| `islandsSecured` | number | Number of islands secured |
+| `squad_id` | string | Id of the squad with which the player won the game |
+
+Fired after the player has won the game by blowing up the Vek hive in final mission. Triggers shortly the last turn.
+
+Example:
+```lua
+local handler = function(difficulty, islandsSecured, squad_id)
+	LOGF("Won the game with %s while securing %s islands at difficulty %s", squad_id, islandsSecured, difficulty)
+end
+
+modApi.events.onGameVictory:subscribe(handler)
 ```
 
 &nbsp;
@@ -498,7 +523,7 @@ Fired after clicking the New Game button in the main menu.
 Example:
 ```lua
 local handler = function(screen)
-LOG("New Game has been pressed.")
+	LOG("New Game has been pressed.")
 end
 
 modApi.events.onNewGameClicked:subscribe(handler)
@@ -513,7 +538,7 @@ Fired after clicking the Continue button in the main menu.
 Example:
 ```lua
 local handler = function(screen)
-LOG("Continue has been pressed.")
+	LOG("Continue has been pressed.")
 end
 
 modApi.events.onContinueClicked:subscribe(handler)
@@ -533,7 +558,7 @@ Fired after settings has been changed. The settings in question are the ones tha
 Example:
 ```lua
 local handler = function(oldSettings, newSettings)
-LOGF("Settings has been changed\nOld Settings:%s\nNew Settings:%s.", save_table(oldSettings), save_table(newSettings))
+	LOGF("Settings has been changed\nOld Settings:%s\nNew Settings:%s.", save_table(oldSettings), save_table(newSettings))
 end
 
 modApi.events.onSettingsChanged:subscribe(handler)
@@ -553,7 +578,7 @@ Fired after profile has been changed. Note that both the old and the new profile
 Example:
 ```lua
 local handler = function(oldProfile, newProfile)
-LOGF("Profile has been changed from %s to %s", tostring(oldProfile), tostring(newProfile))
+	LOGF("Profile has been changed from %s to %s", tostring(oldProfile), tostring(newProfile))
 end
 
 modApi.events.onProfileChanged:subscribe(handler)
@@ -572,7 +597,7 @@ Fired after a profile has been created. This will inevitably be followed by an `
 Example:
 ```lua
 local handler = function(createdProfile)
-LOGF("Profile %s has been created", createdProfile)
+	LOGF("Profile %s has been created", createdProfile)
 end
 
 modApi.events.onProfileCreated:subscribe(handler)
@@ -591,10 +616,30 @@ Fired after a profile has been deleted. If the current profile was deleted, this
 Example:
 ```lua
 local handler = function(deletedProfile)
-LOGF("Profile %s has been deleted", deletedProfile)
+	LOGF("Profile %s has been deleted", deletedProfile)
 end
 
 modApi.events.onProfileDeleted:subscribe(handler)
+```
+
+&nbsp;
+
+## `onMissionChanged`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `mission` | table | The new mission table |
+| `oldMission` | table | The previous mission table |
+
+Fired when current mission is changed via `modApi:setMission` function
+
+Example:
+```lua
+local handler = function(mission, oldMission)
+	LOGF("Mission has been changed from %s to %s", oldMission.ID, mission.ID)
+end
+
+modApi.events.onMissionChanged:subscribe(handler)
 ```
 
 # Events related to UI
@@ -1356,6 +1401,45 @@ local handler = function(text_id)
 end
 
 modApi.events.onAbandonTimelineWindowHidden:subscribe(handler)
+```
+
+&nbsp;
+
+## `onStatusTooltipWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
+
+Fired after a pawn's status tooltip is shown, but before the modded ui has been drawn.
+
+Example:
+```lua
+local handler = function(text_id)
+    LOGF("A pawn's status tooltip has been shown, using text id %s", text_id)
+end
+
+modApi.events.onStatusTooltipWindowShown:subscribe(handler)
+```
+
+&nbsp;
+
+## `onStatusTooltipWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after a pawn's status tooltip is hidden, but before the modded ui has been drawn.
+
+Example:
+```lua
+local handler = function(text_id)
+    LOGF("A pawn's status tooltip has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onStatusTooltipWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
