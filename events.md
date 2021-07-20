@@ -94,7 +94,7 @@ Fired after a mod has run its metadata function.
 
 Example:
 ```lua
-local event = function(mod_id)
+local handler = function(mod_id)
 	LOGF("Mod with id %s has run its metadata function", mod_id)
 end
 
@@ -109,7 +109,7 @@ Fired after all mods have run their metadata functions.
 
 Example:
 ```lua
-local event = function()
+local handler = function()
 	LOG("All mods have run their metadata functions")
 end
 
@@ -128,7 +128,7 @@ Fired after a mod has been initialized.
 
 Example:
 ```lua
-local event = function(mod_id)
+local handler = function(mod_id)
 	LOGF("Mod with id %s has been initialized", mod_id)
 end
 
@@ -143,7 +143,7 @@ Fired after all mods have been initialized.
 
 Example:
 ```lua
-local event = function()
+local handler = function()
 	LOG("All mods have been initialized")
 end
 
@@ -162,7 +162,7 @@ Fired after a mod has been loaded.
 
 Example:
 ```lua
-local event = function(mod_id)
+local handler = function(mod_id)
 	LOGF("Mod with id %s has been loaded", mod_id)
 end
 
@@ -177,7 +177,7 @@ Fired after all mods have been loaded.
 
 Example:
 ```lua
-local event = function()
+local handler = function()
 	LOG("All mods have been loaded")
 end
 
@@ -192,7 +192,7 @@ Fired after all mods have been loaded for the first time.
 
 Example:
 ```lua
-local event = function()
+local handler = function()
 	LOG("All mods have been loaded for the first time")
 end
 
@@ -207,7 +207,7 @@ Fired when initial loading has been finished. Mods are loaded for the first time
 
 Example:
 ```lua
-local event = function()
+local handler = function()
 	LOG("Initial loading has finished")
 end
 
@@ -222,7 +222,7 @@ Fired when the mod loader has finished modifying the `resources.dat` file, and a
 
 Example:
 ```lua
-local event = function()
+local handler = function()
 	LOG("resources.dat has been finalized")
 end
 
@@ -237,7 +237,7 @@ Fired when mod content is reset, just before mods' `load()` function is called. 
 
 Example:
 ```lua
-local event = function()
+local handler = function()
 	LOG("options window has been opened; this hook will get cleaned up when mods are reloaded")
 end
 
@@ -258,7 +258,7 @@ Fired right before the Ui root is created. The Ui root is the parent object of a
 
 Example:
 ```lua
-local event = function(screen)
+local handler = function(screen)
 	LOG("Ui root is about to be created")
 end
 
@@ -278,7 +278,7 @@ Fired after the Ui root has been created. The Ui root is the parent object of al
 
 Example:
 ```lua
-local event = function(screen, uiRoot)
+local handler = function(screen, uiRoot)
 	LOG("Ui root has been created")
 end
 
@@ -298,7 +298,7 @@ Fired after the game window has been resized.
 
 Example:
 ```lua
-local event = function(screen, oldSize)
+local handler = function(screen, oldSize)
 	LOGF("The game window has been resized from (%s, %s) to (%s, %s)", screen:w(), screen:h(), oldSize.x, oldSize.y)
 end
 
@@ -317,7 +317,7 @@ Fired after the console has been opened or closed.
 
 Example:
 ```lua
-local event = function(open)
+local handler = function(open)
 	LOGF("The console has been toggled, and is now %s", open and "open" or "closed")
 end
 
@@ -336,7 +336,7 @@ Fired each frame right before modded ui is about to be drawn.
 
 Example:
 ```lua
-local event = function(screen)
+local handler = function(screen)
 	LOG("Modded ui is about to be drawn")
 end
 
@@ -355,7 +355,7 @@ Fired each frame after modded ui has been drawn.
 
 Example:
 ```lua
-local event = function(screen)
+local handler = function(screen)
 	LOG("Modded ui has just been drawn")
 end
 
@@ -378,7 +378,7 @@ Fired when a new vanilla game window has been detected. Fires before modded ui h
 
 Example:
 ```lua
-local event = function(screen, x, y, w, h)
+local handler = function(screen, x, y, w, h)
 	LOGF("A new vanilla game window with dimentions { x = %s, y = %s, w = %s, h = %s } has been detected", x, y, w, h)
 end
 
@@ -399,7 +399,7 @@ Fired when entering the main menu.
 
 Example:
 ```lua
-local event = function(screen, wasHangar, wasGame)
+local handler = function(screen, wasHangar, wasGame)
     if wasHangar then
     	LOG("Entered the main menu from the hangar")
     elseif wasGame then
@@ -424,7 +424,7 @@ Fired when the main menu has been fully exited.
 
 Example:
 ```lua
-local event = function(screen)
+local handler = function(screen)
 	LOG("Exited the main menu")
 end
 
@@ -439,7 +439,7 @@ Fired immediately as a button has been clicked that prompts leaving the main men
 
 Example:
 ```lua
-local event = function()
+local handler = function()
 	LOG("Leaving the main menu")
 end
 
@@ -458,7 +458,7 @@ Fired when the hangar has been entered.
 
 Example:
 ```lua
-local event = function(screen)
+local handler = function(screen)
 	LOG("Entered the hangar")
 end
 
@@ -477,7 +477,7 @@ Fired when the hangar has been fully exited.
 
 Example:
 ```lua
-local event = function(screen)
+local handler = function(screen)
 	LOG("Exited the hangar")
 end
 
@@ -496,7 +496,7 @@ Fired after savegame data is loaded. Triggers when pressing "Continue" and when 
 
 Example:
 ```lua
-local event = function(isStartingGame)
+local handler = function(isStartingGame)
     if isStartingGame then
         LOG("Leaving the hangar, about to start a new game")
     end
@@ -518,7 +518,7 @@ Fired while in the hangar, after a new set of mechs has been selected.
 
 Example:
 ```lua
-local event = function(selectedMechs)
+local handler = function(selectedMechs)
     LOGF("New mechs have been selected: %s", save_table(selectedMechs))
 end
 
@@ -537,7 +537,7 @@ Fired while in the hangar, when a new set of mechs has been selected.
 
 Example:
 ```lua
-local event = function(clearedMechs)
+local handler = function(clearedMechs)
     LOGF("Old mechs have been cleared: %s", save_table(clearedMechs))
 end
 
@@ -556,7 +556,7 @@ Fired while in the hangar, after a new squad has been selected.
 
 Example:
 ```lua
-local event = function(squad_id)
+local handler = function(squad_id)
     LOGF("Squad with id %s has been selected", squad_id)
 end
 
@@ -575,7 +575,7 @@ Fired while in the hangar, when a new squad has been selected.
 
 Example:
 ```lua
-local event = function(old_squad_id)
+local handler = function(old_squad_id)
     LOGF("Squad with id %s has been cleared", old_squad_id)
 end
 
@@ -594,7 +594,7 @@ Fired after a game has been entered. This can either be from leaving the hangar 
 
 Example:
 ```lua
-local event = function(screen)
+local handler = function(screen)
     LOG("A game has been entered")
 end
 
@@ -613,7 +613,7 @@ Fired when a game has been exited back to the main menu.
 
 Example:
 ```lua
-local event = function(screen)
+local handler = function(screen)
     LOG("A game has been exited")
 end
 
@@ -628,7 +628,7 @@ Fired after clicking the New Game button in the main menu.
 
 Example:
 ```lua
-local event = function(screen)
+local handler = function(screen)
     LOG("New Game has been pressed.")
 end
 
@@ -643,7 +643,7 @@ Fired after clicking the Continue button in the main menu.
 
 Example:
 ```lua
-local event = function(screen)
+local handler = function(screen)
     LOG("Continue has been pressed.")
 end
 
@@ -663,7 +663,7 @@ Fired after settings has been changed. The settings in question are the ones tha
 
 Example:
 ```lua
-local event = function(oldSettings, newSettings)
+local handler = function(oldSettings, newSettings)
     LOGF("Settings has been changed\nOld Settings:%s\nNew Settings:%s.", save_table(oldSettings), save_table(newSettings))
 end
 
@@ -683,7 +683,7 @@ Fired after profile has been changed. Note that both the old and the new profile
 
 Example:
 ```lua
-local event = function(oldProfile, newProfile)
+local handler = function(oldProfile, newProfile)
     LOGF("Profile has been changed from %s to %s", tostring(oldProfile), tostring(newProfile))
 end
 
@@ -702,7 +702,7 @@ Fired after a profile has been created. This will inevitably be followed by an `
 
 Example:
 ```lua
-local event = function(createdProfile)
+local handler = function(createdProfile)
     LOGF("Profile %s has been created", createdProfile)
 end
 
@@ -721,7 +721,7 @@ Fired after a profile has been deleted. If the current profile was deleted, this
 
 Example:
 ```lua
-local event = function(deletedProfile)
+local handler = function(deletedProfile)
     LOGF("Profile %s has been deleted", deletedProfile)
 end
 
@@ -741,7 +741,7 @@ Fired after any of supported windows is shown, but before the modded ui has been
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Window %s has been shown", text_id)
 end
 
@@ -760,7 +760,7 @@ Fired after any of the supported windows is hidden, but before the modded ui has
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Window %s has been hidden", text_id)
 end
 
@@ -778,7 +778,7 @@ Fired after the hangar ui is shown, but before the modded ui has been drawn.
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Hangar Ui has been shown, using text id %s", text_id)
 end
 
@@ -797,7 +797,7 @@ Fired after the hangar ui is hidden, but before the modded ui has been drawn.
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Hangar Ui has been hidden, using text id %s", text_id)
 end
 
@@ -817,7 +817,7 @@ Fired after the Escape Menu window is shown, but before the modded ui has been d
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Escape Menu window has been shown, using text id %s", text_id)
 end
 
@@ -836,7 +836,7 @@ Fired after the Escape Menu window is hidden, but before the modded ui has been 
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Escape Menu window has been hidden, using text id %s", text_id)
 end
 
@@ -856,7 +856,7 @@ Fired after the Squad Selection window is shown, but before the modded ui has be
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Squad Selection window has been shown, using text id %s", text_id)
 end
 
@@ -875,7 +875,7 @@ Fired after the Squad Selection window is hidden, but before the modded ui has b
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Squad Selection window has been hidden, using text id %s", text_id)
 end
 
@@ -895,7 +895,7 @@ Fired after the Customize Squad window is shown, but before the modded ui has be
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Customize Squad window has been shown, using text id %s", text_id)
 end
 
@@ -914,7 +914,7 @@ Fired after the Customize Squad window is hidden, but before the modded ui has b
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Customize Squad window has been hidden, using text id %s", text_id)
 end
 
@@ -934,7 +934,7 @@ Fired after the Pilot Selection window is shown, but before the modded ui has be
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Pilot Selection window has been shown, using text id %s", text_id)
 end
 
@@ -953,7 +953,7 @@ Fired after the Pilot Selection window is hidden, but before the modded ui has b
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Pilot Selection window has been hidden, using text id %s", text_id)
 end
 
@@ -973,7 +973,7 @@ Fired after the Achievements window is shown, but before the modded ui has been 
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Achievements window has been shown, using text id %s", text_id)
 end
 
@@ -992,7 +992,7 @@ Fired after the Achievements window is hidden, but before the modded ui has been
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Achievements window has been hidden, using text id %s", text_id)
 end
 
@@ -1012,7 +1012,7 @@ Fired after the Options window is shown, but before the modded ui has been drawn
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Options window has been shown, using text id %s", text_id)
 end
 
@@ -1031,7 +1031,7 @@ Fired after the Options window is hidden, but before the modded ui has been draw
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Options window has been hidden, using text id %s", text_id)
 end
 
@@ -1051,7 +1051,7 @@ Fired after the Language Selection window is shown, but before the modded ui has
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Language Selection window has been shown, using text id %s", text_id)
 end
 
@@ -1070,7 +1070,7 @@ Fired after the Language Selection window is hidden, but before the modded ui ha
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Language Selection window has been hidden, using text id %s", text_id)
 end
 
@@ -1090,7 +1090,7 @@ Fired after the Hotkey Configuration window is shown, but before the modded ui h
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Hotkey Configuration window has been shown, using text id %s", text_id)
 end
 
@@ -1109,7 +1109,7 @@ Fired after the Hotkey Configuration window is hidden, but before the modded ui 
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Hotkey Configuration window has been hidden, using text id %s", text_id)
 end
 
@@ -1129,7 +1129,7 @@ Fired after the Profile Selection window is shown, but before the modded ui has 
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Profile Selection window has been shown, using text id %s", text_id)
 end
 
@@ -1148,7 +1148,7 @@ Fired after the Profile Selection window is hidden, but before the modded ui has
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Profile Selection window has been hidden, using text id %s", text_id)
 end
 
@@ -1168,7 +1168,7 @@ Fired after the Create Profile Confirmation window is shown, but before the modd
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Create Profile Confirmation window has been shown, using text id %s", text_id)
 end
 
@@ -1187,7 +1187,7 @@ Fired after the Create Profile Confirmation window is hidden, but before the mod
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Create Profile Confirmation window has been hidden, using text id %s", text_id)
 end
 
@@ -1207,7 +1207,7 @@ Fired after the Delete Profile Confirmation window is shown, but before the modd
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Delete Profile Confirmation window has been shown, using text id %s", text_id)
 end
 
@@ -1226,7 +1226,7 @@ Fired after the Delete Profile Confirmation window is hidden, but before the mod
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Delete Profile Confirmation window has been hidden, using text id %s", text_id)
 end
 
@@ -1246,7 +1246,7 @@ Fired after the Statistics window is shown, but before the modded ui has been dr
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Statistics window has been shown, using text id %s", text_id)
 end
 
@@ -1265,7 +1265,7 @@ Fired after the Statistics window is hidden, but before the modded ui has been d
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Statistics window has been hidden, using text id %s", text_id)
 end
 
@@ -1285,7 +1285,7 @@ Fired after the New Game window is shown, but before the modded ui has been draw
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("New Game window has been shown, using text id %s", text_id)
 end
 
@@ -1304,7 +1304,7 @@ Fired after the New Game window is hidden, but before the modded ui has been dra
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("New Game window has been hidden, using text id %s", text_id)
 end
 
@@ -1324,7 +1324,7 @@ Fired after the Abandon Timeline window is shown, but before the modded ui has b
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Abandon Timeline window has been shown, using text id %s", text_id)
 end
 
@@ -1343,7 +1343,7 @@ Fired after the Abandon Timeline window is hidden, but before the modded ui has 
 
 Example:
 ```lua
-local event = function(text_id)
+local handler = function(text_id)
     LOGF("Abandon Timeline window has been hidden, using text id %s", text_id)
 end
 
@@ -1362,7 +1362,7 @@ Fired when shift has been pressed or unpressed.
 
 Example:
 ```lua
-local event = function(isShiftHeld)
+local handler = function(isShiftHeld)
     LOGF("Shift has been %s", isShiftHeld and "pressed" or "unpressed")
 end
 
@@ -1381,7 +1381,7 @@ Fired when alt has been pressed or unpressed.
 
 Example:
 ```lua
-local event = function(isAltHeld)
+local handler = function(isAltHeld)
     LOGF("Alt has been %s", isAltHeld and "pressed" or "unpressed")
 end
 
@@ -1400,7 +1400,7 @@ Fired when ctrl has been pressed or unpressed.
 
 Example:
 ```lua
-local event = function(isCtrlHeld)
+local handler = function(isCtrlHeld)
     LOGF("Ctrl has been %s", isACtrlHeld and "pressed" or "unpressed")
 end
 
@@ -1419,7 +1419,7 @@ Fired when a key is being pressed, before the action has been processed.
 
 Example:
 ```lua
-local event = function(scancode)
+local handler = function(scancode)
     LOGF("Key with scancode %s is being pressed, but has not been processed yet", scancode)
 end
 
@@ -1438,7 +1438,7 @@ Fired after a key has been pressed and processed.
 
 Example:
 ```lua
-local event = function(scancode)
+local handler = function(scancode)
     LOGF("Key with scancode %s is being pressed and processed", scancode)
 end
 
@@ -1457,7 +1457,7 @@ Fired when a key is being released, before the action has been processed.
 
 Example:
 ```lua
-local event = function(scancode)
+local handler = function(scancode)
     LOGF("Key with scancode %s is being released, but has not been processed yet", scancode)
 end
 
@@ -1476,7 +1476,7 @@ Fired after a key has been released and processed.
 
 Example:
 ```lua
-local event = function(scancode)
+local handler = function(scancode)
     LOGF("Key with scancode %s is being released and processed", scancode)
 end
 
