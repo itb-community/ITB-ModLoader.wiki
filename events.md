@@ -3,86 +3,92 @@
 * Documentation for how to use events: [[Event system]]
 
 * modApi.events
-	* [onModMetadataDone](#onModMetadataDone)
-	* [onModsMetadataDone](#onModsMetadataDone)
-	* [onModInitialized](#onModInitialized)
-	* [onModsInitialized](#onModsInitialized)
-	* [onModLoaded](#onModLoaded)
-	* [onModsLoaded](#onModsLoaded)
-	* [onModsFirstLoaded](#onModsFirstLoaded)
-	* [onInitialLoadingFinished](#onInitialLoadingFinished)
-	* [onFtldatFinalized](#onFtldatFinalized)
-	* [onModContentReset](#onModContentReset)
-	* [onUiRootCreating](#onUiRootCreating)
-	* [onUiRootCreated](#onUiRootCreated)
-	* [onGameWindowResized](#onGameWindowResized)
-	* [onConsoleToggled](#onConsoleToggled)
-	* [onFrameDrawStart](#onFrameDrawStart)
-	* [onFrameDrawn](#onFrameDrawn)
-	* [onWindowVisible](#onWindowVisible)
-	* [onMainMenuEntered](#onMainMenuEntered)
-	* [onMainMenuExited](#onMainMenuExited)
-	* [onMainMenuLeaving](#onMainMenuLeaving)
-	* [onHangarEntered](#onHangarEntered)
-	* [onHangarExited](#onHangarExited)
-	* [onHangarLeaving](#onHangarLeaving)
-	* [onHangarMechsSelected](#onHangarMechsSelected)
-	* [onHangarMechsCleared](#onHangarMechsCleared)
-	* [onHangarSquadSelected](#onHangarSquadSelected)
-	* [onHangarSquadCleared](#onHangarSquadCleared)
-	* [onGameEntered](#onGameEntered)
-	* [onGameExited](#onGameExited)
-	* [onNewGameClicked](#onNewGameClicked)
-	* [onContinueClicked](#onContinueClicked)
-	* [onSettingsChanged](#onSettingsChanged)
-	* [onProfileChanged](#onProfileChanged)
-	* [onProfileCreated](#onProfileCreated)
-	* [onProfileDeleted](#onProfileDeleted)
-	* [onWindowShown](#onWindowShown)
-	* [onWindowHidden](#onWindowHidden)
-	* [onHangarUiShown](#onHangarUiShown)
-	* [onHangarUiHidden](#onHangarUiHidden)
-	* [onEscapeMenuWindowShown](#onEscapeMenuWindowShown)
-	* [onEscapeMenuWindowHidden](#onEscapeMenuWindowHidden)
-	* [onSquadSelectionWindowShown](#onSquadSelectionWindowShown)
-	* [onSquadSelectionWindowHidden](#onSquadSelectionWindowHidden)
-	* [onCustomizeSquadWindowShown](#onCustomizeSquadWindowShown)
-	* [onCustomizeSquadWindowHidden](#onCustomizeSquadWindowHidden)
-	* [onPilotSelectionWindowShown](#onPilotSelectionWindowShown)
-	* [onPilotSelectionWindowHidden](#onPilotSelectionWindowHidden)
-	* [onAchievementsWindowShown](#onAchievementsWindowShown)
-	* [onAchievementsWindowHidden](#onAchievementsWindowHidden)
-	* [onOptionsWindowShown](#onOptionsWindowShown)
-	* [onOptionsWindowHidden](#onOptionsWindowHidden)
-	* [onLanguageSelectionWindowShown](#onLanguageSelectionWindowShown)
-	* [onLanguageSelectionWindowHidden](#onLanguageSelectionWindowHidden)
-	* [onHotkeyConfigurationWindowShown](#onHotkeyConfigurationWindowShown)
-	* [onHotkeyConfigurationWindowHidden](#onHotkeyConfigurationWindowHidden)
-	* [onProfileSelectionWindowShown](#onProfileSelectionWindowShown)
-	* [onProfileSelectionWindowHidden](#onProfileSelectionWindowHidden)
-	* [onCreateProfileConfirmationWindowShown](#onCreateProfileConfirmationWindowShown)
-	* [onCreateProfileConfirmationWindowHidden](#onCreateProfileConfirmationWindowHidden)
-	* [onDeleteProfileConfirmationWindowShown](#onDeleteProfileConfirmationWindowShown)
-	* [onDeleteProfileConfirmationWindowHidden](#onDeleteProfileConfirmationWindowHidden)
-	* [onStatisticsWindowShown](#onStatisticsWindowShown)
-	* [onStatisticsWindowHidden](#onStatisticsWindowHidden)
-	* [onNewGameWindowShown](#onNewGameWindowShown)
-	* [onNewGameWindowHidden](#onNewGameWindowHidden)
-	* [onAbandonTimelineWindowShown](#onAbandonTimelineWindowShown)
-	* [onAbandonTimelineWindowHidden](#onAbandonTimelineWindowHidden)
-	* [onShiftToggled](#onShiftToggled)
-	* [onAltTogged](#onAltTogged)
-	* [onCtrlToggled](#onCtrlToggled)
-	* [onKeyPressing](#onKeyPressing)
-	* [onKeyPressed](#onKeyPressed)
-	* [onKeyReleasing](#onKeyReleasing)
-	* [onKeyReleased](#onKeyReleased)
+	* Events related to mods:
+		* [onModMetadataDone](#onModMetadataDone)
+		* [onModsMetadataDone](#onModsMetadataDone)
+		* [onModInitialized](#onModInitialized)
+		* [onModsInitialized](#onModsInitialized)
+		* [onModLoaded](#onModLoaded)
+		* [onModsLoaded](#onModsLoaded)
+		* [onModsFirstLoaded](#onModsFirstLoaded)
+		* [onInitialLoadingFinished](#onInitialLoadingFinished)
+		* [onFtldatFinalized](#onFtldatFinalized)
+		* [onModContentReset](#onModContentReset)
+	* Events related to game states:
+		* [onMainMenuEntered](#onMainMenuEntered)
+		* [onMainMenuExited](#onMainMenuExited)
+		* [onMainMenuLeaving](#onMainMenuLeaving)
+		* [onHangarEntered](#onHangarEntered)
+		* [onHangarExited](#onHangarExited)
+		* [onHangarLeaving](#onHangarLeaving)
+		* [onHangarMechsSelected](#onHangarMechsSelected)
+		* [onHangarMechsCleared](#onHangarMechsCleared)
+		* [onHangarSquadSelected](#onHangarSquadSelected)
+		* [onHangarSquadCleared](#onHangarSquadCleared)
+		* [onGameEntered](#onGameEntered)
+		* [onGameExited](#onGameExited)
+		* [onNewGameClicked](#onNewGameClicked)
+		* [onContinueClicked](#onContinueClicked)
+		* [onSettingsChanged](#onSettingsChanged)
+		* [onProfileChanged](#onProfileChanged)
+		* [onProfileCreated](#onProfileCreated)
+		* [onProfileDeleted](#onProfileDeleted)
+	* Events related to UI:
+		* [onUiRootCreating](#onUiRootCreating)
+		* [onUiRootCreated](#onUiRootCreated)
+		* [onGameWindowResized](#onGameWindowResized)
+		* [onConsoleToggled](#onConsoleToggled)
+		* [onFrameDrawStart](#onFrameDrawStart)
+		* [onFrameDrawn](#onFrameDrawn)
+		* [onWindowVisible](#onWindowVisible)
+		* [onWindowShown](#onWindowShown)
+		* [onWindowHidden](#onWindowHidden)
+		* [onHangarUiShown](#onHangarUiShown)
+		* [onHangarUiHidden](#onHangarUiHidden)
+		* [onEscapeMenuWindowShown](#onEscapeMenuWindowShown)
+		* [onEscapeMenuWindowHidden](#onEscapeMenuWindowHidden)
+		* [onSquadSelectionWindowShown](#onSquadSelectionWindowShown)
+		* [onSquadSelectionWindowHidden](#onSquadSelectionWindowHidden)
+		* [onCustomizeSquadWindowShown](#onCustomizeSquadWindowShown)
+		* [onCustomizeSquadWindowHidden](#onCustomizeSquadWindowHidden)
+		* [onPilotSelectionWindowShown](#onPilotSelectionWindowShown)
+		* [onPilotSelectionWindowHidden](#onPilotSelectionWindowHidden)
+		* [onAchievementsWindowShown](#onAchievementsWindowShown)
+		* [onAchievementsWindowHidden](#onAchievementsWindowHidden)
+		* [onOptionsWindowShown](#onOptionsWindowShown)
+		* [onOptionsWindowHidden](#onOptionsWindowHidden)
+		* [onLanguageSelectionWindowShown](#onLanguageSelectionWindowShown)
+		* [onLanguageSelectionWindowHidden](#onLanguageSelectionWindowHidden)
+		* [onHotkeyConfigurationWindowShown](#onHotkeyConfigurationWindowShown)
+		* [onHotkeyConfigurationWindowHidden](#onHotkeyConfigurationWindowHidden)
+		* [onProfileSelectionWindowShown](#onProfileSelectionWindowShown)
+		* [onProfileSelectionWindowHidden](#onProfileSelectionWindowHidden)
+		* [onCreateProfileConfirmationWindowShown](#onCreateProfileConfirmationWindowShown)
+		* [onCreateProfileConfirmationWindowHidden](#onCreateProfileConfirmationWindowHidden)
+		* [onDeleteProfileConfirmationWindowShown](#onDeleteProfileConfirmationWindowShown)
+		* [onDeleteProfileConfirmationWindowHidden](#onDeleteProfileConfirmationWindowHidden)
+		* [onStatisticsWindowShown](#onStatisticsWindowShown)
+		* [onStatisticsWindowHidden](#onStatisticsWindowHidden)
+		* [onNewGameWindowShown](#onNewGameWindowShown)
+		* [onNewGameWindowHidden](#onNewGameWindowHidden)
+		* [onAbandonTimelineWindowShown](#onAbandonTimelineWindowShown)
+		* [onAbandonTimelineWindowHidden](#onAbandonTimelineWindowHidden)
+	* Events related to input:
+		* [onShiftToggled](#onShiftToggled)
+		* [onAltTogged](#onAltTogged)
+		* [onCtrlToggled](#onCtrlToggled)
+		* [onKeyPressing](#onKeyPressing)
+		* [onKeyPressed](#onKeyPressed)
+		* [onKeyReleasing](#onKeyReleasing)
+		* [onKeyReleased](#onKeyReleased)
 
 &nbsp;
 
 # modApi.events
 
 &nbsp;
+
+# Events related to mods
 
 ## `onModMetadataDone`
 
@@ -248,6 +254,351 @@ modApi.events.onOptionsWindowShown
 
 &nbsp;
 
+# Events related to game states
+
+## `onMainMenuEntered`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+| `wasHangar` | bool | `true` if we entered the main menu by going back from the hangar |
+| `wasGame` | bool | `true` if we entered the main menu by leaving a game in progress |
+
+Fired when entering the main menu.
+
+Example:
+```lua
+local handler = function(screen, wasHangar, wasGame)
+if wasHangar then
+LOG("Entered the main menu from the hangar")
+elseif wasGame then
+LOG("Entered the main menu from a game in progress")
+else
+LOG("Entered the main menu")
+end
+end
+
+modApi.events.onMainMenuEntered:subscribe(handler)
+```
+
+&nbsp;
+
+## `onMainMenuExited`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired when the main menu has been fully exited.
+
+Example:
+```lua
+local handler = function(screen)
+LOG("Exited the main menu")
+end
+
+modApi.events.onMainMenuExited:subscribe(handler)
+```
+
+&nbsp;
+
+## `onMainMenuLeaving`
+
+Fired immediately as a button has been clicked that prompts leaving the main menu
+
+Example:
+```lua
+local handler = function()
+LOG("Leaving the main menu")
+end
+
+modApi.events.onMainMenuLeaving:subscribe(handler)
+```
+
+&nbsp;
+
+## `onHangarEntered`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired when the hangar has been entered.
+
+Example:
+```lua
+local handler = function(screen)
+LOG("Entered the hangar")
+end
+
+modApi.events.onHangarEntered:subscribe(handler)
+```
+
+&nbsp;
+
+## `onHangarExited`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired when the hangar has been fully exited.
+
+Example:
+```lua
+local handler = function(screen)
+LOG("Exited the hangar")
+end
+
+modApi.events.onHangarExited:subscribe(handler)
+```
+
+&nbsp;
+
+## `onHangarLeaving`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `isStartingGame` | bool | `true` if a game is about to start, `false` if leaving back to the main menu |
+
+Fired after savegame data is loaded. Triggers when pressing "Continue" and when resetting turn.
+
+Example:
+```lua
+local handler = function(isStartingGame)
+if isStartingGame then
+LOG("Leaving the hangar, about to start a new game")
+end
+LOG("Leaving the hangar back to the main menu")
+end
+
+modApi.events.onHangarLeaving:subscribe(handler)
+```
+
+&nbsp;
+
+## `onHangarMechsSelected`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `selectedMechs` | table | A table of the selected mech types |
+
+Fired while in the hangar, after a new set of mechs has been selected.
+
+Example:
+```lua
+local handler = function(selectedMechs)
+LOGF("New mechs have been selected: %s", save_table(selectedMechs))
+end
+
+modApi.events.onHangarMechsSelected:subscribe(handler)
+```
+
+&nbsp;
+
+## `onHangarMechsCleared`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `clearedMechs` | table | A table of the previously selected mech types |
+
+Fired while in the hangar, when a new set of mechs has been selected.
+
+Example:
+```lua
+local handler = function(clearedMechs)
+LOGF("Old mechs have been cleared: %s", save_table(clearedMechs))
+end
+
+modApi.events.onHangarMechsCleared:subscribe(handler)
+```
+
+&nbsp;
+
+## `onHangarSquadSelected`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `squad_id` | string | Id of selected squad |
+
+Fired while in the hangar, after a new squad has been selected.
+
+Example:
+```lua
+local handler = function(squad_id)
+LOGF("Squad with id %s has been selected", squad_id)
+end
+
+modApi.events.onHangarSquadSelected:subscribe(handler)
+```
+
+&nbsp;
+
+## `onHangarSquadCleared`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `old_squad_id` | string | Id of previously selected squad |
+
+Fired while in the hangar, when a new squad has been selected.
+
+Example:
+```lua
+local handler = function(old_squad_id)
+LOGF("Squad with id %s has been cleared", old_squad_id)
+end
+
+modApi.events.onHangarSquadCleared:subscribe(handler)
+```
+
+&nbsp;
+
+## `onGameEntered`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired after a game has been entered. This can either be from leaving the hangar an entering the island map overview, or by pressing continue from the main menu to enter a previously saved game.
+
+Example:
+```lua
+local handler = function(screen)
+LOG("A game has been entered")
+end
+
+modApi.events.onGameEntered:subscribe(handler)
+```
+
+&nbsp;
+
+## `onGameExited`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `screen` | userdata | Userdata holding information about the screen |
+
+Fired when a game has been exited back to the main menu.
+
+Example:
+```lua
+local handler = function(screen)
+LOG("A game has been exited")
+end
+
+modApi.events.onGameExited:subscribe(handler)
+```
+
+&nbsp;
+
+## `onNewGameClicked`
+
+Fired after clicking the New Game button in the main menu.
+
+Example:
+```lua
+local handler = function(screen)
+LOG("New Game has been pressed.")
+end
+
+modApi.events.onNewGameClicked:subscribe(handler)
+```
+
+&nbsp;
+
+## `onContinueClicked`
+
+Fired after clicking the Continue button in the main menu.
+
+Example:
+```lua
+local handler = function(screen)
+LOG("Continue has been pressed.")
+end
+
+modApi.events.onContinueClicked:subscribe(handler)
+```
+
+&nbsp;
+
+## `onSettingsChanged`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `oldSettings` | table | A table containing information about the previous settings |
+| `newSettings` | table | A table containing information about the new settings |
+
+Fired after settings has been changed. The settings in question are the ones that can be changed in the Options menu from the main menu or the escape menu.
+
+Example:
+```lua
+local handler = function(oldSettings, newSettings)
+LOGF("Settings has been changed\nOld Settings:%s\nNew Settings:%s.", save_table(oldSettings), save_table(newSettings))
+end
+
+modApi.events.onSettingsChanged:subscribe(handler)
+```
+
+&nbsp;
+
+## `onProfileChanged`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `oldProfile` | string | Name of previous profile |
+| `newProfile` | string | Name of new profile |
+
+Fired after profile has been changed. Note that both the old and the new profile can be `nil`, in the event that there was no profile previously, or if the current profile is deleted.
+
+Example:
+```lua
+local handler = function(oldProfile, newProfile)
+LOGF("Profile has been changed from %s to %s", tostring(oldProfile), tostring(newProfile))
+end
+
+modApi.events.onProfileChanged:subscribe(handler)
+```
+
+&nbsp;
+
+## `onProfileCreated`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `createdProfile` | string | Name of created profile |
+
+Fired after a profile has been created. This will inevitably be followed by an `onProfileChanged` event, since a new profile will always be selected.
+
+Example:
+```lua
+local handler = function(createdProfile)
+LOGF("Profile %s has been created", createdProfile)
+end
+
+modApi.events.onProfileCreated:subscribe(handler)
+```
+
+&nbsp;
+
+## `onProfileDeleted`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `deletedProfile` | string | Name of deleted profile |
+
+Fired after a profile has been deleted. If the current profile was deleted, this will be followed by an `onProfileChanged` event where newProfile is `nil`.
+
+Example:
+```lua
+local handler = function(deletedProfile)
+LOGF("Profile %s has been deleted", deletedProfile)
+end
+
+modApi.events.onProfileDeleted:subscribe(handler)
+```
+
+# Events related to UI
+
 ## `onUiRootCreating`
 
 | Argument name | Type | Description |
@@ -383,349 +734,6 @@ local handler = function(screen, x, y, w, h)
 end
 
 modApi.events.onWindowVisible:subscribe(handler)
-```
-
-&nbsp;
-
-## `onMainMenuEntered`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `screen` | userdata | Userdata holding information about the screen |
-| `wasHangar` | bool | `true` if we entered the main menu by going back from the hangar |
-| `wasGame` | bool | `true` if we entered the main menu by leaving a game in progress |
-
-Fired when entering the main menu.
-
-Example:
-```lua
-local handler = function(screen, wasHangar, wasGame)
-    if wasHangar then
-    	LOG("Entered the main menu from the hangar")
-    elseif wasGame then
-        LOG("Entered the main menu from a game in progress")
-    else
-        LOG("Entered the main menu")
-    end
-end
-
-modApi.events.onMainMenuEntered:subscribe(handler)
-```
-
-&nbsp;
-
-## `onMainMenuExited`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `screen` | userdata | Userdata holding information about the screen |
-
-Fired when the main menu has been fully exited.
-
-Example:
-```lua
-local handler = function(screen)
-	LOG("Exited the main menu")
-end
-
-modApi.events.onMainMenuExited:subscribe(handler)
-```
-
-&nbsp;
-
-## `onMainMenuLeaving`
-
-Fired immediately as a button has been clicked that prompts leaving the main menu
-
-Example:
-```lua
-local handler = function()
-	LOG("Leaving the main menu")
-end
-
-modApi.events.onMainMenuLeaving:subscribe(handler)
-```
-
-&nbsp;
-
-## `onHangarEntered`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `screen` | userdata | Userdata holding information about the screen |
-
-Fired when the hangar has been entered.
-
-Example:
-```lua
-local handler = function(screen)
-	LOG("Entered the hangar")
-end
-
-modApi.events.onHangarEntered:subscribe(handler)
-```
-
-&nbsp;
-
-## `onHangarExited`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `screen` | userdata | Userdata holding information about the screen |
-
-Fired when the hangar has been fully exited.
-
-Example:
-```lua
-local handler = function(screen)
-	LOG("Exited the hangar")
-end
-
-modApi.events.onHangarExited:subscribe(handler)
-```
-
-&nbsp;
-
-## `onHangarLeaving`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `isStartingGame` | bool | `true` if a game is about to start, `false` if leaving back to the main menu |
-
-Fired after savegame data is loaded. Triggers when pressing "Continue" and when resetting turn.
-
-Example:
-```lua
-local handler = function(isStartingGame)
-    if isStartingGame then
-        LOG("Leaving the hangar, about to start a new game")
-    end
-    LOG("Leaving the hangar back to the main menu")
-end
-
-modApi.events.onHangarLeaving:subscribe(handler)
-```
-
-&nbsp;
-
-## `onHangarMechsSelected`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `selectedMechs` | table | A table of the selected mech types |
-
-Fired while in the hangar, after a new set of mechs has been selected.
-
-Example:
-```lua
-local handler = function(selectedMechs)
-    LOGF("New mechs have been selected: %s", save_table(selectedMechs))
-end
-
-modApi.events.onHangarMechsSelected:subscribe(handler)
-```
-
-&nbsp;
-
-## `onHangarMechsCleared`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `clearedMechs` | table | A table of the previously selected mech types |
-
-Fired while in the hangar, when a new set of mechs has been selected.
-
-Example:
-```lua
-local handler = function(clearedMechs)
-    LOGF("Old mechs have been cleared: %s", save_table(clearedMechs))
-end
-
-modApi.events.onHangarMechsCleared:subscribe(handler)
-```
-
-&nbsp;
-
-## `onHangarSquadSelected`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `squad_id` | string | Id of selected squad |
-
-Fired while in the hangar, after a new squad has been selected.
-
-Example:
-```lua
-local handler = function(squad_id)
-    LOGF("Squad with id %s has been selected", squad_id)
-end
-
-modApi.events.onHangarSquadSelected:subscribe(handler)
-```
-
-&nbsp;
-
-## `onHangarSquadCleared`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `old_squad_id` | string | Id of previously selected squad |
-
-Fired while in the hangar, when a new squad has been selected.
-
-Example:
-```lua
-local handler = function(old_squad_id)
-    LOGF("Squad with id %s has been cleared", old_squad_id)
-end
-
-modApi.events.onHangarSquadCleared:subscribe(handler)
-```
-
-&nbsp;
-
-## `onGameEntered`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `screen` | userdata | Userdata holding information about the screen |
-
-Fired after a game has been entered. This can either be from leaving the hangar an entering the island map overview, or by pressing continue from the main menu to enter a previously saved game.
-
-Example:
-```lua
-local handler = function(screen)
-    LOG("A game has been entered")
-end
-
-modApi.events.onGameEntered:subscribe(handler)
-```
-
-&nbsp;
-
-## `onGameExited`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `screen` | userdata | Userdata holding information about the screen |
-
-Fired when a game has been exited back to the main menu.
-
-Example:
-```lua
-local handler = function(screen)
-    LOG("A game has been exited")
-end
-
-modApi.events.onGameExited:subscribe(handler)
-```
-
-&nbsp;
-
-## `onNewGameClicked`
-
-Fired after clicking the New Game button in the main menu.
-
-Example:
-```lua
-local handler = function(screen)
-    LOG("New Game has been pressed.")
-end
-
-modApi.events.onNewGameClicked:subscribe(handler)
-```
-
-&nbsp;
-
-## `onContinueClicked`
-
-Fired after clicking the Continue button in the main menu.
-
-Example:
-```lua
-local handler = function(screen)
-    LOG("Continue has been pressed.")
-end
-
-modApi.events.onContinueClicked:subscribe(handler)
-```
-
-&nbsp;
-
-## `onSettingsChanged`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `oldSettings` | table | A table containing information about the previous settings |
-| `newSettings` | table | A table containing information about the new settings |
-
-Fired after settings has been changed. The settings in question are the ones that can be changed in the Options menu from the main menu or the escape menu.
-
-Example:
-```lua
-local handler = function(oldSettings, newSettings)
-    LOGF("Settings has been changed\nOld Settings:%s\nNew Settings:%s.", save_table(oldSettings), save_table(newSettings))
-end
-
-modApi.events.onSettingsChanged:subscribe(handler)
-```
-
-&nbsp;
-
-## `onProfileChanged`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `oldProfile` | string | Name of previous profile |
-| `newProfile` | string | Name of new profile |
-
-Fired after profile has been changed. Note that both the old and the new profile can be `nil`, in the event that there was no profile previously, or if the current profile is deleted.
-
-Example:
-```lua
-local handler = function(oldProfile, newProfile)
-    LOGF("Profile has been changed from %s to %s", tostring(oldProfile), tostring(newProfile))
-end
-
-modApi.events.onProfileChanged:subscribe(handler)
-```
-
-&nbsp;
-
-## `onProfileCreated`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `createdProfile` | string | Name of created profile |
-
-Fired after a profile has been created. This will inevitably be followed by an `onProfileChanged` event, since a new profile will always be selected.
-
-Example:
-```lua
-local handler = function(createdProfile)
-    LOGF("Profile %s has been created", createdProfile)
-end
-
-modApi.events.onProfileCreated:subscribe(handler)
-```
-
-&nbsp;
-
-## `onProfileDeleted`
-
-| Argument name | Type | Description |
-|---------------|------|-------------|
-| `deletedProfile` | string | Name of deleted profile |
-
-Fired after a profile has been deleted. If the current profile was deleted, this will be followed by an `onProfileChanged` event where newProfile is `nil`.
-
-Example:
-```lua
-local handler = function(deletedProfile)
-    LOGF("Profile %s has been deleted", deletedProfile)
-end
-
-modApi.events.onProfileDeleted:subscribe(handler)
 ```
 
 &nbsp;
@@ -1351,6 +1359,8 @@ modApi.events.onAbandonTimelineWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
+
+# Events related to input
 
 ## `onShiftToggled`
 
