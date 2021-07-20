@@ -75,7 +75,7 @@
 		* [onAbandonTimelineWindowHidden](#onAbandonTimelineWindowHidden)
 	* Events related to input:
 		* [onShiftToggled](#onShiftToggled)
-		* [onAltTogged](#onAltTogged)
+		* [onAltToggled](#onAltToggled)
 		* [onCtrlToggled](#onCtrlToggled)
 		* [onKeyPressing](#onKeyPressing)
 		* [onKeyPressed](#onKeyPressed)
