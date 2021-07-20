@@ -161,6 +161,12 @@ local function init(self)
 			-- if there's no entry in the `strings` table at the corresponding index.
 			strings = { "Option 1", "Option 2", "Option 3", "Option 4" },
 
+			-- Tooltips for the options that will be shown to the player.
+			-- Defaults to no tooltips if omitted (either the entire table,
+			-- or entry for a particular option). Can pad with nil if no
+			-- tooltips are desired for earlier options.
+			tooltips = { "Tooltip for Option 1", nil, "Tooltip for Option 3" },
+
 			-- The value that is selected by default.
 			-- Defaults to the first entry in the `values` table if omitted.
 			value = "a string"
