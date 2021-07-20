@@ -98,7 +98,7 @@ local handler = function(mod_id)
 	LOGF("Mod with id %s has run its metadata function", mod_id)
 end
 
-modApi.events.onModMetadataDone:subscribe(event)
+modApi.events.onModMetadataDone:subscribe(handler)
 ```
 
 &nbsp;
@@ -113,7 +113,7 @@ local handler = function()
 	LOG("All mods have run their metadata functions")
 end
 
-modApi.events.onModsMetadataDone:subscribe(event)
+modApi.events.onModsMetadataDone:subscribe(handler)
 ```
 
 &nbsp;
@@ -132,7 +132,7 @@ local handler = function(mod_id)
 	LOGF("Mod with id %s has been initialized", mod_id)
 end
 
-modApi.events.onModInitialized:subscribe(event)
+modApi.events.onModInitialized:subscribe(handler)
 ```
 
 &nbsp;
@@ -147,7 +147,7 @@ local handler = function()
 	LOG("All mods have been initialized")
 end
 
-modApi.events.onModsInitialized:subscribe(event)
+modApi.events.onModsInitialized:subscribe(handler)
 ```
 
 &nbsp;
@@ -166,7 +166,7 @@ local handler = function(mod_id)
 	LOGF("Mod with id %s has been loaded", mod_id)
 end
 
-modApi.events.onModLoaded:subscribe(event)
+modApi.events.onModLoaded:subscribe(handler)
 ```
 
 &nbsp;
@@ -181,7 +181,7 @@ local handler = function()
 	LOG("All mods have been loaded")
 end
 
-modApi.events.onModsLoaded:subscribe(event)
+modApi.events.onModsLoaded:subscribe(handler)
 ```
 
 &nbsp;
@@ -196,7 +196,7 @@ local handler = function()
 	LOG("All mods have been loaded for the first time")
 end
 
-modApi.events.onModsFirstLoaded:subscribe(event)
+modApi.events.onModsFirstLoaded:subscribe(handler)
 ```
 
 &nbsp;
@@ -211,7 +211,7 @@ local handler = function()
 	LOG("Initial loading has finished")
 end
 
-modApi.events.onInitialLoadingFinished:subscribe(event)
+modApi.events.onInitialLoadingFinished:subscribe(handler)
 ```
 
 &nbsp;
@@ -226,7 +226,7 @@ local handler = function()
 	LOG("resources.dat has been finalized")
 end
 
-modApi.events.onFtldatFinalized:subscribe(event)
+modApi.events.onFtldatFinalized:subscribe(handler)
 ```
 
 &nbsp;
@@ -242,7 +242,7 @@ local handler = function()
 end
 
 modApi.events.onOptionsWindowShown
-	:subscribe(event)
+	:subscribe(handler)
 	:openUntil(modApi.events.onModContentReset)
 ```
 
@@ -262,7 +262,7 @@ local handler = function(screen)
 	LOG("Ui root is about to be created")
 end
 
-modApi.events.onUiRootCreating:subscribe(event)
+modApi.events.onUiRootCreating:subscribe(handler)
 ```
 
 &nbsp;
@@ -282,7 +282,7 @@ local handler = function(screen, uiRoot)
 	LOG("Ui root has been created")
 end
 
-modApi.events.onUiRootCreated:subscribe(event)
+modApi.events.onUiRootCreated:subscribe(handler)
 ```
 
 &nbsp;
@@ -302,7 +302,7 @@ local handler = function(screen, oldSize)
 	LOGF("The game window has been resized from (%s, %s) to (%s, %s)", screen:w(), screen:h(), oldSize.x, oldSize.y)
 end
 
-modApi.events.onGameWindowResized:subscribe(event)
+modApi.events.onGameWindowResized:subscribe(handler)
 ```
 
 &nbsp;
@@ -321,7 +321,7 @@ local handler = function(open)
 	LOGF("The console has been toggled, and is now %s", open and "open" or "closed")
 end
 
-modApi.events.onConsoleToggled:subscribe(event)
+modApi.events.onConsoleToggled:subscribe(handler)
 ```
 
 &nbsp;
@@ -340,7 +340,7 @@ local handler = function(screen)
 	LOG("Modded ui is about to be drawn")
 end
 
-modApi.events.onFrameDrawStart:subscribe(event)
+modApi.events.onFrameDrawStart:subscribe(handler)
 ```
 
 &nbsp;
@@ -359,7 +359,7 @@ local handler = function(screen)
 	LOG("Modded ui has just been drawn")
 end
 
-modApi.events.onFrameDrawn:subscribe(event)
+modApi.events.onFrameDrawn:subscribe(handler)
 ```
 
 &nbsp;
@@ -382,7 +382,7 @@ local handler = function(screen, x, y, w, h)
 	LOGF("A new vanilla game window with dimentions { x = %s, y = %s, w = %s, h = %s } has been detected", x, y, w, h)
 end
 
-modApi.events.onWindowVisible:subscribe(event)
+modApi.events.onWindowVisible:subscribe(handler)
 ```
 
 &nbsp;
@@ -409,7 +409,7 @@ local handler = function(screen, wasHangar, wasGame)
     end
 end
 
-modApi.events.onMainMenuEntered:subscribe(event)
+modApi.events.onMainMenuEntered:subscribe(handler)
 ```
 
 &nbsp;
@@ -428,7 +428,7 @@ local handler = function(screen)
 	LOG("Exited the main menu")
 end
 
-modApi.events.onMainMenuExited:subscribe(event)
+modApi.events.onMainMenuExited:subscribe(handler)
 ```
 
 &nbsp;
@@ -443,7 +443,7 @@ local handler = function()
 	LOG("Leaving the main menu")
 end
 
-modApi.events.onMainMenuLeaving:subscribe(event)
+modApi.events.onMainMenuLeaving:subscribe(handler)
 ```
 
 &nbsp;
@@ -462,7 +462,7 @@ local handler = function(screen)
 	LOG("Entered the hangar")
 end
 
-modApi.events.onHangarEntered:subscribe(event)
+modApi.events.onHangarEntered:subscribe(handler)
 ```
 
 &nbsp;
@@ -481,7 +481,7 @@ local handler = function(screen)
 	LOG("Exited the hangar")
 end
 
-modApi.events.onHangarExited:subscribe(event)
+modApi.events.onHangarExited:subscribe(handler)
 ```
 
 &nbsp;
@@ -503,7 +503,7 @@ local handler = function(isStartingGame)
     LOG("Leaving the hangar back to the main menu")
 end
 
-modApi.events.onHangarLeaving:subscribe(event)
+modApi.events.onHangarLeaving:subscribe(handler)
 ```
 
 &nbsp;
@@ -522,7 +522,7 @@ local handler = function(selectedMechs)
     LOGF("New mechs have been selected: %s", save_table(selectedMechs))
 end
 
-modApi.events.onHangarMechsSelected:subscribe(event)
+modApi.events.onHangarMechsSelected:subscribe(handler)
 ```
 
 &nbsp;
@@ -541,7 +541,7 @@ local handler = function(clearedMechs)
     LOGF("Old mechs have been cleared: %s", save_table(clearedMechs))
 end
 
-modApi.events.onHangarMechsCleared:subscribe(event)
+modApi.events.onHangarMechsCleared:subscribe(handler)
 ```
 
 &nbsp;
@@ -560,7 +560,7 @@ local handler = function(squad_id)
     LOGF("Squad with id %s has been selected", squad_id)
 end
 
-modApi.events.onHangarSquadSelected:subscribe(event)
+modApi.events.onHangarSquadSelected:subscribe(handler)
 ```
 
 &nbsp;
@@ -579,7 +579,7 @@ local handler = function(old_squad_id)
     LOGF("Squad with id %s has been cleared", old_squad_id)
 end
 
-modApi.events.onHangarSquadCleared:subscribe(event)
+modApi.events.onHangarSquadCleared:subscribe(handler)
 ```
 
 &nbsp;
@@ -598,7 +598,7 @@ local handler = function(screen)
     LOG("A game has been entered")
 end
 
-modApi.events.onGameEntered:subscribe(event)
+modApi.events.onGameEntered:subscribe(handler)
 ```
 
 &nbsp;
@@ -617,7 +617,7 @@ local handler = function(screen)
     LOG("A game has been exited")
 end
 
-modApi.events.onGameExited:subscribe(event)
+modApi.events.onGameExited:subscribe(handler)
 ```
 
 &nbsp;
@@ -632,7 +632,7 @@ local handler = function(screen)
     LOG("New Game has been pressed.")
 end
 
-modApi.events.onNewGameClicked:subscribe(event)
+modApi.events.onNewGameClicked:subscribe(handler)
 ```
 
 &nbsp;
@@ -647,7 +647,7 @@ local handler = function(screen)
     LOG("Continue has been pressed.")
 end
 
-modApi.events.onContinueClicked:subscribe(event)
+modApi.events.onContinueClicked:subscribe(handler)
 ```
 
 &nbsp;
@@ -667,7 +667,7 @@ local handler = function(oldSettings, newSettings)
     LOGF("Settings has been changed\nOld Settings:%s\nNew Settings:%s.", save_table(oldSettings), save_table(newSettings))
 end
 
-modApi.events.onSettingsChanged:subscribe(event)
+modApi.events.onSettingsChanged:subscribe(handler)
 ```
 
 &nbsp;
@@ -687,7 +687,7 @@ local handler = function(oldProfile, newProfile)
     LOGF("Profile has been changed from %s to %s", tostring(oldProfile), tostring(newProfile))
 end
 
-modApi.events.onProfileChanged:subscribe(event)
+modApi.events.onProfileChanged:subscribe(handler)
 ```
 
 &nbsp;
@@ -706,7 +706,7 @@ local handler = function(createdProfile)
     LOGF("Profile %s has been created", createdProfile)
 end
 
-modApi.events.onProfileCreated:subscribe(event)
+modApi.events.onProfileCreated:subscribe(handler)
 ```
 
 &nbsp;
@@ -725,7 +725,7 @@ local handler = function(deletedProfile)
     LOGF("Profile %s has been deleted", deletedProfile)
 end
 
-modApi.events.onProfileDeleted:subscribe(event)
+modApi.events.onProfileDeleted:subscribe(handler)
 ```
 
 &nbsp;
@@ -745,7 +745,7 @@ local handler = function(text_id)
     LOGF("Window %s has been shown", text_id)
 end
 
-modApi.events.onWindowShown:subscribe(event)
+modApi.events.onWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -764,7 +764,7 @@ local handler = function(text_id)
     LOGF("Window %s has been hidden", text_id)
 end
 
-modApi.events.onWindowHidden:subscribe(event)
+modApi.events.onWindowHidden:subscribe(handler)
 ```
 
 ## `onHangarUiShown`
@@ -782,7 +782,7 @@ local handler = function(text_id)
     LOGF("Hangar Ui has been shown, using text id %s", text_id)
 end
 
-modApi.events.onHangarUiShown:subscribe(event)
+modApi.events.onHangarUiShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -801,7 +801,7 @@ local handler = function(text_id)
     LOGF("Hangar Ui has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onHangarUiHidden:subscribe(event)
+modApi.events.onHangarUiHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -821,7 +821,7 @@ local handler = function(text_id)
     LOGF("Escape Menu window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onEscapeMenuWindowShown:subscribe(event)
+modApi.events.onEscapeMenuWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -840,7 +840,7 @@ local handler = function(text_id)
     LOGF("Escape Menu window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onEscapeMenuWindowHidden:subscribe(event)
+modApi.events.onEscapeMenuWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -860,7 +860,7 @@ local handler = function(text_id)
     LOGF("Squad Selection window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onSquadSelectionWindowShown:subscribe(event)
+modApi.events.onSquadSelectionWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -879,7 +879,7 @@ local handler = function(text_id)
     LOGF("Squad Selection window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onSquadSelectionWindowHidden:subscribe(event)
+modApi.events.onSquadSelectionWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -899,7 +899,7 @@ local handler = function(text_id)
     LOGF("Customize Squad window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onCustomizeSquadWindowShown:subscribe(event)
+modApi.events.onCustomizeSquadWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -918,7 +918,7 @@ local handler = function(text_id)
     LOGF("Customize Squad window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onCustomizeSquadWindowHidden:subscribe(event)
+modApi.events.onCustomizeSquadWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -938,7 +938,7 @@ local handler = function(text_id)
     LOGF("Pilot Selection window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onPilotSelectionWindowShown:subscribe(event)
+modApi.events.onPilotSelectionWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -957,7 +957,7 @@ local handler = function(text_id)
     LOGF("Pilot Selection window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onPilotSelectionWindowHidden:subscribe(event)
+modApi.events.onPilotSelectionWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -977,7 +977,7 @@ local handler = function(text_id)
     LOGF("Achievements window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onAchievementsWindowShown:subscribe(event)
+modApi.events.onAchievementsWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -996,7 +996,7 @@ local handler = function(text_id)
     LOGF("Achievements window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onAchievementsWindowHidden:subscribe(event)
+modApi.events.onAchievementsWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -1016,7 +1016,7 @@ local handler = function(text_id)
     LOGF("Options window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onOptionsWindowShown:subscribe(event)
+modApi.events.onOptionsWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -1035,7 +1035,7 @@ local handler = function(text_id)
     LOGF("Options window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onOptionsWindowHidden:subscribe(event)
+modApi.events.onOptionsWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -1055,7 +1055,7 @@ local handler = function(text_id)
     LOGF("Language Selection window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onLanguageSelectionWindowShown:subscribe(event)
+modApi.events.onLanguageSelectionWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -1074,7 +1074,7 @@ local handler = function(text_id)
     LOGF("Language Selection window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onLanguageSelectionWindowHidden:subscribe(event)
+modApi.events.onLanguageSelectionWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -1094,7 +1094,7 @@ local handler = function(text_id)
     LOGF("Hotkey Configuration window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onHotkeyConfigurationWindowShown:subscribe(event)
+modApi.events.onHotkeyConfigurationWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -1113,7 +1113,7 @@ local handler = function(text_id)
     LOGF("Hotkey Configuration window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onHotkeyConfigurationWindowHidden:subscribe(event)
+modApi.events.onHotkeyConfigurationWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -1133,7 +1133,7 @@ local handler = function(text_id)
     LOGF("Profile Selection window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onProfileSelectionWindowShown:subscribe(event)
+modApi.events.onProfileSelectionWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -1152,7 +1152,7 @@ local handler = function(text_id)
     LOGF("Profile Selection window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onProfileSelectionWindowHidden:subscribe(event)
+modApi.events.onProfileSelectionWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -1172,7 +1172,7 @@ local handler = function(text_id)
     LOGF("Create Profile Confirmation window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onCreateProfileConfirmationWindowShown:subscribe(event)
+modApi.events.onCreateProfileConfirmationWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -1191,7 +1191,7 @@ local handler = function(text_id)
     LOGF("Create Profile Confirmation window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onCreateProfileConfirmationWindowHidden:subscribe(event)
+modApi.events.onCreateProfileConfirmationWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -1211,7 +1211,7 @@ local handler = function(text_id)
     LOGF("Delete Profile Confirmation window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onDeleteProfileConfirmationWindowShown:subscribe(event)
+modApi.events.onDeleteProfileConfirmationWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -1230,7 +1230,7 @@ local handler = function(text_id)
     LOGF("Delete Profile Confirmation window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onDeleteProfileConfirmationWindowHidden:subscribe(event)
+modApi.events.onDeleteProfileConfirmationWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -1250,7 +1250,7 @@ local handler = function(text_id)
     LOGF("Statistics window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onStatisticsWindowShown:subscribe(event)
+modApi.events.onStatisticsWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -1269,7 +1269,7 @@ local handler = function(text_id)
     LOGF("Statistics window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onStatisticsWindowHidden:subscribe(event)
+modApi.events.onStatisticsWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -1289,7 +1289,7 @@ local handler = function(text_id)
     LOGF("New Game window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onNewGameWindowShown:subscribe(event)
+modApi.events.onNewGameWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -1308,7 +1308,7 @@ local handler = function(text_id)
     LOGF("New Game window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onNewGameWindowHidden:subscribe(event)
+modApi.events.onNewGameWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -1328,7 +1328,7 @@ local handler = function(text_id)
     LOGF("Abandon Timeline window has been shown, using text id %s", text_id)
 end
 
-modApi.events.onAbandonTimelineWindowShown:subscribe(event)
+modApi.events.onAbandonTimelineWindowShown:subscribe(handler)
 ```
 
 &nbsp;
@@ -1347,7 +1347,7 @@ local handler = function(text_id)
     LOGF("Abandon Timeline window has been hidden, using text id %s", text_id)
 end
 
-modApi.events.onAbandonTimelineWindowHidden:subscribe(event)
+modApi.events.onAbandonTimelineWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
@@ -1366,7 +1366,7 @@ local handler = function(isShiftHeld)
     LOGF("Shift has been %s", isShiftHeld and "pressed" or "unpressed")
 end
 
-modApi.events.onShiftToggled:subscribe(event)
+modApi.events.onShiftToggled:subscribe(handler)
 ```
 
 &nbsp;
@@ -1385,7 +1385,7 @@ local handler = function(isAltHeld)
     LOGF("Alt has been %s", isAltHeld and "pressed" or "unpressed")
 end
 
-modApi.events.onAltTogged:subscribe(event)
+modApi.events.onAltTogged:subscribe(handler)
 ```
 
 &nbsp;
@@ -1404,7 +1404,7 @@ local handler = function(isCtrlHeld)
     LOGF("Ctrl has been %s", isACtrlHeld and "pressed" or "unpressed")
 end
 
-modApi.events.onCtrlToggled:subscribe(event)
+modApi.events.onCtrlToggled:subscribe(handler)
 ```
 
 &nbsp;
@@ -1423,7 +1423,7 @@ local handler = function(scancode)
     LOGF("Key with scancode %s is being pressed, but has not been processed yet", scancode)
 end
 
-modApi.events.onKeyPressing:subscribe(event)
+modApi.events.onKeyPressing:subscribe(handler)
 ```
 
 &nbsp;
@@ -1442,7 +1442,7 @@ local handler = function(scancode)
     LOGF("Key with scancode %s is being pressed and processed", scancode)
 end
 
-modApi.events.onKeyPressed:subscribe(event)
+modApi.events.onKeyPressed:subscribe(handler)
 ```
 
 &nbsp;
@@ -1461,7 +1461,7 @@ local handler = function(scancode)
     LOGF("Key with scancode %s is being released, but has not been processed yet", scancode)
 end
 
-modApi.events.onKeyReleasing:subscribe(event)
+modApi.events.onKeyReleasing:subscribe(handler)
 ```
 
 &nbsp;
@@ -1480,5 +1480,5 @@ local handler = function(scancode)
     LOGF("Key with scancode %s is being released and processed", scancode)
 end
 
-modApi.events.onKeyReleased:subscribe(event)
+modApi.events.onKeyReleased:subscribe(handler)
 ```
