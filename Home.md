@@ -10,7 +10,7 @@
     * [[Board]]
     * [[Event system]]
     * [[modApi]]
-    * [[modApi.events|events]]
+        * [[events]]
     * [[Pawn]]
     * [[sdlext]]
     * [[Skill]]
