@@ -1381,7 +1381,7 @@ modApi.events.onShiftToggled:subscribe(handler)
 
 &nbsp;
 
-## `onAltTogged`
+## `onAltToggled`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
@@ -1395,7 +1395,7 @@ local handler = function(isAltHeld)
     LOGF("Alt has been %s", isAltHeld and "pressed" or "unpressed")
 end
 
-modApi.events.onAltTogged:subscribe(handler)
+modApi.events.onAltToggled:subscribe(handler)
 ```
 
 &nbsp;
