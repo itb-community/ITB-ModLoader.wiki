@@ -199,16 +199,23 @@ Returns the number of squares the Pawn can move (ie. its move speed).
 
 ## `GetPathProf`
 
-Signature: `boolean GetPathProf(Point, int)`
+Signature: `boolean GetPathProf()`
 
-Checks whether this pawn can reach the specified point from its current position, using the specified pathing logic constant:
+Returns the pawn's pathing profile - bitmask with the following values:
 
-- PATH_FLYER
-- PATH_GROUND
-- PATH_MASSIVE
-- PATH_PHASING
-- PATH_PROJECTILE
-- PATH_ROADRUNNER
+```
+-- 0   - 00000000 - PATH_GROUND     - pass over empty tiles (every unit can do this)
+-- 1   - 00000001 - PATH_FLYER      - pass over units, buildings, mountains, water, chasms
+-- 2   - 00000010 - PATH_MASSIVE    - pass over water-like tiles
+-- 4   - 00000100 - PATH_PHASING    - pass through units, even if they're from another team
+-- 8   - 00001000 - PATH_ROADRUNNER - appears to have no special features over PATH_GROUND?
+-- 16  - 00010000 - TEAM_PLAYER     - block passage for units from other teams
+-- 32  - 00100000 - TEAM_ANY        - block passage for units from other teams
+-- 64  - 01000000 - TEAM_ENEMY      - block passage for units from other teams
+-- 128 - 10000000 - TEAM_BOTS       - block passage for units from other teams
+```
+
+There's also `PATH_PROJECTILE`, which is a constant with value of `3`, ie. `PATH_MASSIVE` + `PATH_FLYER`
 
 &nbsp;
 
