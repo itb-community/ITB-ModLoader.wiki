@@ -465,7 +465,12 @@ Returns `true` if the Pawn's action can be undone. False otherwise.
 
 Signature: `boolean IsWeaponArmed()`
 
-Appears to return `true` if it is currently the Pawn's turn, and it hasn't taken an action yet. Appears to always return `false` for non-player pawns.
+Returns `true` if the Pawn is selected, and:
+- it hasn't moved yet (in this case, Move skill's aiming preview is always visible on the board)
+- a weapon is selected and being aimed
+- the repair skill is selected and being aimed
+
+Appears to always return `false` for non-player pawns.
 
 &nbsp;
 
