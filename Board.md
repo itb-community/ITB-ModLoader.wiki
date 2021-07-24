@@ -2,6 +2,8 @@
 
 * [GetHighlighted](#gethighlighted)
 * [IsHighlighted](#ishighlighted)
+* [GetSelectedPawn](#getselectedpawn)
+* [GetSelectedPawnId](#getselectedpawnid)
 * [IsMissionBoard](#ismissionboard)
 * [IsTipImage](#istipimage)
 * [MovePawnsFromTile](#movepawnsfromtile)
@@ -33,6 +35,22 @@ Signature: `boolean IsHighlighted(Point)`
 | `loc` | Point | The tile we want to check |
 
 Returns true if the specified tile is currently highlighted by the mouse cursor. `false` otherwise.
+
+&nbsp;
+
+## `GetSelectedPawn`
+
+Signature: `userdata GetSelectedPawn()`
+
+Returns the currently selected pawn on this board, or nil is no pawn is selected.
+
+&nbsp;
+
+## `GetSelectedPawnId`
+
+Signature: `number GetSelectedPawnId()`
+
+Returns the currently selected pawn's id on this board, or nil is no pawn is selected.
 
 &nbsp;
 
