@@ -33,14 +33,15 @@ The file, when executed, must return a table with following fields:
 | Argument | Description |
 | --- | --- |
 | `self` | The mod object. |
+| `options` | Mod options table. |
 
 
-`load` function is called after `init`, if the mod is enable. It is called multiple times during the game: when the game first starts; when beginning a new game; when continuing a game in progress; when resetting turn. Its arguments are:
+`load` function is called after `init`, if the mod is enabled. It is called multiple times during the game: when the game first starts; when beginning a new game; when continuing a game in progress; when resetting turn. Its arguments are:
 
 | Argument | Description |
 | --- | --- |
 | `self` | The mod object. |
-| `options` | Mod options tale. |
+| `options` | Mod options table. |
 | `version` | Mod version, the same as the version specified in the mod object. Not used for anything at the moment. |
 
 The `self` object, passed as first argument to all three functions, is the table you previously returned from `init.lua` with following useful fields added:
