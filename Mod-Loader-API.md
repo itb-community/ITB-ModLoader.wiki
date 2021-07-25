@@ -33,6 +33,7 @@ Heads up: some documentation has been moved to subpages:
 * [GetParentPath](#getparentpath)
 * [UpdateSaveData](#updatesavedata)
 * [DoSaveGame](#dosavegame)
+* [mouseTile](#mousetile)
 
 &nbsp;
 
@@ -512,4 +513,16 @@ Example:
 Pawn:SetAcid(true)
 DoSaveGame()
 -- If you restart the game now (without moving the pawn or doing anything else), the pawn will still be acided.
+```
+
+&nbsp;
+
+## `mouseTile`
+
+Returns the board tile that the mouse cursor is currently over, or nil if the mouse cursor is not over the board. Since this is calculated by converting screen-space position of the mouse cursor, and not obtained directly from the game, the highlighted point returned by this function may be different than the point highlighted by the game's own interface - this happens near the edges of tiles, and is typically a matter of single-pixel differences.
+
+Example:
+```lua
+local point = mouseTile()
+LOG("Currently hovering over", point)
 ```
