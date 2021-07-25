@@ -1,3 +1,9 @@
+# Board
+
+This page describes functions of `Board` that have been added or changed as part of modding API.
+
+For a page about the `Board` class as defined in vanilla version of the game, see [[[Vanilla] Board]]
+
 # Table of Contents
 
 * [GetHighlighted](#gethighlighted)
@@ -10,6 +16,9 @@
 * [RestorePawnsToTile](#restorepawnstotile)
 * [SetFire](#setfire)
 * [SetShield](#setshield)
+* [ipairs](#ipairs)
+* [GetTiles](#gettiles)
+* [GetTile](#gettile)
 
 &nbsp;
 
@@ -40,7 +49,7 @@ Returns true if the specified tile is currently highlighted by the mouse cursor.
 
 ## `GetSelectedPawn`
 
-Signature: `userdata GetSelectedPawn()`
+Signature: `Pawn GetSelectedPawn()`
 
 Returns the currently selected pawn on this board, or nil is no pawn is selected.
 
@@ -48,7 +57,7 @@ Returns the currently selected pawn on this board, or nil is no pawn is selected
 
 ## `GetSelectedPawnId`
 
-Signature: `number GetSelectedPawnId()`
+Signature: `int GetSelectedPawnId()`
 
 Returns the currently selected pawn's id on this board, or nil is no pawn is selected.
 
@@ -144,3 +153,51 @@ Signature: `void SetShield(Point, boolean)`
 | `shield` | boolean | Whether the tile should be shielded, or unshielded |
 
 Adds a shield to any pawn, building or mountain on the specified tile if the second argument is `true`, or removes any shield if it is `false`.
+
+&nbsp;
+
+## `ipairs`
+
+Board points can be iterated using regular Lua `ipairs` like so:
+```lua
+for index, point in ipairs(Board) do
+    LOG(index, point)
+end
+```
+
+Points are iterated by x-coordinate first and then by y-coordinate, so `Point(0,0)` will be first, then `Point(1,0)`, etc. then upon reaching the edge of the board will continue at `Point(0,1)`, `Point(1,1)` etc.
+
+&nbsp;
+
+## `GetTiles`
+
+Signature: `PointList GetTiles(function)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `predicateFn` | function | Predicate function taking a point and returning a boolean value. Optional. |
+
+Returns a `PointList` of all points in the board if `predicateFn` is nil, or all points in the board that return true for `predicateFn`, if it is provided. Uses [`ipairs`](#ipairs) under the hood.
+
+Example:
+```lua
+-- Grab all tiles in the Board
+local allTiles = Board:GetTiles()
+
+-- Grab all tiles that are on fire
+local tilesOnFire = Board:GetTiles(function(p)
+    return Board:IsFire(p)
+end)
+```
+
+&nbsp;
+
+## `GetTile`
+
+Signature: `Point GetTile(function)`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `predicateFn` | function | Predicate function taking a point and returning a boolean value. |
+
+Returns the first point in the board for which `predicateFn` returns true. Returns `nil` if no points match. Uses [`ipairs`](#ipairs) under the hood.
