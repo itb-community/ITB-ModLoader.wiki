@@ -59,11 +59,11 @@ local function metadata(self)
     LOG("Mod's metadata is being fetched!")
 end
 
-local function init(self)
+local function init(self, options)
     LOG("Mod is being initialized!")
 end
 
-local function load(self,options,version)
+local function load(self, options, version)
     LOG("Mod is being loaded!")
 end
 
@@ -72,7 +72,7 @@ return {
 	name = "Sample mod",
 	description = "Description of the sample mod",
 	version = "1.0.0",
-	modApiVersion = "2.4.0",
+	modApiVersion = "2.6.2",
 	requirements = {},
 	metadata = metadata,
 	init = init,
