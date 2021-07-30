@@ -30,6 +30,7 @@
 		* [onGameVictory](#onGameVictory)
 		* [onNewGameClicked](#onNewGameClicked)
 		* [onContinueClicked](#onContinueClicked)
+		* [onSettingsInitialized](#onSettingsInitialized)
 		* [onSettingsChanged](#onSettingsChanged)
 		* [onProfileChanged](#onProfileChanged)
 		* [onProfileCreated](#onProfileCreated)
@@ -542,6 +543,26 @@ local handler = function(screen)
 end
 
 modApi.events.onContinueClicked:subscribe(handler)
+```
+
+&nbsp;
+
+## `onSettingsInitialized`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `settings` | table | A table containing information about settings |
+
+Fired after settings has been initialized for the first time during game startup. The settings in question are the ones that can be changed in the Options menu from the main menu or the escape menu.  
+This event is dispatched after mods and mod loader have been initialized, but before mods have been loaded. So if you need to reference settings in your mod's `init` or even earlier, you will need to do so in this event's callback.
+
+Example:
+```lua
+local handler = function(settings)
+	LOGF("Settings has been initialized\nSettings:%s.", save_table(settings))
+end
+
+modApi.events.onSettingsInitialized:subscribe(handler)
 ```
 
 &nbsp;
