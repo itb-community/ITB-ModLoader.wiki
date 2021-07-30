@@ -36,6 +36,8 @@
 		* [onProfileCreated](#onProfileCreated)
 		* [onProfileDeleted](#onProfileDeleted)
 		* [onMissionChanged](#onMissionChanged)
+		* [onMapEditorTestEntered](#onMapEditorTestEntered)
+		* [onMapEditorTestExited](#onMapEditorTestExited)
 	* Events related to UI:
 		* [onUiRootCreating](#onUiRootCreating)
 		* [onUiRootCreated](#onUiRootCreated)
@@ -661,6 +663,36 @@ local handler = function(mission, oldMission)
 end
 
 modApi.events.onMissionChanged:subscribe(handler)
+```
+
+&nbsp;
+
+## `onMapEditorTestEntered`
+
+Fired when entering the test mission for a map created in the in-game map editor.
+
+Example:
+```lua
+local handler = function()
+	LOG("Entered map editor test mission")
+end
+
+modApi.events.onMapEditorTestEntered:subscribe(handler)
+```
+
+&nbsp;
+
+## `onMapEditorTestExited`
+
+Fired when exiting the test mission for a map created in the in-game map editor.
+
+Example:
+```lua
+local handler = function()
+	LOG("Exited map editor test mission")
+end
+
+modApi.events.onMapEditorTestExited:subscribe(handler)
 ```
 
 # Events related to UI
