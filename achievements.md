@@ -31,17 +31,17 @@ The `achievement` object, passed as first argument, can have the following field
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `mod_id` | string | _to_be_added_ |
-| `id` | string | _to_be_added_ |
-| `name` | string | _to_be_added_ |
-| `image` or `img` | string | _to_be_added_ |
-| `tooltip` or `tip` | string | _to_be_added_ |
-| `objective` | table | _to_be_added_ |
+| `mod_id` | string | ID of the mod that the achievement belongs to. |
+| `id` | string | ID of the achievement. |
+| `name` | string | Name of the achievement. |
+| `image` or `img` | string | Path to the image that will be shown for the achievement. The image will automatically be shown in grayscale while locked. |
+| `tooltip` or `tip` | string | Description text for the achievement, shown when mousing over it. |
+| `objective` | table | (Optional) Table defining objectives that must be met before the achievement is unlocked. For example, if the table contains `progress = 2`, then the `tip` text can use `$progress` in its text and "0/2" will be displayed, with the first number increasing as `progress` increases toward the objective value. Numeric and Boolean objectives are supported. |
 | `addReward` | function | _to_be_added_ |
 | `remReward` | function | _to_be_added_ |
-| `squad` | string | _to_be_added_ |
-| `global` | string | _to_be_added_ |
-| `secret` | string | _to_be_added_ |
+| `squad` | string | (Optional) ID of the squad that the achievement belongs to. Setting this value will cause the achievement to be displayed on the "Squad Based" pane of the mod achievements menu, and the first 3 squad achievements will be shown in the hangar screen and pause menu when using that squad. |
+| `global` | string | (Optional) Setting this field to a string will cause the achievement to be shown on the "Global" pane of the mod achievements menu, in a sub-pane with title = `string`. This field overrides `squad`. Multiple mods can use the same `string` to group their global achievements together. If `global` and `squad` are both excluded, the achievements will be placed in a "Global" sub-pane with an auto-generated name based on the parent mod name. |
+| `secret` | boolean | (Optional) Setting this field to true will cause a generic question mark icon to be displayed for the achievement while it is locked, instead of a grayscale version of the achievement image. |
 
 _description_missing_
 
