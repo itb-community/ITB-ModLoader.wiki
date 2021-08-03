@@ -17,4 +17,5 @@
     * [[Skill]]
     * [[SkillEffect]]
     * [[SpaceDamage]]
+    * [[Palettes]]
 * [[Mod Loader Hooks|Mod-Loader-Hooks]]
