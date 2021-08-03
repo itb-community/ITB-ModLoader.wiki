@@ -10,6 +10,7 @@
     * [[Board]]
     * [[Event system]]
     * [[modApi]]
+        * [[achievements]]
         * [[events]]
     * [[Pawn]]
     * [[sdlext]]
