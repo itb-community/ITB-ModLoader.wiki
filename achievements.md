@@ -50,11 +50,9 @@ _description_missing_
 ## `get`
 
 table &nbsp; `modApi.achievements:get()`
-| Argument name | Type | Description |
-|---------------|------|-------------|
 
 &nbsp;
-Returns a table of all achievments
+Returns a table of all achievments, arranged by mod_id's
 
 &nbsp;
 
@@ -93,7 +91,7 @@ Returns a table of all achievements added for squad with specified `squad_id`.
 
 ## `reset`
 
-table &nbsp; `modApi.achievements:reset(mod_id, achievement_id)`
+void &nbsp; `modApi.achievements:reset(mod_id, achievement_id)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `mod_id` | string | Id of mod |
@@ -106,7 +104,7 @@ Resets the progress on for achievement with specified `achievement_id` added by 
 
 ## `trigger`
 
-table &nbsp; `modApi.achievements:trigger(mod_id, achievement_id)`
+void &nbsp; `modApi.achievements:trigger(mod_id, achievement_id)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `mod_id` | string | Id of mod |
@@ -117,7 +115,7 @@ Sets the completion status of an achievement to completed.
 
 &nbsp;
 
-table &nbsp; `modApi.achievements:trigger(mod_id, achievement_id, status)`
+void &nbsp; `modApi.achievements:trigger(mod_id, achievement_id, status)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `mod_id` | string | Id of mod |
@@ -135,7 +133,7 @@ If status is a table, it carries on to call [addProgress](#addProgress) with the
 
 ## `addProgress`
 
-table &nbsp; `modApi.achievements:addProgress(mod_id, achievement_id, progress)`
+void &nbsp; `modApi.achievements:addProgress(mod_id, achievement_id, progress)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `mod_id` | string | Id of mod |
@@ -151,7 +149,7 @@ The data type for `progress` must match the achievement's [objective](#add). Thi
 
 ## `isComplete`
 
-table &nbsp; `modApi.achievements:isComplete(mod_id, achievement_id)`
+boolean &nbsp; `modApi.achievements:isComplete(mod_id, achievement_id)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `mod_id` | string | Id of mod |
@@ -162,7 +160,7 @@ Checks the completion state of the achievement with the specified `achievement_i
 
 ## `isProgress`
 
-table &nbsp; `modApi.achievements:isProgress(mod_id, achievement_id, progress)`
+boolean &nbsp; `modApi.achievements:isProgress(mod_id, achievement_id, progress)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `mod_id` | string | Id of mod |
@@ -191,9 +189,9 @@ Returns the current progress table of the achievement with the specified `achiev
 
 ## `canBeAdded`
 
-table &nbsp; `modApi.achievements:canBeAdded()`
-| Argument name | Type | Description |
-|---------------|------|-------------|
+boolean &nbsp; `modApi.achievements:canBeAdded()`
+
+&nbsp;
 Returns `true` if achievements can be added, or `false` if they can't.
 
 Achievements can't be added after mods have finished initialization.
