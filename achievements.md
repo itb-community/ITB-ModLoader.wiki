@@ -31,7 +31,7 @@ The `achievement` object, passed as first argument, can have the following field
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `mod_id` | string | ID of the mod that the achievement belongs to. |
+| `mod_id` | string | (Optional) ID of the mod that the achievement belongs to - defaults to the mod currently initializing/loading |
 | `id` | string | ID of the achievement. |
 | `name` | string | Name of the achievement. |
 | `image` or `img` | string | Path to the image that will be shown for the achievement. The image will automatically be shown in grayscale while locked. |
