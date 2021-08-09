@@ -23,27 +23,46 @@ _description_missing_
 
 ## `add`
 
+void &nbsp; `modApi.achievements:add(achievement)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `achievement` | table | A table with fields describing the achievement being added |
 
-The `achievement` object, passed as first argument, can have the following fields:
+&nbsp;
+
+The `achievement` object, passed as first argument, has the following necessary fields:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `mod_id` | string | (Optional) ID of the mod that the achievement belongs to - defaults to the mod currently initializing/loading |
-| `id` | string | ID of the achievement. |
-| `name` | string | Name of the achievement. |
-| `image` or `img` | string | Path to the image that will be shown for the achievement. The image will automatically be shown in grayscale while locked. |
-| `tooltip` or `tip` | string | Description text for the achievement, shown when mousing over it. |
-| `objective` | table | (Optional) Table defining objectives that must be met before the achievement is unlocked. For example, if the table contains `progress = 2`, then the `tip` text can use `$progress` in its text and "0/2" will be displayed, with the first number increasing as `progress` increases toward the objective value. Numeric and Boolean objectives are supported. |
-| `addReward` | function | _to_be_added_ |
-| `remReward` | function | _to_be_added_ |
-| `squad` | string | (Optional) ID of the squad that the achievement belongs to. Setting this value will cause the achievement to be displayed on the "Squad Based" pane of the mod achievements menu, and the first 3 squad achievements will be shown in the hangar screen and pause menu when using that squad. |
-| `global` | string | (Optional) Setting this field to a string will cause the achievement to be shown on the "Global" pane of the mod achievements menu, in a sub-pane with title = `string`. This field overrides `squad`. Multiple mods can use the same `string` to group their global achievements together. If `global` and `squad` are both excluded, the achievements will be placed in a "Global" sub-pane with an auto-generated name based on the parent mod name. |
-| `secret` | boolean | (Optional) Setting this field to true will cause a generic question mark icon to be displayed for the achievement while it is locked, instead of a grayscale version of the achievement image. |
+| `id` | string | Id of the achievement |
+| `name` | string | Name of the achievement |
+| `image` | string | Path to the achievement's displayed image |
 
-_description_missing_
+&nbsp;
+
+The `achievement` object can have the following additional optional fields:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `tooltip` | string | Achievement's displayed description text |
+| `objective` | table | The achievement's objective |
+| `global` | string | The global bucket to place this achievement in |
+| `squad` | string | The squad bucket to place this achievement in |
+| `secret` | boolean | Whether the this achievement is hidden or not |
+| `addReward` | function | A function that will be invoked when the achievement goes from incomplete to complete |
+| `remReward` | function | A function that will be invoked when the achievement goes from complete to incomplete |
+
+&nbsp;
+
+Adds an achievement with the specified `id`, `name` and `image` to the mod content's achievement screen.
+
+If an achievement has no specified `objective`, it will be a boolean achievement that can either be complete or incomplete. If it has a specified `objective`, then all entries in the achievement's [progress](#addProgress) must be greater than or equal to the corresponding entries in `objective` to be marked as complete.
+
+If `global` is specified, then the achievement will be placed in a bucket with the same name, on the right side on the achievement screen. Different mods can put achievements in the same bucket.
+
+If `squad` is specified, then the achievement will be placed in a bucket with the name of the associated squad, on the left side on the achievement screen.
+
+If `secret` is specified, then the achievement will not reveal its image or description until after the achievement has been completed.
 
 &nbsp;
 
@@ -120,7 +139,7 @@ void &nbsp; `modApi.achievements:trigger(mod_id, achievement_id, status)`
 |---------------|------|-------------|
 | `mod_id` | string | Id of mod |
 | `achievement_id` | string | Id of achievement |
-| `status` | boolean or table | new achievement completion state |
+| `status` | boolean or table | New achievement completion state |
 
 &nbsp;
 Modifies the completion state of the achievement with the specified `achievement_id` added by mod with the specified `mod_id`.
