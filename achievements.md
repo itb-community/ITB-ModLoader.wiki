@@ -17,7 +17,18 @@
 
 # modApi.achievements
 
-_description_missing_
+A table containing all functions to add and manipulate achievements.
+
+All added achievements will be displayed in-game the mod content's achievement screen located in:
+
+&nbsp;
+`Main Menu` > `Mod Contents` > `Achievemenets`
+
+If Development Mode is enabled, achievements can be toggled in the achievement screen by clicking them with the mouse button. This can be useful when developing mods with achievements in them.
+
+&nbsp;
+`Main Menu` > `Mod Contents` > `Configure Mod Loader` > `Development Mode`
+
 
 &nbsp;
 
