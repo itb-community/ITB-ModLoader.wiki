@@ -1,7 +1,7 @@
 # Table of Contents
 
 * modApi
-    * [achievements](#modapi.achievements)
+    * [achievements](#modapiachievements)
 	    * [add](#add)
 	    * [addProgress](#addProgress)
 	    * [canBeAdded](#canBeAdded)
@@ -55,8 +55,8 @@ The `achievement` object can have the following additional optional fields:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `tooltip` | string | Achievement's displayed description text |
-| `objective` | table | The achievement's objective |
+| `tooltip` | string | The achievement's displayed tooltip when hovered |
+| `objective` | varies | The achievement's objective |
 | `global` | string | The global bucket to place this achievement in |
 | `squad` | string | The squad bucket to place this achievement in |
 | `secret` | boolean | Whether the this achievement is hidden or not |
@@ -67,13 +67,43 @@ The `achievement` object can have the following additional optional fields:
 
 Adds an achievement with the specified `id`, `name` and `image` to the mod content's achievement screen.
 
-If an achievement has no specified `objective`, it will be a boolean achievement that can either be complete or incomplete. If it has a specified `objective`, then all entries in the achievement's [progress](#addProgress) must be greater than or equal to the corresponding entries in `objective` to be marked as complete.
-
 If `global` is specified, then the achievement will be placed in a bucket with the same name, on the right side on the achievement screen. Different mods can put achievements in the same bucket.
 
 If `squad` is specified, then the achievement will be placed in a bucket with the name of the associated squad, on the left side on the achievement screen.
 
 If `secret` is specified, then the achievement will not reveal its image or description until after the achievement has been completed.
+
+&nbsp;
+#### `objective`
+
+An achievement's initial progress and the completion goal depends on the type of `objective` it has.
+
+| Objective | Initial state | Completion goal |
+| --- | --- | --- |
+| `true` | `false` | `true` |
+| `number` | `0` | Greater than or equal to the objective |
+| `string` | `false` | `true` |
+
+If an achievement has no specified `objective`, it will be given the `objective`: `true`.
+
+A `string` `objective` is functionally the same as a `boolean` `objective`. The difference is how the former can customize the substituted [tooltip](#tooltip) text.
+
+The `objective` can also be a `table` of subobjectives. The subobjectives will follow the same rules as a single objective; but all subobjectives must be completed for an achievement to count as complete.
+
+&nbsp;
+#### `tooltip`
+
+While the `tooltip` can be a plain `string`, it can also include substitution keys to display an achievement's progress in a variety of ways.
+
+For single objective achievements, the substitution key is `$`, and for multi-objective achievements, the substitution key for a single subobjective is `$` followed by its key in the `objective` table.
+
+Depending on an objective's type, the substitued text will vary:
+
+| Objective type | Substitution text when incomplete | Substitution text when completed |
+| --- | --- | --- |
+| `boolean` | Incomplete | Complete |
+| `string` | [objective's text up until "`|`"] | [objective's text after "`|`"] |
+| `number` | [progress] / [objective] | [progress] / [objective] |
 
 &nbsp;
 
@@ -224,6 +254,6 @@ Modifies the completion state of the achievement with the specified `achievement
 
 Sets the completion status of an achievement to completed if `status` is `true`, or incompleted if `false`.
 
-If status is a table, it carries on to call [addProgress](#addProgress) with the same arguments.
+If `status` is a table, it carries on to call [addProgress](#addProgress) with the same arguments.
 
 &nbsp;
