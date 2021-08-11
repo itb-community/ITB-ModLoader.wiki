@@ -9,7 +9,9 @@ For a page about the `Pawn` class as defined in vanilla version of the game, see
 - [Board Pawn](#board-pawn):
   - [ApplyDamage](#applyDamage)
   - [ClearUndoMove](#clearundomove)
+  - [GetAbility](#getability)
   - [GetMutation](#getmutation)
+  - [GetPilotSkill](#getpilotskill)
   - [GetQueued](#getqueued)
   - [IsArmor](#isarmor)
   - [IsHighlighted](#isHighlighted)
@@ -18,6 +20,7 @@ For a page about the `Pawn` class as defined in vanilla version of the game, see
   - [IsIgnoreWeb](#isIgnoreWeb)
   - [IsMutation](#ismutation)
   - [IsNeutral](#isneutral)
+  - [IsPilotSkill](#ispilotskill)
   - [IsPowered](#ispowered)
   - [IsQueued](#isqueued)
   - [SetFire](#setFire)
@@ -56,12 +59,28 @@ pawn:ClearUndoMove()
 
 &nbsp;
 
+## `GetAbility`
+
+Signature: `string GetAbility()`
+
+Returns the pilot skill of the pawn's pilot, or an empty string if the pawn has no pilot or the pilot has no pilot skill.
+
+&nbsp;
+
 ## `GetMutation`
 
 Signature: `int GetMutation()`
 
 Returns the current mutation (Psion buff) of the pawn, or `nil` if it has none. See: `SetMutation` for more info about mutations.
 Returns `nil` if called while not in a mission.
+
+&nbsp;
+
+## `GetPilotSkill`
+
+Signature: `string GetPilotSkill()`
+
+This function is the same as [Pawn.GetAbility](#getability).
 
 &nbsp;
 
@@ -140,6 +159,16 @@ Signature: `boolean IsNeutral()`
 
 Returns `true` if the pawn is neutral. `false` otherwise.
 Returns `nil` if called while not in a mission.
+
+&nbsp;
+
+## `IsPilotSkill`
+
+Signature: `boolean IsPilotSkill(string)`
+
+Returns `true` if the pawn has a pilot with the specified pilot skill. `false` otherwise.
+
+This function is the same as `Pawn.IsAbility`.
 
 &nbsp;
 
