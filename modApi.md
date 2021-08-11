@@ -46,6 +46,13 @@
   * [modApi:getLanguageId](#modapigetlanguageindex)
   * [modApi:setText](#modapisettext)
   * [modApi:loadPersonalityCSV](#modapiloadpersonalitycsv)
+* [Gameplay](#gameplay)
+  * [modApi:getHoveredSkill](#modapigethoveredskill)
+  * [modApi:isHoveredSkill](#modapiishoveredskill)
+  * [modApi:isTipImage](#modapiistipimage)
+  * [modApi:getFocusedPawn](#modapigetfocusedpawn)
+  * [modApi:isPawnFocused](#modapiispawnfocused)
+  * [modApi:isAnyPawnFocused](#modapiisanypawnfocused)
 
 &nbsp;
 
@@ -802,3 +809,61 @@ local filelist = {
 
 modApi:loadPersonalityCSV(filelist)
 ```
+
+&nbsp;
+
+# Gameplay
+
+Functions related to gameplay
+
+&nbsp;
+
+## `modApi:getHoveredSkill`
+
+Returns the base skill table of the skill being displayed as a tipimage, or `nil` if no tipimage is displayed.
+
+&nbsp;
+
+## `modApi:isHoveredSkill`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `skill` | table | The skill we want to check |
+
+Returns `true` if a tipimage is being displayed for the specified base skill table. `false` otherwise.
+
+&nbsp;
+
+## `modApi:isTipImage`
+
+Returns `true` if any tipimage is being displayed. `false` otherwise.
+
+&nbsp;
+
+## `modApi:getFocusedPawn`
+
+Returns the base pawn type table of the pawn being `focused`, or `nil` if no pawn is being `focused`.
+
+*`focused` here means when a pawn is either hovered or selected; and the game draws the ui for the pawn's pilot, traits and weapons at the bottom left of the screen, during a mission (including test mech scenario).*
+
+&nbsp;
+
+## `modApi:isPawnFocused`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawnTable` | table | The base pawn type table we want to check |
+
+Returns `true` if a pawn with the specified pawn type table is being `focused`. `false` otherwise.
+
+*`focused` here means when a pawn is either hovered or selected; and the game draws the ui for the pawn's pilot, traits and weapons at the bottom left of the screen, during a mission (including test mech scenario).*
+
+&nbsp;
+
+## `modApi:isAnyPawnFocused`
+
+Returns `true` if any pawn is being `focused`. `false` otherwise.
+
+*`focused` here means when a pawn is either hovered or selected; and the game draws the ui for the pawn's pilot, traits and weapons at the bottom left of the screen, during a mission (including test mech scenario).*
+
+&nbsp;
