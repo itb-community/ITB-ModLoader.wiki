@@ -1,6 +1,8 @@
 # Table of Contents
 
 * modApi
+	* [pawnSelectedHook](#pawnSelectedHook)
+	* [pawnDeselectedHook](#pawnDeselectedHook)
 	* [pawnFocusedHook](#pawnFocusedHook)
 	* [pawnUnfocusedHook](#pawnUnfocusedHook)
 	* [preMissionAvailableHook](#premissionavailablehook)
@@ -65,6 +67,46 @@
 &nbsp;
 
 # modApi
+
+&nbsp;
+
+## `pawnSelectedHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawn` | userdata | Pawn being selected |
+
+Fired when a pawn is selected.
+
+Example:
+```lua
+local hook = function(pawn)
+	LOGF("Pawn %s was now selected!", pawn:GetMechName())
+end
+
+modApi:addPawnSelectedHook(hook)
+```
+
+&nbsp;
+
+## `pawnDeselectedHook`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawn` | userdata | Pawn being deselected |
+
+Fired when a pawn is deselected.
+
+Example:
+```lua
+local hook = function(pawn)
+	LOGF("Pawn %s was now deselected!", pawn)
+end
+
+modApi:addPawnDeselectedHook(hook)
+```
+
+**IMPORTANT NOTE**: Exiting the game to the main menu while a pawn is selected will not cause this hook to fire. If a reference to the selected pawn is held, it is recommended to also register a [gameExitedHook](#gameExitedHook) to free up the reference. Calling methods on a dereferenced pawn will crash the game.
 
 &nbsp;
 
