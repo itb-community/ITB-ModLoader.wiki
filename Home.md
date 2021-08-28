@@ -12,6 +12,7 @@
     * [[modApi]]
         * [[achievements]]
         * [[events]]
+        * [[hooks|Mod-Loader-Hooks]]
         * [[toasts]]
     * [[Palettes]]
     * [[Pawn]]
@@ -19,4 +20,3 @@
     * [[Skill]]
     * [[SkillEffect]]
     * [[SpaceDamage]]
-* [[Mod Loader Hooks|Mod-Loader-Hooks]]
