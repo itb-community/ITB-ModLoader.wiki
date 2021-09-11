@@ -12,7 +12,12 @@ For a page about the `Pawn` class as defined in vanilla version of the game, see
   - [GetAbility](#getability)
   - [GetMutation](#getmutation)
   - [GetPilotSkill](#getpilotskill)
+  - [GetEquippedWeapons](#GetEquippedWeapons)
+  - [GetPoweredWeapons](#GetPoweredWeapons)
+  - [GetArmedWeapon](#GetArmedWeapon)
   - [GetQueued](#getqueued)
+  - [GetQueuedWeaponId](#GetQueuedWeaponId)
+  - [GetQueuedWeapon](#GetQueuedWeapon)
   - [IsArmor](#isarmor)
   - [IsHighlighted](#isHighlighted)
   - [IsIgnoreFire](#isIgnoreFire)
@@ -22,6 +27,8 @@ For a page about the `Pawn` class as defined in vanilla version of the game, see
   - [IsNeutral](#isneutral)
   - [IsPilotSkill](#ispilotskill)
   - [IsPowered](#ispowered)
+  - [IsWeaponEquipped](#IsWeaponEquipped)
+  - [IsWeaponPowered](#IsWeaponPowered)
   - [IsQueued](#isqueued)
   - [SetFire](#setFire)
   - [SetNeutral](#setneutral)
@@ -84,6 +91,68 @@ This function is the same as [Pawn.GetAbility](#getability).
 
 &nbsp;
 
+## `GetEquippedWeapons`
+
+Signature: `table Pawn:GetEquippedWeapons()`
+
+Returns a 2-size list containing the base ids of the pawn's primary and secondary weapons.
+
+Example:
+```lua
+local pawn = Board:GetPawn(0) 
+local weapons = pawn:GetEquippedWeapons() 
+local primary = weapons[1] 
+local secondary = weapons[2] 
+
+LOGF("Pawn %s's equipped base weapons are %s and %s",
+	pawn:GetMechName(),
+	tostring(primary),
+	tostring(secondary)
+)
+```
+
+&nbsp;
+
+## `GetPoweredWeapons`
+
+Signature: `table Pawn:GetPoweredWeapons()`
+
+Returns a list containing the upgraded ids of the pawn's powered primary and secondary weapons.
+
+Example:
+```lua
+local pawn = Board:GetPawn(0) 
+local weapons = pawn:GetPoweredWeapons() 
+local weapon1 = weapons[1] 
+local weapon2 = weapons[2] 
+
+LOGF("Pawn %s's powered weapons are %s and %s",
+	pawn:GetMechName(),
+	tostring(weapon1),
+	tostring(weapon2)
+)
+```
+
+&nbsp;
+
+## `GetArmedWeapon`
+
+Signature: `string Pawn:GetArmedWeapon()`
+
+Returns the base skill id of the pawn's armed weapon, or `nil` if no weapon is armed.
+
+Example:
+```lua
+local pawn = Board:GetPawn(0) 
+
+LOGF("Pawn %s is currently arming %s",
+	pawn:GetMechName(),
+	tostring(pawn:GetArmedWeapon())
+)
+```
+
+&nbsp;
+
 ## `GetQueued`
 
 Signature: `table GetQueued()`
@@ -100,6 +169,52 @@ Returned table:
 | piTarget | Point | Unknown. More testing needed |
 | piQueuedShot | Point | Target tile of attack |
 | iQueuedSkill | string | id of Skill being queued |
+
+&nbsp;
+
+## `GetQueuedWeapon`
+
+Signature: `string Pawn:GetQueuedWeapon()`
+
+Returns the internal name of the pawn's queued weapon, or `nil` if it has no weapon queued.
+
+Example:
+```lua
+local pawn = Board:GetPawn(0) 
+local weapon = pawn:GetQueuedWeapon() 
+
+LOGF("Pawn %s has weapon %s queued",
+	pawn:GetMechName(),
+	tostring(weapon)
+)
+```
+
+&nbsp;
+
+## `GetQueuedWeaponId`
+
+Signature: `string Pawn:GetQueuedWeaponId()`
+
+Returns the weapon index (generally `1` or `2`) of a pawn's queued weapon, or `-1` if it has no weapon queued.
+
+| index | skill |
+|---|---|
+| -1 |None |
+| 0 | Move |
+| 1 | Primary Weapon |
+| 2 | Secondary Weapon |
+| 50 | Repair Skill |
+
+Example:
+```lua
+local pawn = Board:GetPawn(0) 
+local weaponIndex = pawn:GetQueuedWeaponId() 
+
+LOGF("Pawn %s has weapon index %s queued",
+	pawn:GetMechName(),
+	tostring(weaponIndex)
+)
+```
 
 &nbsp;
 
@@ -186,6 +301,51 @@ Returns `nil` if called while not in a mission.
 Signature: `boolean IsQueued()`
 
 Returns `true` if a pawn has queued up an attack. `false` otherwise.
+
+&nbsp;
+
+## `IsWeaponEquipped`
+
+Signature: `boolean Pawn:IsWeaponEquipped(baseWeapon)`
+
+| Argument name | Type |  Description |
+| --- | --- | --- |
+| baseWeapon | string | The base skill to check |
+
+Returns `true` if the pawn is equipped with a weapon with base type baseWeapon. `false` otherwise.
+
+Example:
+```lua
+local pawn = Board:GetPawn(0) 
+local skill = "Prime_Punchmech" 
+
+LOGF("Pawn %s is equipped with %s is %s",
+	pawn:GetMechName(),
+	skill,
+	tostring(pawn:IsWeaponEquipped(skill)),
+)
+```
+
+&nbsp;
+
+## `IsWeaponPowered`
+
+Signature: `boolean Pawn:IsWeaponPowered(weapon)`
+
+| Argument name | Type | Description |
+| --- | --- | --- |
+| weapon | string | The skill to check |
+
+Returns `true` if the pawn has powered a weapon of type weapon or a less powered variant of it. `false` otherwise.
+
+Example:
+If a pawn has powered `Prime_Punchmech_A`, the following table shows the results of this method based on the input `weapon`:
+| weapon | result |
+| --- | --- |
+| Prime_Punchmech | true |
+| Prime_Punchmech_A | true |
+| Prime_Punchmech_B | false |
+| Prime_Punchmech_AB | false |
 
 &nbsp;
 
