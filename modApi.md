@@ -13,6 +13,8 @@
   * [modApi:writeModData](#modapiwritemoddata)
   * [modApi:readProfileData](#modapireadprofiledata)
   * [modApi:writeProfileData](#modapiwriteprofiledata)
+  * [modApi:getCurrentMod](#modApigetCurrentMod)
+  * [modApi:getModOptions](#modApigetModOptions)
 * [Content](#content)
   * [modApi:addMap](#modapiaddmap)
   * [modApi:addSquad](#modapiaddsquad)
@@ -280,6 +282,31 @@ Example:
 ```lua
 local diff = GetDifficulty()
 modApi:writeProfileData("CustomDifficulty", level)
+```
+
+&nbsp;
+
+## `modApi:getCurrentMod`
+
+Returns the table of the mod that's currently being initialized or loaded. Throws an error when attempting to use outside of `metadata`, `init` or `load` contexts.
+
+&nbsp;
+
+## `modApi:getModOptions`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `id` | string | Id of the mod for which you want to retrieve options. Optional, required when called outside of mod initialization context. |
+
+Returns the options table of the mod that's currently being initialized or loaded. When used outside of `metadata`, `init` or `load` contexts, this function requires providing the `id` of the mod you're interested in.
+
+Example:
+```lua
+-- in init() function, or functions called from it
+local options = modApi:getModOptions()
+
+-- in other functions
+local options = modApi:getModOtions("my_mod_id")
 ```
 
 &nbsp;
