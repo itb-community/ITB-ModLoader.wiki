@@ -300,6 +300,8 @@ Returns the table of the mod that's currently being initialized or loaded. Throw
 
 Returns the options table of the mod that's currently being initialized or loaded. When used outside of `metadata`, `init` or `load` contexts, this function requires providing the `id` of the mod you're interested in.
 
+**IMPORTANT NOTE**: Due to a bug, this function will always return `nil` when no mod id is specified.
+
 Example:
 ```lua
 -- in init() function, or functions called from it
