@@ -342,7 +342,7 @@ end
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
-| `squad` | table | A table with 4 values - text identifier of the squad, followed by three mech text identifiers. Each mech mentioned must exist as a global variable, created similarly to game's mechs in `pawns.lua` file. |
+| `squad` | table | A table with 4 values - text identifier of the squad, followed by three mech text identifiers. Each mech mentioned must exist as a global variable, created similarly to game's mechs in `pawns.lua` file. __Optional__: `id` can also be specified in order to link the squad to an [achievement](../achievements) |
 | `name` | string | Name of the squad displayed to user. |
 | `desc` | string | Description of the squad displayed to user. |
 | `icon` | string | Icon used in custom squad selection UI. |
@@ -352,7 +352,13 @@ Adds a new squad to the game.
 Example:
 ```lua
 modApi:addSquad(
-    { "Chess Squad", "AUTO_King", "AUTO_Knight", "AUTO_Rook" },
+    {
+        id = "AUTO_Chess",
+        "Chess Squad",
+        "AUTO_King",
+        "AUTO_Knight",
+        "AUTO_Rook"
+    },
     "Chess Squad",
     "Chess piece themed mechs.",
     self.resourcePath.."/icon.png"
