@@ -69,7 +69,7 @@ Adds an achievement with the specified `id`, `name` and `image` to the mod conte
 
 If `global` is specified, then the achievement will be placed in a bucket with the same name, on the right side on the achievement screen. Different mods can put achievements in the same bucket.
 
-If `squad` is specified, then the achievement will be placed in a bucket with the name of the associated squad, on the left side on the achievement screen.
+If `squad` is specified, then the achievement will be placed in a bucket with the name of the associated squad, on the left side on the achievement screen. See [modApi:addSquad](../modApi#modApiaddSquad) on how to set a squad id for your squad.
 
 If `secret` is specified, then the achievement will not reveal its image or description until after the achievement has been completed.
 
