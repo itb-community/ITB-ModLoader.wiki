@@ -369,6 +369,10 @@ modApi:addSquad(
 
 ## `modApi:addWeaponDrop`
 
+This function can be invoked using either named or positional arguments.
+
+### Positional
+
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `id` | string | ID of the weapon to add, should be the name of a global variable containing a skill |
@@ -377,6 +381,28 @@ modApi:addSquad(
 Adds a weapon to the weapon deck, causing it to appear in shops, time pods, and perfect island bonuses.
 
 The enabled parameter will determine the default enabled status of this weapon, though that can be overridden by the Weapon Deck UI. If called multiple times with the same ID, the latest value will overwrite earlier values unless enabled is unset.
+
+Example:
+```lua
+modApi:addWeaponDrop("MyWeapon", true)
+```
+
+### Named (2.7.0+)
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `id` | string | ID of the weapon to add, should be the name of a global variable containing a skill |
+| `shop` | boolean/string | Sets whether this weapon is available in shops at the end of islands. |
+| `pod` | boolean/string | Sets whether this weapon is available in time pods and as perfect island rewards. |
+
+Adds a weapon to the weapon deck, appearing in shops and time pods based on the passed arguments.
+
+Both `pod` and `shop` can be set to `true`, `false`, `"normal"`, or `"advanced"`. `true` makes it available in both normal and advanced edition weapon decks. `false` makes it available in neither. `"normal"` and `"advanced"` make it available in only the respective deck.
+
+Example:
+```lua
+modApi:addWeaponDrop{id = "MyWeapon", pod = true, shop = "advanced" }
+```
 
 ## `modApi:getWeaponDeck`
 
