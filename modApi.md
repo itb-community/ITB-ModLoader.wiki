@@ -421,7 +421,7 @@ Returns true if the weapon is available in the weapon deck in the default (vanil
 
 &nbsp;
 
-## `modApi:addWeaponDrop`
+## `modApi:addPilotDrop`
 
 | Argument name | Type | Description |
 |---------------|------|-------------|
