@@ -43,7 +43,7 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [IsCorpse](#iscorpse)
 - [IsDamaged](#isdamaged)
 - [IsDead](#isdead)
-- ~~[IsDeadly](#isdeadly)~~
+- [IsDeadly](#isdeadly)
 - [IsEnemy](#isenemy)
 - [IsFire](#isfire)
 - [IsFlying](#isflying)
@@ -53,9 +53,9 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [IsInfected](#isinfected)
 - [IsJumper](#isjumper)
 - [IsMech](#ismech)
-- ~~[IsNonGridStructure](#isnongridstructure)~~
+- [IsNonGridStructure](#isnongridstructure)
 - [IsPlayer](#isplayer)
-- ~~[IsPowered](#ispowered)~~
+- [IsPowered](#ispowered)
 - [IsRanged](#isranged)
 - [IsSelected](#isselected)
 - [IsShield](#isshield)
@@ -63,7 +63,7 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [IsUndoPossible](#isundopossible)
 - [IsWeaponArmed](#isweaponarmed)
 - [Kill](#kill)
-- ~~[ModifyHealth](#modifyhealth)~~
+- [ModifyHealth](#modifyhealth)
 - [Move](#move)
 - [ResetUses](#resetuses)
 - [Retreat](#retreat)
@@ -71,7 +71,7 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [SetActive](#setactive)
 - [SetCustomAnim](#setcustomanim)
 - [SetFrozen](#setfrozen)
-- ~~[SetHealth](#sethealth)~~
+- [SetHealth](#sethealth)
 - [SetInfected](#sethinfected)
 - [SetInvisible](#setinvisible)
 - [SetMech](#setmech)
@@ -392,7 +392,7 @@ Probably behaves similarly to `Board:IsBusy()`, which returns true as long as th
 
 Signature: `boolean IsCorpse()`
 
-Returns `true` if this Pawn can become a corpse, NOT if it currently is a corpse. Corpses will return `true`. `false` otherwise. Essentially, if `Corpse = true` in the Pawns definition. 
+Returns `true` if this Pawn can become a corpse, NOT if it currently is a corpse. Corpses will also return `true`. `false` otherwise. Essentially, if `Corpse = true` in the Pawns definition. 
 
 &nbsp;
 
@@ -414,7 +414,10 @@ Returs `true` if Pawn's health is at 0. `false` otherwise.
 
 ## `IsDeadly`
 
-Documentation not yet added
+Signature: `boolean IsDeadly(SpaceDamage)`
+
+Same as `Board:IsDeadly()` but with a Pawn instead. Returns `true` if the given SpaceDamage would kill this Pawn. 
+NOTE: This method does not account for push damage, chasms, water, etc. and will only consider direct damage and cracked ground. 
 
 &nbsp;
 
@@ -492,7 +495,12 @@ Returns `true` if this Pawn is a mech, ie. has the `Repair` skill. `false` other
 
 ## `IsNonGridStructure`
 
-Documentation not yet added
+Signature: `boolean IsNonGridStructure()`
+
+Returns `true` if this Pawn is considered a non-grid structure (seemingly random). `false` otherwise.  
+  
+Examples of `true`: `Decoy Building`s from RST, `A.C.I.D. Storm Generator` from Detritus  
+Examples of `false`: `Earth Mover` from RST, `Detritus Contraption` from Detritus, `Satellite Rocket` from Archive.
 
 &nbsp;
 
@@ -506,7 +514,9 @@ Appears to returns `true` if this Pawn is not hostile to the player, regardless 
 
 ## `IsPowered`
 
-Documentation not yet added
+Signature: `boolean IsPowered()`
+
+Returns `false` if this Pawn is `Not Powered`, a status effect that prevents all movement and attack. `true` otherwise. Mostly just used in certain missions to disable Pawns for a period of time. 
 
 &nbsp;
 
@@ -514,7 +524,7 @@ Documentation not yet added
 
 Signature: `boolean IsRanged()`
 
-Appears to always return `false` for player mechs. For other pawns, returns `true` if the pawn has a ranged attack. `false` otherwise.
+Returns `true` if this Pawn is marked with the `Ranged` tag (`Ranged = 1`). `false` otherwise. This function is inconsistent, as not all ranged Vek are marked with the `Ranged` tag, as it is used to determine whether the AI should try to get close or not. For example. Moths have an artillery attack, but are marked as not ranged to encourage them to get more value from their push back. Fireflies, Scarabs etc. are marked with `Ranged` though. 
 
 &nbsp;
 
@@ -575,7 +585,9 @@ Instantly kills this Pawn. Passing `true` as argument suppreses the death animat
 
 ## `ModifyHealth`
 
-Documentation not yet added
+Signature: `void ModifyHealth(int, boolean, int)`
+
+I have absolutely no idea what this does, it seems to do nothing. 
 
 &nbsp;
 
@@ -645,7 +657,9 @@ Setting this to `true` freezes the Pawn, encasing it in ice. Setting this to `fa
 
 ## `SetHealth`
 
-Documentation not yet added
+Signature: `void SetHealth(int)`
+
+Makes this Pawn have the health indicated by the int. If the int is equal to or less than zero, this Pawn dies. If the int is equal to or greater than max health, it goes to max, but can not go above max. If anywhere in between, it sets its health to that value. 
 
 &nbsp;
 
