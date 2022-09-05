@@ -13,18 +13,18 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [FireWeapon](#fireweapon)
 - [FlyAway](#flyaway)
 - [GetArmedWeaponId](#getarmedweaponid)
-- ~~[GetBaseMove](#getbasemove)~~
+- [GetBaseMove](#getbasemove)
 - [GetCustomPositionScore](#getcustompositionscore)
 - [GetDangerScore](#getdangerscore)
 - [GetDeathEffect](#getdeatheffect)
-- ~~[GetFirstClick](#getfirstclick)~~
+- [GetFirstClick](#getfirstclick)
 - [GetHealth](#gethealth)
 - [GetId](#getid)
 - [GetMechName](#getmechname)
 - [GetMoveSpeed](#getmovespeed)
 - [GetPathProf](#getpathprof)
 - [GetPersonality](#getpersonality)
-- ~~[GetPilotLanguage](#getpilotlanguage)~~
+- [GetPilotLanguage](#getpilotlanguage)
 - [GetPilotName](#getpilotname)
 - [GetSelectedWeapon](#getselectedweapon)
 - [GetSpace](#getspace)
@@ -50,7 +50,7 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [IsFrozen](#isfrozen)
 - [IsGrappled](#isgrappled)
 - [IsGuarding](#isguarding)
-- ~~[IsInfected](#isinfected)~~
+- [IsInfected](#isinfected)
 - [IsJumper](#isjumper)
 - [IsMech](#ismech)
 - ~~[IsNonGridStructure](#isnongridstructure)~~
@@ -72,7 +72,7 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [SetCustomAnim](#setcustomanim)
 - [SetFrozen](#setfrozen)
 - ~~[SetHealth](#sethealth)~~
-- ~~[SetInfected](#sethinfected)~~
+- [SetInfected](#sethinfected)
 - [SetInvisible](#setinvisible)
 - [SetMech](#setmech)
 - [SetMissionCritical](#setmissioncritical)
@@ -156,7 +156,9 @@ For player-controlled Pawns and while in targeting mode, returns index of the we
 
 ## `GetBaseMove`
 
-Documentation not yet added
+Signature: `int GetBaseMove()`
+
+Returns the **current** move speed of this Pawn, **including** any boosts received from pilot abilities or passives such as `Kickoff Boosters`. Essentially, it returns the number shown in the move speed icon when selecting a pawn. 
 
 &nbsp;
 
@@ -178,7 +180,9 @@ Returns danger score for the pawn. Appears to return -10 for all pawns. Oddly en
 
 ## `GetFirstClick`
 
-Documentation not yet added
+Signature: `Point GetFirstClick()`
+
+Returns the point of the first click selected by a player in a two click weapon. In more detail; If a two click weapon is selected and the first click has been made, but not the second, it returns the point corresponding to the first click. Otherwise, returns `Point(1000,1000)`. 
 
 &nbsp;
 
@@ -254,7 +258,9 @@ Returns the name of the Personality associated with the pilot of the Pawn. Retur
 
 ## `GetPilotLanguage`
 
-Documentation not yet added
+Signature: `int GetPilotLanguage()`
+
+I have no idea what this does. It has only ever returned zero for me.
 
 &nbsp;
 
@@ -364,13 +370,13 @@ Returns `true` if this Pawn tries to avoid mines when selecting tiles for moveme
 
 ## `IsBoosted`
 
-Documentation not yet added
+Returns `true` if this Pawn is boosted. `false` otherwise.
 
 &nbsp;
 
 ## `IsBurrower`
 
-Documentation not yet added
+Returns `true` if this Pawn is a burrower. `false` otherwise.
 
 &nbsp;
 
@@ -460,7 +466,9 @@ Returns `true` if this Pawn is immune to push effects. `false` otherwise
 
 ## `IsInfected`
 
-Documentation not yet added
+Signature: `boolean IsInfected()`
+
+Returns `true` if this Pawn is infected with the `Vek Mite Infection` aka Mites. `false` otherwise.
 
 &nbsp;
 
@@ -641,7 +649,9 @@ Documentation not yet added
 
 ## `SetInfected`
 
-Documentation not yet added
+Signature: `void SetInfected(boolean)`
+
+Makes this Pawn infected with the `Vek Mites Infection` aka Mites. Only known use of the infections is in the `Clear All Mites off of your Mechs` mission. 
 
 &nbsp;
 
