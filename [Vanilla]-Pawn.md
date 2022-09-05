@@ -37,8 +37,8 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [IsAcid](#isacid)
 - [IsActive](#isactive)
 - [IsAvoidingMines](#isavoidingmines)
-- ~~[IsBoosted](#isboosted)~~
-- ~~[IsBurrower](#isburrower)~~
+- [IsBoosted](#isboosted)
+- [IsBurrower](#isburrower)
 - [IsBusy](#isbusy)
 - ~~[IsCorpse](#iscorpse)~~
 - [IsDamaged](#isdamaged)
