@@ -13,15 +13,18 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [FireWeapon](#fireweapon)
 - [FlyAway](#flyaway)
 - [GetArmedWeaponId](#getarmedweaponid)
+- ~~[GetBaseMove](#getbasemove)~~
 - [GetCustomPositionScore](#getcustompositionscore)
 - [GetDangerScore](#getdangerscore)
 - [GetDeathEffect](#getdeatheffect)
+- ~~[GetFirstClick](#getfirstclick)~~
 - [GetHealth](#gethealth)
 - [GetId](#getid)
 - [GetMechName](#getmechname)
 - [GetMoveSpeed](#getmovespeed)
 - [GetPathProf](#getpathprof)
 - [GetPersonality](#getpersonality)
+- ~~[GetPilotLanguage](#getpilotlanguage)~~
 - [GetPilotName](#getpilotname)
 - [GetSelectedWeapon](#getselectedweapon)
 - [GetSpace](#getspace)
@@ -34,18 +37,25 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [IsAcid](#isacid)
 - [IsActive](#isactive)
 - [IsAvoidingMines](#isavoidingmines)
+- ~~[IsBoosted](#isboosted)~~
+- ~~[IsBurrower](#isburrower)~~
 - [IsBusy](#isbusy)
+- ~~[IsCorpse](#iscorpse)~~
 - [IsDamaged](#isdamaged)
 - [IsDead](#isdead)
+- ~~[IsDeadly](#isdeadly)~~
 - [IsEnemy](#isenemy)
 - [IsFire](#isfire)
 - [IsFlying](#isflying)
 - [IsFrozen](#isfrozen)
 - [IsGrappled](#isgrappled)
 - [IsGuarding](#isguarding)
+- ~~[IsInfected](#isinfected)~~
 - [IsJumper](#isjumper)
 - [IsMech](#ismech)
+- ~~[IsNonGridStructure](#isnongridstructure)~~
 - [IsPlayer](#isplayer)
+- ~~[IsPowered](#ispowered)~~
 - [IsRanged](#isranged)
 - [IsSelected](#isselected)
 - [IsShield](#isshield)
@@ -53,6 +63,7 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [IsUndoPossible](#isundopossible)
 - [IsWeaponArmed](#isweaponarmed)
 - [Kill](#kill)
+- ~~[ModifyHealth](#modifyhealth)~~
 - [Move](#move)
 - [ResetUses](#resetuses)
 - [Retreat](#retreat)
@@ -60,6 +71,8 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [SetActive](#setactive)
 - [SetCustomAnim](#setcustomanim)
 - [SetFrozen](#setfrozen)
+- ~~[SetHealth](#sethealth)~~
+- ~~[SetInfected](#sethinfected)~~
 - [SetInvisible](#setinvisible)
 - [SetMech](#setmech)
 - [SetMissionCritical](#setmissioncritical)
@@ -141,6 +154,12 @@ For player-controlled Pawns and while in targeting mode, returns index of the we
 
 &nbsp;
 
+## `GetBaseMove`
+
+Documentation not yet added
+
+&nbsp;
+
 ## `GetCustomPositionScore`
 
 Signature: `int GetCustomPositionScore(Point)`
@@ -154,6 +173,12 @@ Calculates custom score for the pawn's positioning for the given point.
 Signature: `int GetDangerScore()`
 
 Returns danger score for the pawn. Appears to return -10 for all pawns. Oddly enough, used in positioning scoring algorithm to determine score of tiles that are targeted by a queued attack. So you can use that to make suicidal enemies, or ones that prioritize attacking over their own safety.
+
+&nbsp;
+
+## `GetFirstClick`
+
+Documentation not yet added
 
 &nbsp;
 
@@ -224,6 +249,12 @@ There's also `PATH_PROJECTILE`, which is a constant with value of `3`, ie. `PATH
 Signature: `string GetPersonality()`
 
 Returns the name of the Personality associated with the pilot of the Pawn. Returns `Artificial` for unpiloted Mechs, Pawns with no pilot and Vek.
+
+&nbsp;
+
+## `GetPilotLanguage`
+
+Documentation not yet added
 
 &nbsp;
 
@@ -331,11 +362,29 @@ Returns `true` if this Pawn tries to avoid mines when selecting tiles for moveme
 
 &nbsp;
 
+## `IsBoosted`
+
+Documentation not yet added
+
+&nbsp;
+
+## `IsBurrower`
+
+Documentation not yet added
+
+&nbsp;
+
 ## `IsBusy`
 
 Signature: `boolean IsBusy()`
 
 Probably behaves similarly to `Board:IsBusy()`, which returns true as long as there's an action happening on the board, such as a pawn moving, vek burrowing out, weapon firing, etc.
+
+&nbsp;
+
+## `IsCorpse`
+
+Documentation not yet added
 
 &nbsp;
 
@@ -352,6 +401,12 @@ Returns `true` if this Pawn has been damaged and is no longer at full HP. Return
 Signature: `boolean IsDead()`
 
 Returs `true` if Pawn's health is at 0. `false` otherwise.
+
+&nbsp;
+
+## `IsDeadly`
+
+Documentation not yet added
 
 &nbsp;
 
@@ -403,6 +458,12 @@ Returns `true` if this Pawn is immune to push effects. `false` otherwise
 
 &nbsp;
 
+## `IsInfected`
+
+Documentation not yet added
+
+&nbsp;
+
 ## `IsJumper`
 
 Signature: `boolean IsJumper()`
@@ -419,11 +480,23 @@ Returns `true` if this Pawn is a mech, ie. has the `Repair` skill. `false` other
 
 &nbsp;
 
+## `IsNonGridStructure`
+
+Documentation not yet added
+
+&nbsp;
+
 ## `IsPlayer`
 
 Signature: `boolean IsPlayer()`
 
 Appears to returns `true` if this Pawn is not hostile to the player, regardless of whether the player can actually control the pawn or not. `false` for enemy pawns.
+
+&nbsp;
+
+## `IsPowered`
+
+Documentation not yet added
 
 &nbsp;
 
@@ -490,6 +563,12 @@ Instantly kills this Pawn. Passing `true` as argument suppreses the death animat
 
 &nbsp;
 
+## `ModifyHealth`
+
+Documentation not yet added
+
+&nbsp;
+
 ## `Move`
 
 Signature: `boolean Move(Point)`
@@ -551,6 +630,18 @@ To revert back to the pawn's default animation, use `pawn:SetCustomAnim(_G[pawn:
 Signature: `void SetFrozen(boolean)`
 
 Setting this to `true` freezes the Pawn, encasing it in ice. Setting this to `false` frees the Pawn from ice. Animations play as expected.
+
+&nbsp;
+
+## `SetHealth`
+
+Documentation not yet added
+
+&nbsp;
+
+## `SetInfected`
+
+Documentation not yet added
 
 &nbsp;
 
