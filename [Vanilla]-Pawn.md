@@ -40,7 +40,7 @@ A `Pawn` is what the game calls every unit on the game board. The mechs the play
 - [IsBoosted](#isboosted)
 - [IsBurrower](#isburrower)
 - [IsBusy](#isbusy)
-- ~~[IsCorpse](#iscorpse)~~
+- [IsCorpse](#iscorpse)
 - [IsDamaged](#isdamaged)
 - [IsDead](#isdead)
 - ~~[IsDeadly](#isdeadly)~~
@@ -390,7 +390,9 @@ Probably behaves similarly to `Board:IsBusy()`, which returns true as long as th
 
 ## `IsCorpse`
 
-Documentation not yet added
+Signature: `boolean IsCorpse()`
+
+Returns `true` if this Pawn can become a corpse, NOT if it currently is a corpse. Corpses will return `true`. `false` otherwise. Essentially, if `Corpse = true` in the Pawns definition. 
 
 &nbsp;
 
