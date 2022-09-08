@@ -4,6 +4,7 @@
   * [[Installing Mods|Installing-Mods]]
   * [[Creating Mods|Creating-Mods]]
 * [[Vanilla API|Vanilla-API]]
+    * [[Board|[Vanilla] Board]]
     * [[Pawn|[Vanilla] Pawn]]
     * [[SpaceDamage|[Vanilla] SpaceDamage]]
 * [[Mod Loader API|Mod-Loader-API]]
