@@ -1,8 +1,9 @@
 ## Source
 
 Raw list of all functions available:
-* [Up To Date List](https://gist.github.com/KnightMiner/2f308a3747461748d6a2186d823e3424)
-* [Older List](https://gist.github.com/Tarmean/39ba61569585d91fcd37517ebca68fc9)
+* [Lua bindings provided by Subset](https://gist.github.com/KnightMiner/233e494115e0d8e912ff19b329ecd58f)
+* [Manually compiled list from before Advanced Edition](https://gist.github.com/KnightMiner/2f308a3747461748d6a2186d823e3424)
+* [Older manually compiled list](https://gist.github.com/Tarmean/39ba61569585d91fcd37517ebca68fc9)
 
 ## Documentation
 
