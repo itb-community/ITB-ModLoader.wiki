@@ -17,6 +17,7 @@
         * [[toasts]]
     * [[Palettes]]
     * [[Pawn]]
+    * [[FtlDat]]
     * [[sdlext]]
     * [[Skill]]
     * [[SkillEffect]]
