@@ -23,7 +23,7 @@ A class used to represent abstract directories on the file system, providing fun
 
 Instances of this class validate their paths and ensure that Lua code never accesses directories or files that are not relevant to the game, ie. are located outside of the game's installation directory or save data directory. If such a path if provided, an error is thrown.
 
-Instances of this class should be considered *immutable*, meaning that they always represent the same location, and are not supposed to change once created. Each time you navigate to a different location, for example by invoking the [`directory`](#directory) function, you receive a new, separate instance of `Directory` class to represent that location.
+Instances of this class should be considered *immutable*, meaning that they always represent the same location, and are not supposed to change once created. Each time you navigate to a different location, for example by invoking the [`directory`](#directory-fn) function, you receive a new, separate instance of `Directory` class to represent that location.
 
 Instances of this class are thin wrappers around a string path that do not hold any file system resources, and should therefore be cheap to create.
 
