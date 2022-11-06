@@ -5,14 +5,17 @@
     * [`Directory.of`](#static-directoryof)
     * [`Directory.savedata`](#static-directorysavedata)
     * [`path`](#path)
+    * [`relative_path`](#relative_path)
     * [`name`](#name)
     * [`parent`](#parent)
+    * [`relativize`](#relativize)
     * [`file`](#file)
     * [`directory`](#directory-fn)
     * [`files`](#files)
     * [`directories`](#directories)
     * [`make_directories`](#make_directories)
     * [`exists`](#exists)
+    * [`is_ancestor`](#is_ancestor)
     * [`delete`](#delete)
 
 &nbsp;
@@ -84,6 +87,25 @@ LOG(dir:path()) -- prints "<ITB_ROOT_PATH>/some/to/directory"
 
 &nbsp;
 
+## `relative_path`
+
+Signature: `string relative_path()`
+
+Returns the relative path to this Directory from its root ancestor Directory (either the game's installation directory or the savedata directory).
+
+Example:
+```lua
+local dir = Directory("mods")
+LOG(dir:path()) -- prints "<ITB_ROOT_PATH>/mods"
+LOG(dir:relative_path()) -- prints "mods"
+
+local dir = Directory.savedata():directory("profile")
+LOG(dir:path()) -- prints "<ITB_SAVEDATA_PATH>/profile"
+LOG(dir:relative_path()) -- prints "profile"
+```
+
+&nbsp;
+
 ## `name`
 
 Signature: `string name()`
@@ -109,6 +131,23 @@ Example:
 local dir = Directory("some", "path")
 local parent = dir:parent()
 LOG(parent:name()) -- prints "some"
+```
+
+&nbsp;
+
+## `relativize`
+
+Signature: `string relativize(path)`
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path` | string | Path relative to this directory |
+
+Relativizes the specified path relative to this directory. More generally, returns a string that can later be used to navigate to the specified path by invoking `directory` or `file` functions on this Directory instance.
+
+Example:
+```lua
+Directory("some/path"):relativize("some/path/test")  -- returns "test"
+Directory("some/path/test"):relativize("some/path")  -- returns ".."
 ```
 
 &nbsp;
@@ -212,8 +251,48 @@ LOG(someDir:exists()) -- prints "false"
 
 &nbsp;
 
+## `is_ancestor`
+
+Signature: `boolean is_ancestor(path)`
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path` | string | Absolute path |
+
+Returns `true` if this directory is an ancestor to the specified path, `false` otherwise. More generally, checks whether the specified path starts with this directory's path.
+
+Example:
+```lua
+local dir = Directory("some")
+LOG(dir:is_ancestor("some/path/test"))  -- prints "true"
+LOG(dir:is_ancestor("path/test"))  -- prints "false"
+
+LOG(dir:is_ancestor(dir:path()))  --  prints "true" - a directory is its own ancestor according to this logic :)
+```
+
 ## `delete`
 
 Signature: `void delete()`
 
 Deletes this directory and all its contents.
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
