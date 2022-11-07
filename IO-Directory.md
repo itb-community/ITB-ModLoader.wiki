@@ -8,6 +8,7 @@
     * [`relative_path`](#relative_path)
     * [`name`](#name)
     * [`parent`](#parent)
+    * [`root`](#root)
     * [`relativize`](#relativize)
     * [`file`](#file)
     * [`directory`](#directory-fn)
@@ -135,6 +136,21 @@ LOG(parent:name()) -- prints "some"
 
 &nbsp;
 
+## `root`
+
+Signature: `Directory root()`
+
+Returns a Directory instance representing this directory's root directory - either the game's installation directory or the save data directory.
+
+Example:
+```lua
+local dir = Directory("some", "path")
+local root = dir:root()
+LOG(root:path()) -- prints "<ITB_ROOT_PATH>"
+```
+
+&nbsp;
+
 ## `relativize`
 
 Signature: `string relativize(path)`
@@ -256,15 +272,18 @@ LOG(someDir:exists()) -- prints "false"
 Signature: `boolean is_ancestor(path)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
-| `path` | string | Absolute path |
+| `path` | string | Absolute path to be converted to a relative path |
 
-Returns `true` if this directory is an ancestor to the specified path, `false` otherwise. More generally, checks whether the specified path starts with this directory's path.
+Returns `true` if this directory is an ancestor to the specified path, `false` otherwise. More generally, checks whether the specified path starts with this directory's path.  
+Throws an error if `path` is not absolute.
 
 Example:
 ```lua
-local dir = Directory("some")
-LOG(dir:is_ancestor("some/path/test"))  -- prints "true"
-LOG(dir:is_ancestor("path/test"))  -- prints "false"
+local root = Directory()
+local dir = root:directory("some/path")
+
+LOG(root:is_ancestor(dir:path()))  -- prints "true"
+LOG(dir:is_ancestor(root:path()))  -- prints "false"
 
 LOG(dir:is_ancestor(dir:path()))  --  prints "true" - a directory is its own ancestor according to this logic :)
 ```
