@@ -57,7 +57,7 @@ local error = Directory("..") -- throws an error due to attempting to navigate t
 
 Signature: `Directory Directory.of(instance)`
 
-Internal implementation detail. Should not be used anywhere outside of `Directory`'s internal code.
+Internal implementation detail. Should not be used anywhere outside of ITB_IO's internal code.
 
 &nbsp;
 
