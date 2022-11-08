@@ -13,8 +13,6 @@
   * [`inner_paths`](#inner_paths)
   * [`extract_file`](#extract_file)
   * [`destroy`](#destroy)
-* [Lexicon](#lexicon)
-  * [byte array](#byte-array)
 
 &nbsp;
 
@@ -51,7 +49,7 @@ ftldat:destroy()
 
 For regular usage, the [`put_entry_file`](#put_entry_file) function should be sufficient, since it is rare that mods need to dynamically create a file's content. For these more advanced cases, [`put_entry_string`](#put_entry_string) and [`put_entry_byte_array`](#put_entry_byte_array) are more suitable.
 
-For some reason, Lua has some trouble with large strings that describe contents of binary files, such as images, and tends to crash. As such, for dealing with images in cases where [`put_entry_file`](#put_entry_file) is insufficient, the [`put_entry_byte_array`](#put_entry_byte_array) is preferable. FtlDat by itself doesn't provide any abstraction over [byte arrays](#byte-array).
+For some reason, Lua has some trouble with large strings that describe contents of binary files, such as images, and tends to crash. As such, for dealing with images in cases where [`put_entry_file`](#put_entry_file) is insufficient, the [`put_entry_byte_array`](#put_entry_byte_array) is preferable. FtlDat by itself doesn't provide any abstraction over [byte arrays](//github.com/itb-community/ITB-ModLoader/wiki/IO#lexicon).
 
 &nbsp;
 
@@ -129,7 +127,7 @@ Signature: `void put_entry_byte_array(innerPath, byteArray)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `innerPath` | string | Path to the file within the `.dat` archive |
-| `byteArray` | table | Content of the file, in the form of a [byte array](#byte-array) |
+| `byteArray` | table | Content of the file, in the form of a [byte array](//github.com/itb-community/ITB-ModLoader/wiki/IO#lexicon) |
 
 Sets the content of the file at the specified `innerPath` to the specified `content`. Creates a new entry in the FtlDat instance if it doesn't already exist, and overwrites it if it does.
 
@@ -188,7 +186,7 @@ Signature: `string entry_content_string(innerPath)`
 |---------------|------|-------------|
 | `innerPath` | string | Path to the file within the `.dat` archive |
 
-Returns the content of the entry at the specified `innerPath` within this FtlDat instance, as a string. This may or may not work if the entry's content was originally added as a [byte array](#byte-array).
+Returns the content of the entry at the specified `innerPath` within this FtlDat instance, as a string. This may or may not work if the entry's content was originally added as a [byte array](//github.com/itb-community/ITB-ModLoader/wiki/IO#lexicon).
 
 Example:
 ```lua
@@ -208,7 +206,7 @@ Signature: `table entry_content_string(innerPath)`
 |---------------|------|-------------|
 | `innerPath` | string | Path to the file within the `.dat` archive |
 
-Returns the content of the entry at the specified `innerPath` within this FtlDat instance, as a [byte array](#byte-array). This may or may not work if the entry's content was originally added as a string.
+Returns the content of the entry at the specified `innerPath` within this FtlDat instance, as a [byte array](//github.com/itb-community/ITB-ModLoader/wiki/IO#lexicon). This may or may not work if the entry's content was originally added as a string.
 
 Example:
 ```lua
@@ -262,9 +260,3 @@ Signature: `void destroy()`
 Sets the internal userdata reference to `nil` and invokes `collectgarbage()`, so that Lua immediately frees up all memory taken up by this FtlDat instance. Once this function is called, this FtlDat instance is no longer usable.
 
 &nbsp;
-
-# Lexicon
-
-## byte array
-
-A byte array is a table of `u8` (0-255, inclusive) integer numbers, eg. `{ 35, 87, 123 }`.
