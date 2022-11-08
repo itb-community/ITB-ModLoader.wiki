@@ -186,7 +186,7 @@ LOG(file:read_to_string()) -- prints contents of the file
 
 Signature: `table read_to_byte_array()`
 
-Returns contents of the File as a [byte array](//github.com/itb-community/ITB-ModLoader/wiki/FtlDat#byte-array)
+Returns contents of the File as a [byte array](//github.com/itb-community/ITB-ModLoader/wiki/IO#byte-array)
 
 Example:
 ```lua
@@ -219,9 +219,9 @@ file:write_string("some text that will end up inside the file")
 Signature: `void write_byte_array(content)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
-| `content` | table | [Byte array](//github.com/itb-community/ITB-ModLoader/wiki/FtlDat#byte-array) table that will replace the file's content|
+| `content` | table | [Byte array](//github.com/itb-community/ITB-ModLoader/wiki/IO#byte-array) table that will replace the file's content|
 
-Replaces the file's content with the specified [byte array](//github.com/itb-community/ITB-ModLoader/wiki/FtlDat#byte-array) content.
+Replaces the file's content with the specified [byte array](//github.com/itb-community/ITB-ModLoader/wiki/IO#byte-array) content.
 
 Example:
 ```lua
