@@ -3,6 +3,7 @@
 * Modding in Into the Breach
   * [[Installing Mods|Installing-Mods]]
   * [[Creating Mods|Creating-Mods]]
+  * [[Modding Wishlist|Modding-Wishlist]]
 * [[Vanilla API|Vanilla-API]]
     * [[Board|[Vanilla] Board]]
     * [[Pawn|[Vanilla] Pawn]]
