@@ -1,5 +1,27 @@
 # Table of Contents
 
+* [Animation Helpers](#asset-helpers)
+  * [modApi:createAnimations](#modapicreateAnimations)
+  * [modApi:createMechAnimations](#modapicreateMechAnimations)
+  * [modApi:createVekAnimations](#modapicreateVekAnimations)
+* [Asset Helpers](#asset-helpers)
+  * [modApi:appendAssets](#modapiappendAssets)
+  * [modApi:appendBotAssets](#modapiappendBotAssets)
+  * [modApi:appendBotUnitAssets](#modapiappendBotUnitAssets)
+  * [modApi:appendCeoPortraitAssets](#modapiappendCeoPortraitAssets)
+  * [modApi:appendCombatAssets](#modapiappendCombatAssets)
+  * [modApi:appendCombatIconAssets](#modapiappendCombatIconAssets)
+  * [modApi:appendEffectAssets](#modapiappendEffectAssets)
+  * [modApi:appendEnemyPortraitAssets](#modapiappendEnemyPortraitAssets)
+  * [modApi:appendEnemyUnitAssets](#modapiappendEnemyUnitAssets)
+  * [modApi:appendMechAssets](#modapiappendMechAssets)
+  * [modApi:appendMissionUnitAssets](#modapiappendMissionUnitAssets)
+  * [modApi:appendNpcPortraitAssets](#modapiappendNpcPortraitAssets)
+  * [modApi:appendPassiveWeaponAssets](#modapiappendPassiveWeaponAssets)
+  * [modApi:appendPilotPortraitAssets](#modapiappendPilotPortraitAssets)
+  * [modApi:appendPlayerUnitAssets](#modapiappendPlayerUnitAssets)
+  * [modApi:appendVekAssets](#modapiappendVekAssets)
+  * [modApi:appendWeaponAssets](#modapiappendWeaponAssets)
 * [Assets](#assets)
   * [modApi:appendAsset](#modapiappendasset)
   * [modApi:copyAsset](#modapicopyasset)
@@ -57,7 +79,410 @@
   * [modApi:isPawnFocused](#modapiispawnfocused)
   * [modApi:isAnyPawnFocused](#modapiisanypawnfocused)
 
+
 &nbsp;
+
+# Animation Helpers
+
+Helper functions to create animations in bulk.
+
+&nbsp;
+
+## `modApi:createAnimations`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `animDefs` | table | Definitions of the animations being created |
+
+The `animDefs` object, passed as first argument, is a list of table objects we will refer to as `animDef` objects. All `animDef` objects in the `animDefs` object must have a named table key. This key will become the name of the animation.
+
+The `animDef` objects must have the following fields:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `Image` | string | Path to the image file, with `"img/"` omitted |
+
+&nbsp;
+
+The `animDef` objects may have the following additional fields:
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Base` | string | "Animation" | Alternate base animation |
+| `PosX` | number | 0 | X Offset from the top corner of a tile |
+| `PosY` | number | 0 | Y Offset from the top corner of a tile |
+| `NumFrames` | number | 1 | Number of frames to divide the image into in horizontal direction |
+| `Height` | number | nil | Number of color variations to divide the image into |
+| `Loop` | boolean | false | Whether the animation loops |
+| `Time` | number | 1.0 | Time in seconds to display each frame |
+| `Layer` | number | LAYER_SKY | Defined animation layer - LAYER_BACK, LAYER_FRONT, LAYER_SKY or LAYER_FLOOR |
+| `Sound` | string | "" | Path to sound played when creating the animation |
+| `Frames` | number table | nil | Table of frame to display in order |
+| `Lengths` | number table | nil | Table of duration to display each frame |
+| `CenterX` | number | nil | Alternate way to set PosX. Which pixel x should align to the center of a tile |
+| `CenterY` | number | nil | Alternate way to set PosY. Which pixel y should align to the center of a tile |
+
+&nbsp;
+
+Adds animations for all defined `animDef` objects.
+
+Example:
+```lua
+modApi:createAnimations{
+	example_deployment_arrow = {
+		Image = "combat/deployment_arrow.png",
+	},
+	example_deployment_swap = {
+		Image = "combat/deployment_swap.png",
+	},
+}
+```
+
+&nbsp;
+
+## `modApi:createMechAnimations`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `animDefs` | table | Definitions of the animations being created |
+
+The `animDefs` object, passed as first argument, is a list of table objects we will refer to as `animDef` objects. All `animDef` objects in the `animDefs` object must have a named table `key`. This `key` will become the name of the animation.
+
+Adds mech animations for all defined `animDef` objects.
+
+Internally creates animations like [modApi:createAnimations](#modApicreateAnimations) with a few exceptions:
+
+- If `Base` is not defined in an animation, the base `MechUnit` will be used, which is the default animation base for mech units
+- If `Image` is not defined in an animation, `Image` will be set to `"units/player/"..key..".png"`
+
+&nbsp;
+
+Example:
+```lua
+modApi:createVekAnimations{
+	example_enemy = {
+		-- Image will automatically be set to "units/aliens/example_enemy.png"
+		PosX = 0,
+		PosY = 0,
+	},
+	example_enemya = {
+		-- Image will automatically be set to "units/player/example_enemya.png"
+		PosX = 0,
+		PosY = 0,
+	},
+}
+```
+
+&nbsp;
+
+## `modApi:createVekAnimations`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `animDefs` | table | Definitions of the animations being created |
+
+The `animDefs` object, passed as first argument, is a list of table objects we will refer to as `animDef` objects. All `animDef` objects in the `animDefs` object must have a named table `key`. This `key` will become the name of the animation.
+
+Adds vek animations for all defined `animDef` objects.
+
+Internally creates animations like [modApi:createAnimations](#modApicreateAnimations) with a few exceptions:
+
+- If `Base` is not defined in an animation, the base `EnemyUnit` will be used, which is the default animation base for enemy units
+- If `Image` is not defined in an animation, `Image` will be set to `"units/aliens/"..key..".png"`
+
+&nbsp;
+
+Example:
+```lua
+modApi:createMechAnimations{
+	example_mech = {
+		-- Image will automatically be set to "units/player/example_mech.png"
+		PosX = 0,
+		PosY = 0,
+	},
+	example_mecha = {
+		-- Image will automatically be set to "units/player/example_mecha.png"
+		PosX = 0,
+		PosY = 0,
+	},
+}
+```
+
+&nbsp;
+
+# Asset Helpers
+
+Helper functions to append assets in bulk to `resource.dat`.
+
+&nbsp;
+
+## `modApi:appendAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `appendPath` | string | Path inside resource.dat where your assets should be placed |
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file when appended |
+
+Appends all image files in the directory specified by `path_relativeToMod`. The `path_relativeToMod` is relative to the mod folder of the mod calling this function.
+
+The images will be placed inside `resource.dat` at the location specified by `appendPath`, in order for the game to be able to access the images.
+
+An optional argument `prefix` can be specified to prefix all files added with this string, in order to make them more unique, avoiding collisions with other mods.
+
+Example:
+```lua
+modApi:appendAssets("img/units/player/", "img/units/player/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendBotAssets`
+Alias of [modApi:appendBotUnitAssets](#modApiappendBotUnitAssets)
+
+&nbsp;
+
+## `modApi:appendBotUnitAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/units/snowbots/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for bot unit images, which is `"img/units/snowbots/"`
+
+Example:
+```lua
+modApi:appendBotUnitAssets("img/units/snowbots/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendCeoPortraitAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/portraits/ceo/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for ceo portrait images, which is `"img/portraits/ceo/"`
+
+Example:
+```lua
+modApi:appendCeoPortraitAssets("img/portraits/ceo/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendCombatAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/combat/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for combat images, which is `"img/combat/"`
+
+Example:
+```lua
+modApi:appendCombatAssets("img/combat/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendCombatIconAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/combat/icons/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for combat images, which is `"img/combat/icons/"`
+
+Example:
+```lua
+modApi:appendCombatIconAssets("img/combat/icons/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendEffectAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/effects/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for effect images, which is `"img/effects/"`
+
+Example:
+```lua
+modApi:appendEffectAssets("img/effects/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendEnemyPortraitAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/portraits/enemy/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for effect images, which is `"img/portraits/enemy/"`
+
+Example:
+```lua
+modApi:appendEnemyPortraitAssets("img/portraits/enemy/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendEnemyUnitAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/units/aliens/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for effect images, which is `"img/units/aliens/"`
+
+Example:
+```lua
+modApi:appendEnemyUnitAssets("img/units/aliens/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendMechAssets`
+Alias of [modApi:appendPlayerUnitAssets](modapiappendplayerunitassets)
+
+&nbsp;
+
+## `modApi:appendMissionUnitAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/units/mission/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for effect images, which is `"img/units/mission/"`
+
+Example:
+```lua
+modApi:appendMissionUnitAssets("img/units/mission/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendNpcPortraitAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/portraits/npcs/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for effect images, which is `"img/portraits/npcs/"`
+
+Example:
+```lua
+modApi:appendNpcPortraitAssets("img/portraits/npcs/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendPassiveWeaponAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/weapons/passives/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for effect images, which is `"img/weapons/passives/"`
+
+Example:
+```lua
+modApi:appendPassiveWeaponAssets("img/weapons/passives/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendPilotPortraitAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/portraits/pilots/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for effect images, which is `"img/portraits/pilots/"`
+
+Example:
+```lua
+modApi:appendPilotPortraitAssets("img/portraits/pilots/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendPlayerUnitAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/units/player/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for effect images, which is `"img/units/player/"`
+
+Example:
+```lua
+modApi:appendPlayerUnitAssets("img/units/player/", "example_")
+```
+
+&nbsp;
+
+## `modApi:appendVekAssets`
+Alias of [modApi:appendEnemyUnitAssets](modapiappendenemyunitassets)
+
+&nbsp;
+
+## `modApi:appendWeaponAssets`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `path_relativeToMod` | string | Path relative to the mod's resource path |
+| `prefix` | string | A prefix to add to each image file appended from the mod |
+
+Calls [modApi:appendAssets](#modApi:appendAssets)(`"img/weapons/", path_relativeToMod, prefix`)
+
+Places all images in the correct place for effect images, which is `"img/weapons/"`
+
+Example:
+```lua
+modApi:appendWeaponAssets("img/weapons/", "example_")
+```
 
 # Assets
 
