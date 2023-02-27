@@ -1,4 +1,4 @@
-This page documents features that are not accessible to modders as of Into the Breach version 1.2.86. They are documented here in the hopes that Subset Games might be able to make some of these features accessible to modders in future patches.
+This page documents features that are not accessible to modders as of Into the Breach version 1.2.88. They are documented here in the hopes that Subset Games might be able to make some of these features accessible to modders in future patches.
 
 ## General
 
@@ -45,6 +45,7 @@ This page documents features that are not accessible to modders as of Into the B
 * Access to passives and pilot level up bonuses
 * Allow an island tileset to control the "waterfall" animation from when water is next to a hole
 * Allow an island tileset to control the "falling tile" animation instead of using archive always
+* Allow custom mission rewards, including custom icons
 * Island functions
     * set how many missions you must do to trigger the boss mission
     * set available missions on an island, and the connection between them
