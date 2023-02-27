@@ -2,9 +2,7 @@ This page documents features that are not accessible to modders as of Into the B
 
 ## General
 
-* Add an empty `modloader.lua` script to the end of the scripts loaded in `scripts.lua`, that way we can override an empty file instead of having to modify the large `scripts.lua` file.
 * Hopefully trivial: Make palettes at indexes beyond 14 always unlocked instead of always locked
-* Ability to set boosted status on a unit, e.g. `Pawn:SetBoosted()`. Would be great if that included skill effect `iBoosted`, but a simple `Pawn:SetBoosted(bool)` would be sufficient. Boost can still clear after attacking, and would not expect this function to override pilot/psion abilities unless its easier to do so.
 
 ## Helpers
 
@@ -37,12 +35,10 @@ This page documents features that are not accessible to modders as of Into the B
 
 ## Less hardcoding
 
-* Allow new pilots to be added to the FTL pilots list for strange pods
 * Allow any number of mechs in the custom mech selection like the palette selection
     * If that is difficult to do, just having space for three rows of mechs (or any number of rows) in the custom squad selector would be nice
 * Allow any number of squads/squad pages
 * Allow any number of pilots in the hangar
-* Allow a pilot to specify which skills are incompatible (like how Mafan cannot get +2 health)
 * Ability to add dummy status effects (icon, name, description)
 * Ability to add elements to specific points in the turn order (like fire and electric smoke), including the turn order UI pane
 * Ability to change mechs in squad during a run
