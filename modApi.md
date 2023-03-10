@@ -853,14 +853,16 @@ Returns true if the weapon is available in the weapon deck in the default (vanil
 | `id` | string | ID of the pilot to add, should be the name of a global variable containing a pilot. |
 | `pod` | boolean/string | Sets whether this pilot is available in time pods and as perfect island rewards. |
 | `recruit` | boolean | Sets whether this pilot is available as one of the two starting recruits. |
+| `ftl` | boolean | Sets whether this pilot is available in secret FTL time pods. |
 
-Adds a pilot to be available in time pods, perfect island rewards, and as a starting recruit. By default, all pilots in `Pilot_Recruits` are automatically added to the recruit deck, and all pilots in `PilotLstExtended` (from `CreatePilot`) are automatically added to the time pod deck if their rarity is nonzero.
+Adds a pilot to be available in time pods, perfect island rewards, FTL time pods, and as a starting recruit. By default, all pilots in `Pilot_Recruits` are automatically added to the recruit deck, and all pilots in `PilotListExtended` (from `CreatePilot`) are automatically added to the time pod deck if their rarity is nonzero. By default, pilots are not added to the FTL time pod deck.
 
-`pod` can be set to `true`, `false`, `"normal"`, or `"advanced"`. `true` makes it available in both normal and advanced edition pilot decks. `false` makes it available in neither. `"normal"` and `"advanced"` make it available in only the respective deck. This feature is not available for recruits.
+`pod` can be set to `true`, `false`, `"normal"`, or `"advanced"`. `true` makes it available in both normal and advanced edition pilot decks. `false` makes it available in neither. `"normal"` and `"advanced"` make it available in only the respective deck. This feature is not available for recruits or FTL pilots.
 
 Example:
 ```lua
-modApi:addPilotDrop{id = "MyWeapon", pod = "advanced" }
+modApi:addPilotDrop{id = "Pilot_ID", pod = "advanced" }
+modApi:addPilotDrop{id = "FTL_ID", pod = false, ftl = true }
 ```
 &nbsp;
 
