@@ -47,6 +47,8 @@ This page documents features that are not accessible to modders as of Into the B
 * Allow an island tileset to control the "falling tile" animation instead of using archive always
 * Allow custom mission rewards, including custom icons
 * Allow bump damage to be manipulated (increased, decreased) or at least allow single instances of bump damage to be dealt (and shown in hover preview)
+* Allow the mouseover movement preview to be changed (to align with custom move skills)
+* Allow more access to how water behaves, so that some skills can be used while submerged
 * Island functions
     * set how many missions you must do to trigger the boss mission
     * set available missions on an island, and the connection between them
