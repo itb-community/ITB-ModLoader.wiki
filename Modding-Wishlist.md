@@ -2,7 +2,7 @@ This page documents features that are not accessible to modders as of Into the B
 
 ## General
 
-* Hopefully trivial: Make palettes at indexes beyond 14 always unlocked instead of always locked
+* Hopefully trivial: Make palettes at indexes beyond 14 always unlocked instead of always locked. Will make it easier to add custom modded palettes.
 
 ## Helpers
 
@@ -32,6 +32,10 @@ This page documents features that are not accessible to modders as of Into the B
 * Store userdata object?
 * Island userdata object?
 * Pilot skills userdata object?
+
+* A way to mark a `SpaceDamage` in a skill effect as preview only, similarly to how `bHide` makes it not show in preview.
+    * This would mainly be for rendering approximations of effects that happen in scripts, or occasionally corrections when we do weird stuff in weapons.
+    * We can workaround this using `Board:MarkSpaceDamage`, but it is more effort to rig the system up and it sometimes leads to odd preview issues.
 
 ## Less hardcoding
 
