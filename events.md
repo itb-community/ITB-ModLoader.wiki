@@ -88,6 +88,11 @@
 		* [onKeyPressed](#onKeyPressed)
 		* [onKeyReleasing](#onKeyReleasing)
 		* [onKeyReleased](#onKeyReleased)
+	* Events related to mod loader initialization:
+		* [onTestsuitesCreated](#onTestsuitesCreated)
+		* [onBoardClassInitialized](#onBoardClassInitialized)
+		* [onPawnClassInitialized](#onPawnClassInitialized)
+		* [onGameClassInitialized](#onGameClassInitialized)
 
 &nbsp;
 
@@ -1628,4 +1633,101 @@ local handler = function(scancode)
 end
 
 modApi.events.onKeyReleased:subscribe(handler)
+```
+
+&nbsp;
+
+## `onTestsuitesCreated`
+
+Fired after a the mod loader's test suites has been created. Can be used as an entry point for adding more test suites to the global table `Testsuites`. See `/mod_loader/tests/main.lua` and the respective files loaded in that file for how to structure tests.
+
+Example:
+```lua
+local handler = function()
+	LOG("Adding my custom tests")
+	-- Testsuites.myCustomTests = require("some_file_with_tests")
+end
+
+modApi.events.onTestsuitesCreated:subscribe(handler)
+```
+
+&nbsp;
+
+## `onBoardClassInitialized`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `boardClass` | userdata | The board class |
+| `boardInstance` | userdata | An instance of the board class |
+
+Fired after a the `Board` class has been initialized. Can be used as an entry point for adding or changing functions in `Board`. Functions must be added to the class object, while the instance object can be used to reference existing functions.
+
+Example:
+```lua
+local handler = function(boardClass, boardInstance)
+	boardClass.GetPawnVanilla = boardInstance.GetPawn
+	boardClass.GetPawn = function(self, arg1)
+		Assert.Equals("userdata", type(self), "Argument #0")
+
+		LOG("Calling Board:GetPawn(", arg1, ")")
+
+		return self:GetPawnVanilla(arg1)
+	end
+end
+
+modApi.events.onBoardClassInitialized:subscribe(handler)
+```
+
+&nbsp;
+
+## `onPawnClassInitialized`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawnClass` | userdata | The pawn class |
+| `pawnInstance` | userdata | An instance of the pawn class |
+
+Fired after a the `Pawn` class has been initialized. Can be used as an entry point for adding or changing functions in `Pawn`. Functions must be added to the class object, while the instance object can be used to reference existing functions.
+
+Example:
+```lua
+local handler = function(pawnClass, pawnInstance)
+	pawnClass.GetIdVanilla = pawnInstance.GetId
+	pawnClass.GetId = function(self)
+		Assert.Equals("userdata", type(self), "Argument #0")
+
+		LOG("Calling Pawn:GetId()")
+
+		return self:GetIdVanilla()
+	end
+end
+
+modApi.events.onPawnClassInitialized:subscribe(handler)
+```
+
+&nbsp;
+
+## `onGameClassInitialized`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `gameClass` | userdata | The game class |
+| `gameInstance` | userdata | An instance of the game class |
+
+Fired after a the `Game` class has been initialized. Can be used as an entry point for adding or changing functions in `Game`. Functions must be added to the class object, while the instance object can be used to reference existing functions.
+
+Example:
+```lua
+local handler = function(gameClass, gameInstance)
+	gameClass.GetPowerVanilla = gameInstance.GetPower
+	gameClass.GetPower = function(self)
+		Assert.Equals("userdata", type(self), "Argument #0")
+
+		LOG("Calling Pawn:GetPower()")
+
+		return self:GetPowerVanilla()
+	end
+end
+
+modApi.events.onGameClassInitialized:subscribe(handler)
 ```
