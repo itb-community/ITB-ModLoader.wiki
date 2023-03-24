@@ -36,6 +36,8 @@ This page documents features that are not accessible to modders as of Into the B
 * Island userdata object?
 * Pilot skills userdata object?
 
+* bHide doesn't currently hide leaps in `SkillEffect`s, it would be great if this hid the leap `ret.effect:back().bHide = true` if a leap was previously added
+
 ## Less hardcoding
 
 * Allow any number of mechs in the custom mech selection like the palette selection
