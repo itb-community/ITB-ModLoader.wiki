@@ -89,6 +89,10 @@ local file = File("error.txt")
 LOG(file:path()) -- prints "<ITB_ROOT_PATH>/error.txt"
 LOG(file:relative_path()) -- prints "error.txt"
 
+local file = File("scripts/scripts.lua")
+LOG(file:path()) -- prints "<ITB_ROOT_PATH>/scripts/scripts.lua"
+LOG(file:relative_path()) -- prints "scripts/scripts.lua"
+
 local file = Directory.savedata():file("settings.lua")
 LOG(file:path()) -- prints "<ITB_SAVEDATA_PATH>/settings.lua"
 LOG(file:relative_path()) -- prints "settings.lua"
@@ -133,7 +137,7 @@ Returns part of this File's name after the last dot, ie. its extension.
 Example:
 ```lua
 local file = File("some/other.file.txt")
-LOG(file:name_without_extension()) -- prints "txt"
+LOG(file:extension()) -- prints "txt"
 ```
 
 &nbsp;
