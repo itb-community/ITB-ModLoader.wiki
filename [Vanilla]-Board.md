@@ -677,12 +677,14 @@ Returns `true` if the specified `spaceDamage` would kill the specified `pawn` if
 &nbsp;
 
 ## IsEdge
-- `bool` &nbsp; `Board:IsEdge(Point)`
+- `bool` &nbsp; `Board:IsEdge(tile)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tile` | Point | The location of the board tile we want to check |
 
 &nbsp;
-_Missing description_
+Checks whether a given tile is on the edge of the board(x = 1 or x = 8 or y = 1 or y = 8). Used for vanilla position score: Veks on the edge are hard to push, so they are discouraged from moving to an edge.
 
 &nbsp;
 
