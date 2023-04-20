@@ -1187,12 +1187,14 @@ _Missing description_
 &nbsp;
 
 ## StartShake
-- `void` &nbsp; `Board:StartShake(float)`
+- `void` &nbsp; `Board:StartShake(duration)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `duration` | float | The duration, in seconds, for which to shake the board|
 
 &nbsp;
-_Missing description_
+Visually shakes the board for a given duration.
 
 &nbsp;
 
