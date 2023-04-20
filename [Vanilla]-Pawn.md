@@ -124,12 +124,19 @@ Signature: `void Fall(int)`
 
 Acts differently depending on the value it is called with.
 -1 and below makes the pawn visually fall down for about one tile worth of height, then reappear where it was.
+
 0 makes the pawn fall from the sky, like a mech's spawning animation, except it starts about one tile above the pawn and not at the top of the screen.
+
 1 is like -1 except the pawn rises from below instead of falling. It looks jarring because the pawn is displayed on top of the tiles regardless.
+
 2 makes the pawn fall as though its tile were a chasm, killing it.
+
 3 makes the pawn ascend to the top of the screen, killing it.
+
 4 is like 2 except the animation seems faster.
+
 5 does nothing.
+
 6 and above act like -1 and below.
 
 To test:
