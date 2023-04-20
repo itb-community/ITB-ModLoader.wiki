@@ -120,9 +120,25 @@ Clears (cancels) all attacks this Pawn has queued, as if it were affected by smo
 
 ## `Fall`
 
-Signature: `void Fall()`
+Signature: `void Fall(int)`
 
-For player's mechs has no effect -- only plays a whooshing sound as if the Pawn were falling, but has no other noticeable effect. For enemy pawns, makes them fall down as if they were thrown into a chasm, even if the tile they're standing on is solid ground.
+Acts differently depending on the value it is called with.
+-1 and below makes the pawn visually fall down for about one tile worth of height, then reappear where it was.
+0 makes the pawn fall from the sky, like a mech's spawning animation, except it starts about one tile above the pawn and not at the top of the screen.
+1 is like -1 except the pawn rises from below instead of falling. It looks jarring because the pawn is displayed on top of the tiles regardless.
+2 makes the pawn fall as though its tile were a chasm, killing it.
+3 makes the pawn ascend to the top of the screen, killing it.
+4 is like 2 except the animation seems faster.
+5 does nothing.
+6 and above act like -1 and below.
+
+To test:
+- sounds? I tested this on mute.
+- does it work on Vek? I tested this on mechs because it was easier to find them with the console.
+- does 5 really do nothing?
+- test on flying mechs and flying Vek as well
+
+
 
 &nbsp;
 
