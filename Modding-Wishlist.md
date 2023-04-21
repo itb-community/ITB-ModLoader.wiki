@@ -38,6 +38,8 @@ This page documents features that are not accessible to modders as of Into the B
 
 * bHide doesn't currently hide leaps in `SkillEffect`s, it would be great if this hid the leap `ret.effect:back().bHide = true` if a leap was previously added
 
+* Have spawn blocks return their spaces in some form when they are blocked, for the purposes of spawn manipulation.
+
 ## Less hardcoding
 
 * Allow any number of mechs in the custom mech selection like the palette selection
@@ -47,11 +49,12 @@ This page documents features that are not accessible to modders as of Into the B
 * Ability to add dummy status effects (icon, name, description)
 * Ability to add elements to specific points in the turn order (like fire and electric smoke), including the turn order UI pane
 * Ability to change mechs in squad during a run
-* Access to passives and pilot level up bonuses
+* Access to passives, unique pilot skills, and pilot level up bonuses
 * Allow an island tileset to control the "waterfall" animation from when water is next to a hole
 * Allow an island tileset to control the "falling tile" animation instead of using archive always
 * Allow custom mission rewards, including custom icons
 * Allow bump damage to be manipulated (increased, decreased) or at least allow single instances of bump damage to be dealt (and shown in hover preview)
+** Allow this for further instances of similar damage types, such as Fire, Electric, Explosive Decay, and Gana Deployment damage.
 * Allow the mouseover movement preview to be changed (to align with custom move skills)
 * Allow more access to how water behaves, so that some skills can be used while submerged
 * Allow custom terrain tiles (such as specifying the tile graphic, image marks (animated or static) in response to damage, and response scripting)
