@@ -58,6 +58,7 @@ This page documents features that are not accessible to modders as of Into the B
 * Allow the mouseover movement preview to be changed (to align with custom move skills)
 * Allow more access to how water behaves, so that some skills can be used while submerged
 * Allow custom terrain tiles (such as specifying the tile graphic, image marks (animated or static) in response to damage, and response scripting)
+* Expose enemy move skills so they can be overridden and customized
 * Island functions
     * set how many missions you must do to trigger the boss mission
     * set available missions on an island, and the connection between them
