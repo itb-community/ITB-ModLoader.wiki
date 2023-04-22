@@ -93,6 +93,9 @@
 		* [onBoardClassInitialized](#onBoardClassInitialized)
 		* [onPawnClassInitialized](#onPawnClassInitialized)
 		* [onGameClassInitialized](#onGameClassInitialized)
+	* Events related to board:
+		* [onBoardAddEffect](#onBoardAddEffect)
+		* [onBoardDamageSpace](#onBoardDamageSpace)
 
 &nbsp;
 
@@ -1731,3 +1734,46 @@ end
 
 modApi.events.onGameClassInitialized:subscribe(handler)
 ```
+
+&nbsp;
+
+# Events related to board
+
+## `onBoardAddEffect`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `effect` | userdata | SkillEffect or SpaceDamage |
+
+Fired just before Board:AddEffect(effect) is called, allowing the SkillEffect object to be manipulated first. The vanilla function can be called either as `Board:AddEffect(SkillEffect)` or `Board:AddEffect(SpaceDamage)`, but the event always passes a SkillEffect object. In the case of a SpaceDamage argument, a SkillEffect is created and the SpaceDamage object is added with `SkillEffect:AddDamage(SpaceDamage)`.
+
+Example:
+```lua
+local handler = function(effect)
+	LOG("Board:AddEffect() was used")
+end
+
+modApi.events.onBoardAddEffect:subscribe(handler)
+```
+
+&nbsp;
+
+## `onBoardDamageSpace`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `spaceDamage` | userdata | SpaceDamage or Point |
+| `damage` | number| Damage amount (used if argument 1 is a Point) |
+
+Fired just before Board:DamageSpace(spaceDamage) is called, allowing the SpaceDamage object to be manipulated first. The vanilla function can be called either as `Board:DamageSpace(SpaceDamage)` or `Board:DamageSpace(Point, Int)`, but the event always passes a SpaceDamage object. In the case of point and damage arguments, `spaceDamage.loc = Point` and `spaceDamage.iDamage = damage`.
+
+Example:
+```lua
+local handler = function(spaceDamage)
+	LOG("Board:DamageSpace() was used")
+end
+
+modApi.events.onBoardDamageSpace:subscribe(handler)
+```
+
+&nbsp;
