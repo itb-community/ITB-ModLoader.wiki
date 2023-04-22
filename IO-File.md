@@ -206,7 +206,7 @@ LOG(save_table(byte_array)) -- prints contents of the file as a byte array
 Signature: `void write_string(content)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
-| `content` | string | String that will replace the file's content|
+| `content` | string | String that will replace the file's content |
 
 Replaces the file's content with the specified string content.
 
@@ -240,7 +240,7 @@ file:write_byte_array({ 127, 13, 6 })
 Signature: `void append(content)`
 | Argument name | Type | Description |
 |---------------|------|-------------|
-| `content` | string | String that will replace the file's content|
+| `content` | string | String content |
 
 Appends the specified string content at the end of the file.
 
