@@ -117,12 +117,15 @@ This page describes the vanilla functions of `Board`.
 &nbsp;
 
 ## AddAlert
-- `void` &nbsp; `Board:AddAlert(Point, string)`
+- `void` &nbsp; `Board:AddAlert(tile, alert)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tile` | Point | The location of the board tile we want to add the alert on |
+| `alert` | string | The text to display |
 
 &nbsp;
-_Missing description_
+Displays text at the chosen tile.
 
 &nbsp;
 
@@ -213,13 +216,15 @@ _Missing description_
 &nbsp;
 
 ## Bounce
-- `int` &nbsp; `Board:Bounce(Point, int)`
+- `int` &nbsp; `Board:Bounce(tile, height)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tile` | Point | The location of the board tile we want to bounce |
+| `height` | int | The amount of bounciness |
 
 &nbsp;
-_Missing description_
-
+Visually moves a tile up or down, then returns it to its original position. Positive values move it down, negative values move it up. A value of 0 makes the tile invisible until the board graphics are updated (unsure this is the correct term, it reappears on turn reset), even if damaged.
 &nbsp;
 
 ## ClearBlockSpawns
