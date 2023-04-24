@@ -130,12 +130,24 @@ Displays text at the chosen tile.
 &nbsp;
 
 ## AddAnimation
-- `void` &nbsp; `Board:AddAnimation(Point, string, int)`
+- `void` &nbsp; `Board:AddAnimation(location, animationId, delayIndex)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `location` | Point | The board tile we want to add the animation to |
+| `animationId` | string | The id of the animation we want to add |
+| `delayIndex` | number | An index specifying the direction of the animation, and whether it makes the board busy |
 
 &nbsp;
-_Missing description_
+Adds an animation to the board at the specified location. The animation id is the name of the animation in the table `ANIMS`, which holds all animations.
+
+Delay index:
+| Index | Global name | Direction | Busy Board |
+|-------|-------------|-----------|-------------|
+| 1 | ANIM_NO_DELAY | forward | no |
+| 2 | ANIM_DELAY | forward | yes |
+| 4 | ANIM_REVERSE | reverse | no |
+| 6 | - | reverse | yes |
 
 &nbsp;
 
@@ -153,65 +165,96 @@ _Missing description_
 - `void` &nbsp; `Board:AddEffect(SpaceDamage)`
 - `void` &nbsp; `Board:AddEffect(SkillEffect)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `spaceDamage` | SpaceDamage | The SpaceDamage object we want to apply to the board |
+| `skillEffect` | SkillEffect | The SkillEffect object we want to apply to the board |
 
 &nbsp;
-_Missing description_
+Applies a SkillEffect object to the board, which is essentially a list of SpaceDamage objects carried out in sequence; or applies a single SpaceDamage object to the board.
 
 &nbsp;
 
 ## AddPawn
-- `Point` &nbsp; `Board:AddPawn(string, string)`
-- `Point` &nbsp; `Board:AddPawn(string, Point)`
-- `Point` &nbsp; `Board:AddPawn(string)`
-- `Point` &nbsp; `Board:AddPawn(Pawn, string)`
-- `Point` &nbsp; `Board:AddPawn(Pawn)`
-- `Point` &nbsp; `Board:AddPawn(Pawn, Point)`
+- `Point` &nbsp; `Board:AddPawn(pawnType, zone)`
+- `Point` &nbsp; `Board:AddPawn(pawnType, location)`
+- `Point` &nbsp; `Board:AddPawn(pawnType)`
+- `Point` &nbsp; `Board:AddPawn(pawn, zone)`
+- `Point` &nbsp; `Board:AddPawn(pawn, location)`
+- `Point` &nbsp; `Board:AddPawn(pawn)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `pawnType` | string | The name of the pawn we want to add |
+| `pawn` | BoardPawn | The BoardPawn object we want to add to the board |
+| `location` | Point | The zone we want to add the pawn to |
+| `zone` | string | The zone we want to add the pawn to |
 
 &nbsp;
-_Missing description_
+Adds a unit to the board, with several possible signatures. The first argument specified what to place. The second argument, if any, specified where to place it.
+- If a `pawnType` is specified, a unit with this type will be created and placed according to the second argument
+- If a `pawn` object is specified, this unit will be placed according the second argument
+- If a `location` is given, the unit will be placed there
+- If a `zone` is given, the unit will be placed on one of the remaining available tiles in that zone. Otherwise it will not be placed
+- If there is no second argument, the unit will be placed on a random location
 
 &nbsp;
 
 ## AddShield
-- `void` &nbsp; `Board:AddShield(Point)`
+- `void` &nbsp; `Board:AddShield(tile)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tile` | Point | The board tile we want to add the shield to |
 
 &nbsp;
-_Missing description_
+Adds a shield to Mountains, Buildings or the unit occupying the specified tile.
 
 &nbsp;
 
 ## AddTeleport
-- `void` &nbsp; `Board:AddTeleport(Point, Point)`
+- `void` &nbsp; `Board:AddTeleport(tileA, tileB)`
 
-_Missing argument list_
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tileA` | Point | The board tile of the first end of the teleporter |
+| `tileB` | Point | The board tile of the other end of the teleporter |
 
 &nbsp;
-_Missing description_
+Adds two teleporter pads that teleport between each other. The first call to this function creates red teleporter pads. The second, and every subsequent call adds blue teleporter pads. It is possible to remove teleporter pad graphics by changing the terrain; but there are currently no known ways to remove their effect once they have been placed.
 
 &nbsp;
 
 ## AddUniqueBuilding
-- `Point` &nbsp; `Board:AddUniqueBuilding(string)`
+- `Point` &nbsp; `Board:AddUniqueBuilding(buildingType)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `buildingType` | string | The type of the unique building |
 
 &nbsp;
-_Missing description_
+Changes a random building into a unique building of the specified type, and returns the tile that was changed.
 
 &nbsp;
 
 ## BlockSpawn
-- `void` &nbsp; `Board:BlockSpawn(Point, int)`
+- `void` &nbsp; `Board:BlockSpawn(location, blockDurationIndex)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `location` | Point | The location of the board tile we want to block |
+| `blockDurationIndex` | number | An index specifying how long the spawn block will last |
 
 &nbsp;
-_Missing description_
+Block units that have random spawning locations from spawning on the specific tile. Does not block spawning units if their spawn location is specified with tile or zone.
+
+Block duration index:
+| Index | Global name | Duration |
+|-------|-------------|----------|
+| 1 | BLOCK_TEMP | 1 turn |
+| 2 | BLOCK_PERM | Until mission end |
+
 
 &nbsp;
 
@@ -230,20 +273,22 @@ Visually moves a tile up or down, then returns it to its original position. Posi
 ## ClearBlockSpawns
 - `void` &nbsp; `Board:ClearBlockSpawns()`
 
-_Missing argument list_
-
 &nbsp;
-_Missing description_
+Clears blocked spawns set by [BlockSpawn](blockspawn).
 
 &nbsp;
 
 ## ClearSpace
-- `void` &nbsp; `Board:ClearSpace(Point)`
+- `void` &nbsp; `Board:ClearSpace(location)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `location` | Point | The location we want to clear |
 
 &nbsp;
-_Missing description_
+Clears the specified tile on the board for most things. Removing any units on it, and changing it to TERRAIN_ROAD.
+
+**Note:** There are certain features that will not be removed by this function.
 
 &nbsp;
 
@@ -559,16 +604,32 @@ _Missing description_
 &nbsp;
 
 ## GetZone
-- `PointList` &nbsp; `Board:GetZone(string)`
+- `PointList` &nbsp; `Board:GetZone(zone)`
 
-"pylons" : Returns the point list of pylons that get deployed in the final battle.
-
-"deployment" : Returns the point list of valid deployment zones based on the layout of the map. Does not account for Items and A.C.I.D. blocking deployment spaces.
-
-"falling" : Returns the point list of points that collapse when the first phase of the final battle is over. Does not account for Mechs standing outside this region, whose tiles collapse as a special hard-coded case.
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `zone` | string | The name of the zone we want to retrieve the PointList for |
 
 &nbsp;
-_Missing description_
+
+Some maps have special "zones" defined in the map file. These "zones" are a list of `Point`s on the board, and are usually used by the missions to place units, or interact with certain tiles in some way.
+
+Some examples of deployment zones used in vanilla maps. Modded maps could have additional zones defined.
+| Zone | Description |
+|------|-------------|
+| acid | unknown |
+| barrels | Barrel locations |
+| belt | Belt locations |
+| deployment | Custom deployment zone used in some maps. Most maps use the default 3x6 deployment zone minus invalid deployment tiles |
+| disposal | Disposal Unit locations |
+| enemy | Enemy deployment zone |
+| falling | Falling tiles when the first phase of the final battle is over. Does not account for Mechs standing outside this region, whose tiles collapse as a special hard-coded case |
+| filler | Earth Mover locations |
+| lasers | Laser locations |
+| pistons | Piston locations |
+| pylons | Pylon locations in the final battle |
+| return | seems to be used in some unused capture the flag maps |
+| satellite | Satellite Rockets locations |
 
 &nbsp;
 
