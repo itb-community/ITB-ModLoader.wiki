@@ -561,7 +561,11 @@ _Missing description_
 ## GetZone
 - `PointList` &nbsp; `Board:GetZone(string)`
 
-_Missing argument list_
+"pylons" : Returns the point list of pylons that get deployed in the final battle.
+
+"deployment" : Returns the point list of valid deployment zones based on the layout of the map. Does not account for Items and A.C.I.D. blocking deployment spaces.
+
+"falling" : Returns the point list of points that collapse when the first phase of the final battle is over. Does not account for Mechs standing outside this region, whose tiles collapse as a special hard-coded case.
 
 &nbsp;
 _Missing description_
