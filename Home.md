@@ -21,6 +21,7 @@
         * [[File|IO-File]]
     * [[modApi]]
         * [[achievements]]
+        * [[deployment]]
         * [[events]]
         * [[hooks|Mod-Loader-Hooks]]
         * [[toasts]]
