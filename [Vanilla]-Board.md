@@ -1247,12 +1247,15 @@ _Missing description_
 &nbsp;
 
 ## StartPopEvent
-- `void` &nbsp; `Board:StartPopEvent(string)`
+- `void` &nbsp; `Board:StartPopEvent(message)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `message` | string | The message to display |
 
 &nbsp;
-_Missing description_
+Displays a message from a populated building. The possible values for `message` are:
+Opening, Closing, Closing_Dead, Closing_Perfect, Closing_Bad, Threatened, Killed, Shielded, Frozen, Wind_Triggered, Smoked.
 
 &nbsp;
 
