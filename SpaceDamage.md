@@ -1,29 +1,13 @@
 # Table of Contents
 
-* [ListFields](#listfields)
 * [Clone](#clone)
-* [ToTable](#totable)
 * [IsMetadata](#ismetadata)
+* [ListFields](#listfields)
+* [ToTable](#totable)
 
 &nbsp;
 
 # SpaceDamage
-
-&nbsp;
-
-## `ListFields`
-
-Signature: `table ListFields()`
-
-Lists all fields a `SpaceDamage` can hold. Useful for iterating.
-
-Example:
-```lua
-local spaceDamage = SpaceDamage()
-for _, k in ipairs(spaceDamage:ListFields()) do
-    LOG(k)
-end
-```
 
 &nbsp;
 
@@ -45,6 +29,33 @@ Board:DamageSpace(dmg2)
 
 &nbsp;
 
+## `IsMetadata`
+
+Signature: `boolean IsMetadata()`
+
+Returns `true` if this `SpaceDamage` instance is a metadata instance added by the mod loader.  
+Metadata instances hold additional information about the `SpaceDamage` instance that comes after them in the `DamageList`.
+
+For details, see [SkillEffect:GetMetadata](//github.com/kartoFlane/ITB-ModLoader/wiki/SkillEffect#getmetadata)
+
+&nbsp;
+
+## `ListFields`
+
+Signature: `table ListFields()`
+
+Lists all fields a `SpaceDamage` can hold. Useful for iterating.
+
+Example:
+```lua
+local spaceDamage = SpaceDamage()
+for _, k in ipairs(spaceDamage:ListFields()) do
+    LOG(k)
+end
+```
+
+&nbsp;
+
 ## `ToTable`
 
 Signature: `table ToTable()`
@@ -57,15 +68,4 @@ local spaceDamage = SpaceDamage(Point(1, 2), 3)
 local table = spaceDamage:ToTable()
 LOG(table.loc, table.iDamage)
 ```
-
-&nbsp;
-
-## `IsMetadata`
-
-Signature: `boolean IsMetadata()`
-
-Returns `true` if this `SpaceDamage` instance is a metadata instance added by the mod loader.  
-Metadata instances hold additional information about the `SpaceDamage` instance that comes after them in the `DamageList`.
-
-For details, see [SkillEffect:GetMetadata](//github.com/kartoFlane/ITB-ModLoader/wiki/SkillEffect#getmetadata)
 
