@@ -8,6 +8,8 @@
 
 # SpaceDamage
 
+To inspect or manipulate a SpaceDamage instance, you can use [memedit functions](//github.com/itb-community/memedit/wiki/SpaceDamage).
+
 &nbsp;
 
 ## `Clone`
