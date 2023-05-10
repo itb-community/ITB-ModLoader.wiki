@@ -9,6 +9,7 @@ Dealing damage to a Pawn without affecting the tile it is standing on (or *vice 
 # Table of Contents
 
 Functions:
+- ~~IsMovement~~
 - ~~MoveEnd~~
 - ~~MoveStart~~
 
