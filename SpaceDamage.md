@@ -1,7 +1,6 @@
 # Table of Contents
 
 * [Clone](#clone)
-* [IsMetadata](#ismetadata)
 * [ListFields](#listfields)
 * [ToTable](#totable)
 
@@ -26,17 +25,6 @@ Board:DamageSpace(dmg1)
 Board:DamageSpace(dmg2)
 -- 3 damage total to Point(0, 0)
 ```
-
-&nbsp;
-
-## `IsMetadata`
-
-Signature: `boolean IsMetadata()`
-
-Returns `true` if this `SpaceDamage` instance is a metadata instance added by the mod loader.  
-Metadata instances hold additional information about the `SpaceDamage` instance that comes after them in the `DamageList`.
-
-For details, see [SkillEffect:GetMetadata](//github.com/kartoFlane/ITB-ModLoader/wiki/SkillEffect#getmetadata)
 
 &nbsp;
 
