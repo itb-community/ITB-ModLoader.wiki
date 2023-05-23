@@ -49,6 +49,7 @@ This page documents features that are not accessible to modders as of Into the B
 * Ability to add dummy status effects (icon, name, description)
 * Ability to add elements to specific points in the turn order (like fire and electric smoke), including the turn order UI pane
 * Ability to change mechs in squad during a run
+* Allow fully powered weapons to have a different description to their base description
 * Access to passives, unique pilot skills, and pilot level up bonuses
 * Allow an island tileset to control the "waterfall" animation from when water is next to a hole
 * Allow an island tileset to control the "falling tile" animation instead of using archive always
