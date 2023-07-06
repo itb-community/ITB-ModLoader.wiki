@@ -1,5 +1,8 @@
 This page describes the vanilla functions of `Board`.
 
+- For a page about the `Board` class functions added by the mod loader, see [Board](https://github.com/itb-community/ITB-ModLoader/wiki/Board).
+- For a page about the `Board` class functions added by the memedit, see [Board](https://github.com/itb-community/memedit/wiki/Board).
+
 &nbsp;
 
 # Table of Contents
