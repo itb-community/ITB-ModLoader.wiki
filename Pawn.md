@@ -2,7 +2,8 @@
 
 This page describes functions of `Pawn` that have been added or changed as part of modding API.
 
-For a page about the `Pawn` class as defined in vanilla version of the game, see [[[Vanilla] Pawn]]
+- For a page about the `Pawn` class as defined in vanilla version of the game, see [[[Vanilla] Pawn]]
+- For a page about the `Pawn` class functions added by the memedit, see [Pawn](https://github.com/itb-community/memedit/wiki/Pawn).
 
 &nbsp;
 
