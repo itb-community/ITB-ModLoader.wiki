@@ -459,10 +459,7 @@ Returns the string of the item definition that is on the specified `tile`, or a 
 ## GetMechDamage
 - `int` &nbsp; `Board:GetMechDamage()`
 
-_Missing argument list_
-
-&nbsp;
-_Missing description_
+Returns the total amount of damage currently taken by mechs. This is used in the "finish battle with less than 4 Mech Damage" objective.
 
 &nbsp;
 
