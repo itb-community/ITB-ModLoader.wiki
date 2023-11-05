@@ -538,12 +538,16 @@ _Missing description_
 &nbsp;
 
 ## GetReachable
-- `PointList` &nbsp; `Board:GetReachable(Point, int, int)`
+- `PointList` &nbsp; `Board:GetReachable(originTile, distance, pathProfile)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `originTile` | Point | The board tile we want to start from |
+| `distance` | int | The max distance from originTile |
+| `pathProfile` | int | The path profile governing movement |
 
 &nbsp;
-_Missing description_
+Returns the list of all points a pawn with `pathProfile` in `originTile` can move to within a distance of `distance` or less.
 
 &nbsp;
 
