@@ -464,12 +464,17 @@ Returns the total amount of damage currently taken by mechs. This is used in the
 &nbsp;
 
 ## GetPath
-- `PointList` &nbsp; `Board:GetPath(Point, Point, int)`
+- `PointList` &nbsp; `Board:GetPath(start, end, pathProfile)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `start` | Point | The board tile we want to start from |
+| `end` | Point | The board tile we want to end at |
+| `pathProfile` | int | The path profile governing movement |
 
 &nbsp;
-_Missing description_
+Returns a `PointList` consisting of the path a pawn with `pathProfile` would use to move from `start` to `end`.
+For a pawn with 4 movement, it would contain up to 5 points, starting with `start` and ending with `end`.
 
 &nbsp;
 
