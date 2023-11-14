@@ -944,12 +944,15 @@ Returns `true` if the specified `tile` is on the Board; otherwise `false`.
 &nbsp;
 
 ## IsVines
-- `bool` &nbsp; `Board:IsVines(Point)`
+- `bool` &nbsp; `Board:IsVines(tile)`
 
-_Missing argument list_
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tile` | Point | The location of the board tile we want to check |
 
 &nbsp;
-_Missing description_
+Used for a scrapped enemy that spread "vines" on the battlefield. The corresponding SpaceDamage field does nothing when applied; this function likely does nothing.
 
 &nbsp;
 
