@@ -491,12 +491,14 @@ _Missing description_
 &nbsp;
 
 ## GetPawns
-- `IntList` &nbsp; `Board:GetPawns(int)`
+- `IntList` &nbsp; `Board:GetPawns(team)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `team` | int | The team whose pawns you want |
 
 &nbsp;
-_Missing description_
+Returns a list containing the IDs of all pawns on the board in `team`.
 
 &nbsp;
 
