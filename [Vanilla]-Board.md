@@ -497,7 +497,7 @@ _Missing description_
 | `team` | int | The team whose pawns you want |
 
 &nbsp;
-Returns a list containing the IDs of all pawns on the board in `team`.
+Returns a list containing the IDs of all pawns on the board in `team`. You can also use `TEAM_ANY` as the value for `team` to get all pawns.
 
 &nbsp;
 
