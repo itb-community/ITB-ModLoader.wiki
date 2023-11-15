@@ -41,7 +41,6 @@ This page describes the vanilla functions of `Board`.
     * [GetPawn](#GetPawn)
     * [GetPawns](#GetPawns)
     * [GetPawnCount](#GetPawnCount)
-    * [GetPawns](#GetPawns)
     * [GetPawnSpace](#GetPawnSpace)
     * [GetPawnTeam](#GetPawnTeam)
     * [GetRandomBuilding](#GetRandomBuilding)
