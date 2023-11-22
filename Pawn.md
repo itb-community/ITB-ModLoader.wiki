@@ -383,3 +383,5 @@ These functions and fields are relevant to a pawn type class created on initiali
 Field containing a move `Skill` object to use for this pawn. Whenever the pawn moves, this skill will be called instead of the default logic.
 
 The skill can contain a `GetTargetArea` and a `GetSkillEffect` function, which will be called at the relevant times. Note that due to a modding limitation, `GetTargetArea` is not called on hovering over the pawn, but will be properly called once the pawn is selected.
+
+Also note that this does not work for enemy pawns; the MoveSkill field is completely ignored. One possible workaround, depending on your intent, is to use GetWeapon; it returns the index of the weapon the pawn will use (always 1, except for the Bot Leader, who can heal itself). GetWeapon is ran before movement exactly once, so you can use it to trigger effects as long as you make it return 1.
