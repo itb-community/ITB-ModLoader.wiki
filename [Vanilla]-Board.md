@@ -426,12 +426,15 @@ _Missing description_
 &nbsp;
 
 ## GetHealth
-- `int` &nbsp; `Board:GetHealth(Point)`
+- `int` &nbsp; `Board:GetHealth(tile)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tile` | Point | The location of the board tile we want to check |
+
 
 &nbsp;
-_Missing description_
+Returns the health of a board tile; intact mountains return 2, damaged mountains return 1, buildings return however many buildings are still standing on that tile. Returns strange results for ground tiles.
 
 &nbsp;
 
