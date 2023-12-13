@@ -169,7 +169,7 @@ Returned table:
 | piOrigin | Point | Origin of pawn |
 | piTarget | Point | Unknown. More testing needed |
 | piQueuedShot | Point | Target tile of attack |
-| iQueuedSkill | string | id of Skill being queued |
+| iQueuedSkill | int | index of Skill being queued |
 
 &nbsp;
 
