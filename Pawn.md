@@ -31,6 +31,7 @@ This page describes functions of `Pawn` that have been added or changed as part 
   - [IsWeaponEquipped](#IsWeaponEquipped)
   - [IsWeaponPowered](#IsWeaponPowered)
   - [IsQueued](#isqueued)
+  - [MoveToBottom](#movetobottom)
   - [SetFire](#setFire)
   - [SetNeutral](#setneutral)
   - [SetPowered](#setpowered)
@@ -347,6 +348,15 @@ If a pawn has powered `Prime_Punchmech_A`, the following table shows the results
 | Prime_Punchmech_A | true |
 | Prime_Punchmech_B | false |
 | Prime_Punchmech_AB | false |
+
+
+&nbsp;
+
+## `MoveToBottom`
+
+Signature: `void Pawn:MoveToBottom()`
+
+Tiles can contain multiple units (if you spawn a pawn on an occupied tile or use SetSpace to move a pawn to an occupied space). This moves a unit to the "bottom" of a tile, which makes it the unit that ets affected by anything that only affects a single unit on a tile.
 
 &nbsp;
 
