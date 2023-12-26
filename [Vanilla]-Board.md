@@ -396,22 +396,27 @@ _Missing description_
 &nbsp;
 
 ## GetDistanceToBuilding
-- `int` &nbsp; `Board:GetDistanceToBuilding(Point)`
+- `int` &nbsp; `Board:GetDistanceToBuilding(tile)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tile` | Point | The location of the board tile we want to check |
 
 &nbsp;
-_Missing description_
+Returns the distance from `tile` to the closest building. Returns 0 if `tile` contains a buillding.
 
 &nbsp;
 
 ## GetDistanceToPawn
-- `int` &nbsp; `Board:GetDistanceToPawn(Point, int)`
+- `int` &nbsp; `Board:GetDistanceToPawn(tile, team)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tile` | Point | The location of the board tile we want to check |
+| `team` | int | The constant representing the team of the pawn |
 
 &nbsp;
-_Missing description_
+Returns the closest pawn to `tile` that belongs to `team`. Returns 0 if a pawn of `team` is on `tile`. `team` takes values like `TEAM_ENEMY`, `TEAM_PLAYER`, or `TEAM_ANY`.
 
 &nbsp;
 
