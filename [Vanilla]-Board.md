@@ -1213,12 +1213,24 @@ _Missing description_
 &nbsp;
 
 ## SetWeather
-- `void` &nbsp; `Board:SetWeather(int, int, Point, Point, float)`
+- `void` &nbsp; `Board:SetWeather(intensity, weather, startLoc, endLoc, duration)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `intensity` | int | The intensity of the weather |
+| `weather` | int | The kind of weather |
+| `startLoc` | Point | The first point affected |
+| `endLoc` | Point | The last point affected |
+| `duration` | int | The duration in seconds |
 
 &nbsp;
-_Missing description_
+Sets the weather over a part of the board.
+`intensity` determines the amount of rain drops/snowflakes falling, visually speaking.
+`weather` determines the kind of visual effect playing. It can be either RAIN_NORMAL, RAIN_ACID, or RAIN_SNOW.
+`startLoc` determines the first tile affected.
+`endLoc` determines the last tile affected.
+`duration` determines the duration of the weather in seconds.
+Note that only one weather may be active at once; even if they don't overlap, creating a second weather will cancel the first.
 
 &nbsp;
 
