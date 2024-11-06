@@ -1132,10 +1132,16 @@ _Missing description_
 ## SetHealth
 - `void` &nbsp; `Board:SetHealth(Point, int, int)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tile` | Point | The location of the board tile we want to set health |
+| `health_curr` | int | The amount of buildings standing |
+| `health_max` | int | The total amount of buildings (standing and destroyed) |
 
 &nbsp;
-_Missing description_
+Change the amount of buildings on a tile: `health_curr` is the amount of standing buildings and `health_max` is the total amount of buildings. (so the amount of destroyed building is the difference between them)
+Only works on tiles with buildings (it doesn't work on buildings' rubbles either).
+This doesn't affect the Power Grid.
 
 &nbsp;
 
