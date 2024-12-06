@@ -55,8 +55,8 @@ This page documents features that are not accessible to modders as of Into the B
 * Allow an island tileset to control the "falling tile" animation instead of using archive always
 * Allow custom mission rewards, including custom icons
 * Allow bump damage to be manipulated (increased, decreased) or at least allow single instances of bump damage to be dealt (and shown in hover preview)
-** Allow this for further instances of similar damage types, such as Fire, Electric, Explosive Decay, and Gana Deployment damage.
-** More generally, a true damage function that ignores armour/acid.
+    * Allow this for further instances of similar damage types, such as Fire, Electric, Explosive Decay, and Gana Deployment damage.
+    * More generally, a true damage function that ignores armour/acid.
 * Allow the mouseover movement preview to be changed (to align with custom move skills)
 * Allow more access to how water behaves, so that some skills can be used while submerged
 * Allow custom terrain tiles (such as specifying the tile graphic, image marks (animated or static) in response to damage, and response scripting)
