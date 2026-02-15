@@ -78,6 +78,10 @@
 		* [onNewGameWindowHidden](#onNewGameWindowHidden)
 		* [onAbandonTimelineWindowShown](#onAbandonTimelineWindowShown)
 		* [onAbandonTimelineWindowHidden](#onAbandonTimelineWindowHidden)
+		* [onPodWindowShown](#onPodWindowShown)
+		* [onPodWindowHidden](#onPodWindowHidden)
+		* [onPerfectIslandWindowShown](#onPerfectIslandWindowShown)
+		* [onPerfectIslandWindowHidden](#onPerfectIslandWindowHidden)
 		* [onStatusTooltipWindowShown](#onStatusTooltipWindowShown)
 		* [onStatusTooltipWindowHidden](#onStatusTooltipWindowHidden)
 	* Events related to input:
@@ -1462,6 +1466,84 @@ local handler = function(text_id)
 end
 
 modApi.events.onAbandonTimelineWindowHidden:subscribe(handler)
+```
+
+&nbsp;
+
+## `onPodWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
+
+Fired after the time pod window after mission completion is shown, but before the modded ui has been drawn. Fires for both standard and FTL pods.
+
+Example:
+```lua
+local handler = function(text_id)
+    LOGF("Pod window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onPodWindowShown:subscribe(handler)
+```
+
+&nbsp;
+
+## `onPodWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the time pod window after mission completion is hidden, but before the modded ui has been drawn. Fires for both standard and FTL pods.
+
+Example:
+```lua
+local handler = function(text_id)
+    LOGF("Pod window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onPodWindowHidden:subscribe(handler)
+```
+
+&nbsp;
+
+## `onPerfectIslandWindowShown`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being shown |
+| `rect` | userdata | Rectangle describing the window's position and size |
+
+Fired after the perfect island rewards window is shown, but before the modded ui has been drawn. Fires when reopened as well if it was clicked out of without choosing a reward.
+
+Example:
+```lua
+local handler = function(text_id)
+    LOGF("Perfect Island rewards window has been shown, using text id %s", text_id)
+end
+
+modApi.events.onPerfectIslandWindowShown:subscribe(handler)
+```
+
+&nbsp;
+
+## `onPerfectIslandWindowHidden`
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `text_id` | string | Id of text being used to detect the window being hidden |
+
+Fired after the perfect island rewards window is hidden, but before the modded ui has been drawn. Fires when clicked out of as well as when a reward is selected.
+
+Example:
+```lua
+local handler = function(text_id)
+    LOGF("Perfect Island rewards window has been hidden, using text id %s", text_id)
+end
+
+modApi.events.onPerfectIslandWindowHidden:subscribe(handler)
 ```
 
 &nbsp;
