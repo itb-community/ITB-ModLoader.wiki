@@ -16,8 +16,8 @@ In case of problems, hit up the modding community over at the [\#modding-support
 Linux based platforms are not supported natively but can be run using a compatibility layer which runs the Windows version of Into the Breach.
 
 This has been done at least with the following:
-- Mac OSX + Crossover (Premium version of Wine)
-- Steam Deck + Proton (Wine equivalent)
+- Mac OSX + Crossover (Crossover is a premium version of Wine)
+- Steam Deck + Proton (Proton a version of Wine for Steam Deck)
 
 Other Linux based OSs and equivalent compatibility layers should work too.
 
@@ -29,7 +29,7 @@ Other Linux based OSs and equivalent compatibility layers should work too.
    - `brew install --cask --no-quarantine wine-stable` (from https://gitlab.winehq.org/wine/wine/-/wikis/MacOS)
 3. Follow common install instructions
 
-## Setup Steam Deck using Proton (Wine for Steam Deck)
+## Setup Steam Deck using Proton
 
 Proton should already be installed. No extra setup is needed. Go to common install instructions
 
