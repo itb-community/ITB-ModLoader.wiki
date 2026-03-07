@@ -2,10 +2,11 @@
 
 Modding in Into the Breach only works for windows installations. Other platforms must use a compatibility layer or similar.
 
-1. Download the [mod loader](http://www.subsetgames.com/forum/viewtopic.php?f=26&t=33119).
-2. Extract the zip into the game's base directory, and overwrite existing files.
-6. Go to [Working Mods](https://www.subsetgames.com/forum/viewforum.php?f=25) section on the Subset forums and download whichever mod you like. Extract it into the `mods` folder you have created earlier.
-7. Run the game.
+1. Download the [mod loader](https://github.com/itb-community/ITB-ModLoader/releases/latest).
+    1. Download the ITB-ModLoader-X.X.X.zip - NOT the sources
+2. Extract the zip into the game's base directory next to the .exe, overwriting existing files.
+3. Go to [Master Mod List](https://www.subsetgames.com/forum/viewtopic.php?t=32999) or the [Working Mods](https://www.subsetgames.com/forum/viewforum.php?f=25) section on the Subset forums and download whichever mod you like. Extract it into the `mods` folder you have created earlier.
+4. Run the game.
 
 # Need Help?
 
@@ -13,15 +14,32 @@ In case of problems, hit up the modding community over at the [\#modding-support
 
 # Other Platforms
 
-Linux based platforms are not supported natively but can be run using a compatibility layer which runs the Windows version of Into the Breach.
+Linux based platforms (MacOS, Linux, Steam Deck) are not supported natively but can be run using a compatibility layer which runs the Windows version of Into the Breach.
 
 This has been done at least with the following:
 - Mac OSX + Crossover (Crossover is a premium version of Wine)
+- Arch Linux + Wine
 - Steam Deck + Proton (Proton a version of Wine for Steam Deck)
 
 Other Linux based OSs and equivalent compatibility layers should work too.
 
-## Setup MacOS using Wine
+## High Level Directions
+
+This highlights the overall process of set up. Each step is described in more detail in its own section as appropriate and varies some based on OS and whether you have the Steam version of ItB or not
+
+1. [Setup Wine](#Setup-Wine) (or equivalent)
+2. [Install Windows version of ItB](#Installing-Windows-Version-of-ItB)
+3. [Configure Wine for ModLoader](#Configuring-Wine-for-ModLoader)
+4. Launch ItB and make sure it starts up okay
+5. Close ItB and proceed with the [Windows install instructions above](#Windows-Setup)
+
+## Setup Wine
+
+* [MacOS](#MacOS) 
+* [Linux](#Linux) 
+* [Steam Deck](#Steam-Deck) 
+
+### MacOS
 
 1. (Optional) Install homebrew (or MacPorts). This is highly recommended as it makes installing Wine easier
    - `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` (from https://brew.sh/)
@@ -29,26 +47,23 @@ Other Linux based OSs and equivalent compatibility layers should work too.
    - `brew install --cask --no-quarantine wine-stable` (from https://gitlab.winehq.org/wine/wine/-/wikis/MacOS)
 3. Follow common install instructions
 
-## Setup Steam Deck using Proton
-
-Proton should already be installed. No extra setup is needed. Go to common install instructions
-
-## Setup Linux using Wine
+### Linux
 
 Linux setup of Wine is more complex and varies by version. User is expected to be able to install wine
 1. Install Wine following appropriate directions for your distro https://gitlab.winehq.org/wine/wine/-/wikis/Download
 2. Follow common install instructions
 
-## Common Install
+### Steam Deck
 
-1. Install Windows version of ItB (see section below)
-2. Configure Wine for ModLoader (see section below)
-3. Launch ItB and make sure it starts up okay
-4. Close ItB and proceed with the Windows install instructions above
+Proton should already be installed. No extra setup is needed. Go to common install instructions
 
-### Installing Windows Version of ItB
 
-#### Via Steam
+## Installing Windows Version of ItB
+
+* [Steam Install](#Steam-install) 
+* [GOG/Installer](#GoGinstaller) 
+
+### Steam Install
 
 1. Open Steam and right click on Into the Breach and select "Properties"
 2. Go to "Compatibility" tab and check "Force the use of a specific Steam Play compatibility tool"
@@ -58,7 +73,7 @@ Linux setup of Wine is more complex and varies by version. User is expected to b
 
 Steam will automatically create a Wine prefix and install the Windows version.
 
-#### Via Installer/GOG
+### GOG/Installer
 
 1. Go to GOG.com library and find Into the Breach
 2. Download the Windows installer - filename will be like `setup_into_the_breach_1.2.93_dev_(XXXXX).exe`
@@ -67,15 +82,18 @@ Steam will automatically create a Wine prefix and install the Windows version.
 4. Follow the installer prompts and note the installation path
 5. Wine will automatically create a prefix at `~/.wine/` if one doesn't exist
 
-### Configuring Wine for ModLoader
+## Configuring Wine for ModLoader
 
-#### Method 1: Steam Launch Options (easiest for Steam users)
+* [Steam Config](#Steam-Config) 
+* [Manual Config](#Manual-Config) 
+
+### Steam Config
 
 1. Right-click Into the Breach in Steam → Properties
 2. In Launch Options field, add:
    `WINEDLLOVERRIDES="lua5.1,sdl2,opengl32=n,b" %command%`
 
-#### Method 2: Manual Wine Configuration
+### Manual Config 
 
 1. Find your Wine prefix path:
    - **Steam (MacOS, Linux):** `~/.steam/steam/steamapps/compatdata/590380/pfx/`
