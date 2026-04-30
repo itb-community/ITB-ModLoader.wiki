@@ -4,7 +4,7 @@ Modding in Into the Breach only works for windows installations. Other platforms
 
 1. Download the [mod loader](https://github.com/itb-community/ITB-ModLoader/releases/latest).
     1. Download the ITB-ModLoader-X.X.X.zip - NOT the sources
-2. Extract the zip into the game's base directory next to the .exe, overwriting existing files.
+2. Extract the zip file and copy the files over into the game's base directory next to the .exe, overwriting any existing files.
 3. Go to [Master Mod List](https://www.subsetgames.com/forum/viewtopic.php?t=32999) or the [Working Mods](https://www.subsetgames.com/forum/viewforum.php?f=25) section on the Subset forums and download whichever mod you like. Extract it into the `mods` folder you have created earlier.
 4. Run the game.
 
@@ -17,7 +17,7 @@ In case of problems, hit up the modding community over at the [\#modding-support
 Linux based platforms (MacOS, Linux, Steam Deck) are not supported natively but can be run using a compatibility layer which runs the Windows version of Into the Breach.
 
 This has been done at least with the following:
-- Mac OSX + Crossover (Crossover is a premium version of Wine)
+- Mac OSX + any of Crossover, Wine, Whiskey, or Sikarugir
 - Arch Linux + Wine
 - Steam Deck + Proton (Proton a version of Wine for Steam Deck)
 
@@ -32,6 +32,7 @@ This highlights the overall process of set up. Each step is described in more de
 3. [Configure Wine for ModLoader](#Configuring-Wine-for-ModLoader)
 4. Launch ItB and make sure it starts up okay
 5. Close ItB and proceed with the [Windows install instructions above](#Windows-Setup)
+   - Note: Make sure you copy over and replace all the files appropriately. If you try to unzip directly into the folder on Mac this can mess things up
 
 ## Setup Wine
 
