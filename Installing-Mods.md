@@ -32,7 +32,12 @@ This highlights the overall process of set up. Each step is described in more de
 3. [Configure Wine for ModLoader](#Configuring-Wine-for-ModLoader)
 4. Launch ItB and make sure it starts up okay
 5. Close ItB and proceed with the [Windows install instructions above](#Windows-Setup)
-   - Note: Make sure you copy over and replace all the files appropriately. If you try to unzip directly into the folder on Mac this can mess things up
+   - Note: for Macs you need to manually copy the files over in batches to make sure it works right. May be applicable to other platforms as well. You must:
+   - move all the dll's in the modloader folder to the game's folder and overwrite anything it asks you to
+   - drag the mods folder into the game's folder
+   - copy/paste the contents of the modloader's "resources" folder to that of the game
+   - copy/paste the contents of the modloader's "scripts" folder to that of the game. when it asks to replace modloader.lua, click replace
+
 
 ## Setup Wine
 
