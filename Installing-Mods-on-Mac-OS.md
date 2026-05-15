@@ -7,7 +7,7 @@
    1. Reopen terminal
    2. run the following: `brew install --cask --no-quarantine wine-stable` 
       Note: command is from https://gitlab.winehq.org/wine/wine/-/wikis/MacOS
-3. Download and configure Into the breach. Steps for [[Steam|ItB Non-native Steam Setup]] and [[Installer (e.g. GoG)|Non-native Installer Setup]] are provided
+3. Install AND configure Into the breach. Steps for [[Steam|ItB Non-native Steam Setup]] and [[Installer (e.g. GoG)|Non-native Installer Setup]] are provided
 4. Download the [mod loader](https://github.com/itb-community/ITB-ModLoader/releases/latest).
    1. Download the ITB-ModLoader-X.X.X.zip - NOT the sources
 5. Extract the folder OUTSIDE of the Into the Breach main folder (the one with breach.exe in it)
