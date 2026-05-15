@@ -2,7 +2,6 @@
 Linux setup of Wine is more complex and varies by version. User is expected to be able to install wine
 
 1. Install Wine following appropriate directions for your distro https://gitlab.winehq.org/wine/wine/-/wikis/Download
-    Follow common install instructions
 3. Download and configure Into the breach. Steps for [[Steam|ItB Non-native Steam Setup]] and [[Installer (e.g. GoG)|Non-native Installer Setup]] are provided
 4. Download the [mod loader](https://github.com/itb-community/ITB-ModLoader/releases/latest).
    1. Download the ITB-ModLoader-X.X.X.zip - NOT the sources
