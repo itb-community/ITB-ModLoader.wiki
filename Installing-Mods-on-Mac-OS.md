@@ -2,11 +2,11 @@
 1. (Optional) Install homebrew (or MacPorts). This is highly recommended as it makes installing Wine easier
    1. Open terminal
    2. run the following: `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` 
-      Note: (command is from from https://brew.sh/)
+      Note: command is from from https://brew.sh/
 2. Install Wine using homebrew (or other method of your choice if not doing step 1)
    1. Reopen terminal
    2. run the following: `brew install --cask --no-quarantine wine-stable` 
-      Note: (from https://gitlab.winehq.org/wine/wine/-/wikis/MacOS)
+      Note: command is from https://gitlab.winehq.org/wine/wine/-/wikis/MacOS
 3. Download and configure Into the breach. Steps for [[Steam|ItB Non-native Steam Setup]] and [[Installer (e.g. GoG)|Non-native Installer Setup]] are provided
 4. Download the [mod loader](https://github.com/itb-community/ITB-ModLoader/releases/latest).
    1. Download the ITB-ModLoader-X.X.X.zip - NOT the sources
