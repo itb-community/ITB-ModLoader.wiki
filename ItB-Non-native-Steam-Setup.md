@@ -9,7 +9,7 @@
 
 # Non-Native Steam Configure
 
-1. Right-click Into the Breach in Steam → Properties
+1. Open Steam and right click on Into the Breach and select "Properties"
 2. In Launch Options field, add:
    `WINEDLLOVERRIDES="lua5.1,sdl2,opengl32=n,b" %command%`
 3. Launch the game and ensure it runs and the "Mod Content" button appears in the main menu
