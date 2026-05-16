@@ -5,8 +5,10 @@ Modding in Into the Breach only works for windows installations. Other platforms
 1. Download the [mod loader](https://github.com/itb-community/ITB-ModLoader/releases/latest).
     1. Download the ITB-ModLoader-X.X.X.zip - NOT the sources
 2. Extract the zip file and copy the files over into the game's base directory next to the .exe, overwriting any existing files.
-3. Go to [Master Mod List](https://www.subsetgames.com/forum/viewtopic.php?t=32999) or the [Working Mods](https://www.subsetgames.com/forum/viewforum.php?f=25) section on the Subset forums and download whichever mod you like. Extract it into the `mods` folder you have created earlier.
-4. Run the game.
+7. Go to [Master Mod List](https://www.subsetgames.com/forum/viewtopic.php?t=32999) or the [Working Mods](https://www.subsetgames.com/forum/viewforum.php?f=25) section on the Subset forums and download whichever mods you like
+8. Extract the mods and put them in the "mods" folder in the main Into the Breach folder.
+   1. Make sure the mods are unzipped and do not have an extra layer of folders in them
+8. Run the game!
 
 # Need Help?
 
