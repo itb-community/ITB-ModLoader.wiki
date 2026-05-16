@@ -17,7 +17,7 @@
    1. Copy/paste the contents of the modloader's "resources" folder to that of the game
    1. Copy/paste the contents of the modloader's "scripts" folder to that of the game. when it asks to replace modloader.lua, click replace
 7. Go to [Master Mod List](https://www.subsetgames.com/forum/viewtopic.php?t=32999) or the [Working Mods](https://www.subsetgames.com/forum/viewforum.php?f=25) section on the Subset forums and download whichever mods you like
-8. Extract the mods into the mods folder you have created earlier.
+8. Extract the mods and put them in the "mods" folder in the main Into the Breach folder.
    1. Make sure the mods are unzipped and do not have an extra layer of folders in them
 8. Run the game!
 
