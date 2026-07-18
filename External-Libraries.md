@@ -31,8 +31,19 @@ This page contains links to external code and libraries made by various ITB modd
 	| personalSavedata | [personalSavedata](https://github.com/Lemonymous/ITB-LemonymousMods/blob/master/scripts/libs/personalSavedata.lua) | [personalSavedata](https://github.com/Lemonymous/ITB-LemonymousMods/wiki/personalSavedata)
 	| replaceRepair | [replaceRepair](https://github.com/Lemonymous/ITB-Replace-Repair) | [replaceRepair](https://github.com/Lemonymous/ITB-Replace-Repair/wiki)
 	| switch | [switch](https://github.com/Lemonymous/ITB-LemonymousMods/blob/master/scripts/libs/switch.lua) | [switch](https://github.com/Lemonymous/ITB-LemonymousMods/wiki/switch)
-	| trait | [trait](https://github.com/Lemonymous/ITB-LemonymousMods/blob/master/scripts/libs/trait.lua) | [trait](https://github.com/Lemonymous/ITB-LemonymousMods/wiki/trait)
+	| ~~trait (outdated)~~ | [~~trait~~](https://github.com/Lemonymous/ITB-LemonymousMods/blob/master/scripts/libs/trait.lua) | [~~trait~~](https://github.com/Lemonymous/ITB-LemonymousMods/wiki/trait)
 	| tutorialTips | [tutorialTips](https://github.com/Lemonymous/ITB-LemonymousMods/blob/master/scripts/libs/tutorialTips.lua) | [tutorialTips](https://github.com/Lemonymous/ITB-LemonymousMods/wiki/tutorialTips)
 	| weaponArmed | [weaponArmed](https://github.com/Lemonymous/ITB-LemonymousMods/blob/master/scripts/libs/weaponArmed.lua) | [weaponArmed](https://github.com/Lemonymous/ITB-LemonymousMods/wiki/weaponArmed)
-	| weaponPreview | [weaponPreview](https://github.com/Lemonymous/ITB-LemonymousMods/blob/master/scripts/libs/weaponPreview.lua) | [weaponPreview](https://github.com/Lemonymous/ITB-LemonymousMods/wiki/weaponPreview)
+	| ~~weaponPreview (outdated)~~ | [~~weaponPreview~~](https://github.com/Lemonymous/ITB-LemonymousMods/blob/master/scripts/libs/weaponPreview.lua) | [~~weaponPreview~~](https://github.com/Lemonymous/ITB-LemonymousMods/wiki/weaponPreview)
 	| worldConstants | [worldConstants](https://github.com/Lemonymous/ITB-LemonymousMods/blob/master/scripts/libs/worldConstants.lua) | [worldConstants](https://github.com/Lemonymous/ITB-LemonymousMods/wiki/worldConstants)
+
+* [Redacted Rice Libraries](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/wiki#libraries)
+	| Library | Code | Documentation |
+	|-|-|-|
+	| boardUtils | [boardUtils](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/blob/main/RedactedRiceMods/scripts/libs/boardUtils.lua) | Documented in code
+	| passiveEffect | [passiveEffect](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/blob/main/RedactedRiceMods/scripts/libs/passiveEffect.lua) | Documented in code
+	| pawnTypeUtils  | [pawnTypeUtils](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/blob/main/RedactedRiceMods/scripts/libs/pawnTypeUtils.lua) | Documented in code
+	| predictableRandom | [predictableRandom](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/blob/main/RedactedRiceMods/scripts/libs/predictableRandom.lua) | Documented in code
+	| trait (updated) | [trait](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/blob/main/RedactedRiceMods/scripts/libs/trait.lua) | [trait](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/wiki/%5BLib%5D-Trait)
+	| traitReplace | [traitReplace](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/blob/main/RedactedRiceMods/scripts/libs/traitReplace.lua) | [traitReplace](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/wiki/%5BLib%5D-TraitReplace)
+	| WeaponPreview (updated) | [WeaponPreview](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/blob/main/RedactedRiceMods/scripts/libs/weaponPreview.lua) | [WeaponPreview](https://github.com/Redacted-Rice/ITB-RedactedRiceMods/wiki/%5BLib%5D-WeaponPreview)
