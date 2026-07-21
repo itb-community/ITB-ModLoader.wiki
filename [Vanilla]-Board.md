@@ -757,10 +757,10 @@ Returns `true` if there is a dangerous item on the specified `tile`; otherwise `
 | Argument name | Type | Description |
 |---------------|------|-------------|
 | `spaceDamage` | SpaceDamage | The damage event we want to test on a target pawn |
-| `pawn` | Pawn | The pawn we want to test the damage event on |
+| `pawn` | Pawn | The attacking pawn |
 
 &nbsp;
-Returns `true` if the specified `spaceDamage` would kill the specified `pawn` if applied to the Board; otherwise `false`.
+Returns `true` if the specified `spaceDamage` would kill the pawn on that space taking into account any modifiers on the specified `pawn` (e.g. boost); otherwise `false`.
 
 &nbsp;
 
