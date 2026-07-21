@@ -442,7 +442,8 @@ Returs `true` if Pawn's health is at 0. `false` otherwise.
 
 Signature: `boolean IsDeadly(SpaceDamage)`
 
-Same as `Board:IsDeadly()` but with a Pawn instead. Returns `true` if the given SpaceDamage would kill this Pawn. 
+Same as `Board:IsDeadly()` but with a Pawn instead. Returns `true` if the given SpaceDamage with any modifiers (e.g. boost) on this pawn would kill what is on the target space of the Space Damage. 
+
 NOTE: This method does not account for push damage, chasms, water, etc. and will only consider direct damage and cracked ground. 
 
 &nbsp;
