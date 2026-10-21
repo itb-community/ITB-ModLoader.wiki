@@ -513,10 +513,13 @@ Returns a list containing the IDs of all pawns on the board in `team`. You can a
 - `int` &nbsp; `Board:GetPawnCount(int)`
 - `int` &nbsp; `Board:GetPawnCount(string)`
 
-_Missing argument list_
+
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `team` | int | The team whose pawns you want to count |
 
 &nbsp;
-_Missing description_
+Returns the number of pawns belonging to team. The string version is unused in vanilla and its purpose is unknown.
 
 &nbsp;
 
@@ -537,7 +540,7 @@ _Missing description_
 _Missing argument list_
 
 &nbsp;
-_Missing description_
+Returns the team of the pawn on a tile.
 
 &nbsp;
 
