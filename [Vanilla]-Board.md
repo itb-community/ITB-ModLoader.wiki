@@ -486,14 +486,18 @@ For a pawn with 4 movement, it would contain up to 5 points, starting with `star
 &nbsp;
 
 ## GetPawn
-- `Pawn` &nbsp; `Board:GetPawn(int)`
-- `Pawn` &nbsp; `Board:GetPawn(Point, bool)`
-- `Pawn` &nbsp; `Board:GetPawn(Point)`
+- `Pawn` &nbsp; `Board:GetPawn(id)`
+- `Pawn` &nbsp; `Board:GetPawn(tile, flag)`
+- `Pawn` &nbsp; `Board:GetPawn(tile)`
 
-_Missing argument list_
+| Argument name | Type | Description |
+|---------------|------|-------------|
+| `tile` | Point | The location of the board tile we want to check |
+| `id` | int | The id of a pawn|
+| `flag` | boolean | unknown|
 
 &nbsp;
-_Missing description_
+Returns a pawn, either from its ID or from its location. Extremely useful. Can be used to check whether a tile contains a pawn, to iterate over mechs (mechs always have IDs 0, 1, and 2), and a lot more.
 
 &nbsp;
 
