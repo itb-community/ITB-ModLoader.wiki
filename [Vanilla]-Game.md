@@ -39,5 +39,8 @@ Returns the mech with the given ID. Works outside of missions.
 Game:GetSector()
 Returns the number of the current island. Starts at 1. Going into the final island with 2 islands completed would make GetSector() return 3.
 
+Game:AddWeapon(weapon)
+Adds the weapon with the given ID to the player's inventory.
+
 Game:GetSquad()
 Returns the name of the squad the player is using.
