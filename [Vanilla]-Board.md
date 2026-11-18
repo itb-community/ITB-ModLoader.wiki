@@ -154,12 +154,12 @@ Delay index:
 &nbsp;
 
 ## AddBurst
-- `void` &nbsp; `Board:AddBurst(Point, string, int)`
+- `void` &nbsp; `Board:AddBurst(Point, emitterID, direction)`
 
 _Missing argument list_
 
 &nbsp;
-_Missing description_
+Adds an emitter at the specified position on the board. Vanilla always uses DIR_NONE as the final argument.
 
 &nbsp;
 
