@@ -47,6 +47,12 @@ Returns the name of the squad the player is using.
 
 `Game:GetItems()`
 Returns a string that can be split into a table of all weapons and pilots, both in storage and mechs.
+The order is:
+- all items in storage
+- first mech's weapon 1, weapon 2, then pilot
+- second mech's weapon 1, weapon 2, then pilot
+- third mech's weapon 1, weapon 2, then pilot
+Empty items and AI pilots are ignored.
 
 `Game:RemoveItem(string)`
 Removes all instances of the pilot or weapon whose ID is the specified string.
